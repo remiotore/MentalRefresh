@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mental Refresh</title>
+  <link rel="icon" href="icons/icon-48.png">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">MR</span>
+        <div class="brand-copy">
+          <h1 id="brandName" class="brand-name"></h1>
+          <p id="brandTagline" class="brand-tagline"></p>
+        </div>
+      </div>
+      <a id="settingsLink" class="ghost-link" href="options.html"></a>
+    </header>
+
+    <section id="card" class="card" aria-labelledby="title" hidden>
+      <div class="meta">
+        <span id="categoryBadge" class="badge category-badge"></span>
+        <span id="subcategoryLabel" class="subcategory"></span>
+        <span id="difficultyBadge" class="badge difficulty-badge"></span>
+      </div>
+
+      <p id="hint" class="hint"></p>
+      <h2 id="title" class="title"></h2>
+
+      <div id="body" class="body"></div>
+
+      <section id="answerBlock" class="reveal-block" hidden>
+        <h3 id="answerLabel"></h3>
+        <p id="answerText"></p>
+      </section>
+
+      <section id="explanationBlock" class="reveal-block" hidden>
+        <h3 id="explanationLabel"></h3>
+        <p id="explanationText"></p>
+      </section>
+
+      <div class="actions">
+        <button id="revealBtn" class="btn primary" type="button" aria-expanded="false"></button>
+        <button id="copyBtn" class="btn" type="button"></button>
+        <button id="nextBtn" class="btn" type="button"></button>
+      </div>
+
+      <p id="keyboardHint" class="keyboard"></p>
+    </section>
+
+    <section id="empty" class="card empty" hidden>
+      <p id="emptyText"></p>
+      <a id="emptySettings" class="btn primary" href="options.html"></a>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <footer class="footer">
+      <span id="footerHint"></span>
+    </footer>
+  </main>
+
+  <script src="lib/highlight.min.js"></script>
+  <script src="lib/i18n-content.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>

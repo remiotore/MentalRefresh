@@ -1,0 +1,3242 @@
+[
+  {
+    "id": "prog-html-01",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "semantics",
+      "accessibility"
+    ],
+    "code": "<header>\n  <nav aria-label=\"Main\">\n    <a href=\"/\">Home</a>\n  </nav>\n</header>\n<main>\n  <h1>Title</h1>\n</main>\n<footer>© 2026</footer>",
+    "language": "html",
+    "translations": {
+      "es": {
+        "title": "Esqueleto semántico",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Las etiquetas semánticas dan estructura y puntos de navegación a los lectores de pantalla. Usa un solo <main> y un <h1> por página."
+      },
+      "en": {
+        "title": "Semantic skeleton",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Semantic elements give screen readers structure and navigation landmarks. Use one <main> and one <h1> per page."
+      }
+    }
+  },
+  {
+    "id": "prog-html-02",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "dialog",
+      "modal"
+    ],
+    "code": "<dialog id=\"confirm\">\n  <form method=\"dialog\">\n    <p>Delete this file?</p>\n    <button value=\"cancel\">Cancel</button>\n    <button value=\"ok\">Delete</button>\n  </form>\n</dialog>",
+    "language": "html",
+    "translations": {
+      "es": {
+        "title": "Diálogo nativo",
+        "prompt": null,
+        "answer": null,
+        "explanation": "dialog atrapa el foco, cierra con Escape y bloquea el fondo. showModal() lo abre; form method=\"dialog\" devuelve el valor del botón."
+      },
+      "en": {
+        "title": "Native dialog",
+        "prompt": null,
+        "answer": null,
+        "explanation": "dialog traps focus, closes with Escape and blocks the background. showModal() opens it; form method=\"dialog\" returns the button value."
+      }
+    }
+  },
+  {
+    "id": "prog-html-03",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "images",
+      "performance"
+    ],
+    "code": "<img\n  src=\"photo-480.jpg\"\n  srcset=\"photo-480.jpg 480w, photo-960.jpg 960w\"\n  sizes=\"(max-width: 600px) 100vw, 50vw\"\n  loading=\"lazy\"\n  decoding=\"async\"\n  alt=\"Sunset over the sea\">",
+    "language": "html",
+    "translations": {
+      "es": {
+        "title": "Imagen adaptable y perezosa",
+        "prompt": null,
+        "answer": null,
+        "explanation": "srcset y sizes dejan elegir al navegador la resolución adecuada. loading=\"lazy\" aplaza imágenes fuera de pantalla y decoding=\"async\" no bloquea el render."
+      },
+      "en": {
+        "title": "Responsive lazy image",
+        "prompt": null,
+        "answer": null,
+        "explanation": "srcset and sizes let the browser pick a suitable resolution. loading=\"lazy\" defers off-screen images and decoding=\"async\" keeps rendering unblocked."
+      }
+    }
+  },
+  {
+    "id": "prog-html-04",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "template",
+      "dom"
+    ],
+    "code": "<template id=\"row\">\n  <tr><td class=\"name\"></td><td class=\"qty\"></td></tr>\n</template>\n<table><tbody id=\"rows\"></tbody></table>",
+    "language": "html",
+    "translations": {
+      "es": {
+        "title": "Plantilla reutilizable",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El contenido de template es inerte: no carga imágenes ni ejecuta scripts hasta que clonas content. Úsalo para filas o tarjetas repetidas."
+      },
+      "en": {
+        "title": "Reusable template",
+        "prompt": null,
+        "answer": null,
+        "explanation": "template content is inert: it loads no images and runs no scripts until you clone content. Use it for repeated rows or cards."
+      }
+    }
+  },
+  {
+    "id": "prog-html-05",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "details",
+      "accordion"
+    ],
+    "code": "<details>\n  <summary>What is a closure?</summary>\n  <p>A function that keeps access to its lexical scope.</p>\n</details>",
+    "language": "html",
+    "translations": {
+      "es": {
+        "title": "Acordeón sin JavaScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "details y summary ofrecen un acordeón nativo, accesible y buscable. El atributo open lo muestra desplegado."
+      },
+      "en": {
+        "title": "Accordion without JavaScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "details and summary provide a native, accessible and searchable accordion. The open attribute starts it expanded."
+      }
+    }
+  },
+  {
+    "id": "prog-html-06",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "forms",
+      "validation"
+    ],
+    "code": "<form>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" type=\"email\" required\n         autocomplete=\"email\" minlength=\"5\">\n  <button>Subscribe</button>\n</form>",
+    "language": "html",
+    "translations": {
+      "es": {
+        "title": "Validación en el navegador",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Los atributos de validación evitan envíos obvios, pero el servidor debe repetir todas las comprobaciones. autocomplete mejora la experiencia."
+      },
+      "en": {
+        "title": "Browser validation",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Validation attributes catch obvious mistakes, but the server must repeat every check. autocomplete improves the experience."
+      }
+    }
+  },
+  {
+    "id": "prog-html-07",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "images",
+      "webp"
+    ],
+    "code": "<picture>\n  <source srcset=\"hero.avif\" type=\"image/avif\">\n  <source srcset=\"hero.webp\" type=\"image/webp\">\n  <img src=\"hero.jpg\" alt=\"Team at work\"\n       width=\"800\" height=\"450\">\n</picture>",
+    "language": "html",
+    "translations": {
+      "es": {
+        "title": "Formatos con reserva",
+        "prompt": null,
+        "answer": null,
+        "explanation": "picture elige el primer source compatible. El ancho y alto del img evitan saltos de layout (CLS); el img final es obligatorio."
+      },
+      "en": {
+        "title": "Formats with a fallback",
+        "prompt": null,
+        "answer": null,
+        "explanation": "picture picks the first supported source. The img width and height prevent layout shift (CLS); the final img is required."
+      }
+    }
+  },
+  {
+    "id": "prog-html-08",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "accessibility",
+      "svg"
+    ],
+    "code": "<button type=\"button\" aria-label=\"Close dialog\">\n  <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"\n       width=\"24\" height=\"24\">\n    <path d=\"M6 6l12 12M18 6L6 18\"\n          stroke=\"currentColor\" stroke-width=\"2\"/>\n  </svg>\n</button>",
+    "language": "html",
+    "translations": {
+      "es": {
+        "title": "Botón solo con icono",
+        "prompt": null,
+        "answer": null,
+        "explanation": "aria-label da nombre al botón; aria-hidden oculta el SVG decorativo. Sin nombre accesible, un lector de pantalla solo dice «botón»."
+      },
+      "en": {
+        "title": "Icon-only button",
+        "prompt": null,
+        "answer": null,
+        "explanation": "aria-label names the button; aria-hidden hides the decorative SVG. Without an accessible name, a screen reader just says \"button\"."
+      }
+    }
+  },
+  {
+    "id": "prog-html-09",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "void-elements",
+      "syntax"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Elementos vacíos",
+        "prompt": "Nombra al menos cinco elementos HTML que no pueden tener hijos.",
+        "answer": "area, base, br, col, embed, hr, img, input, link, meta, source, track y wbr.",
+        "explanation": "No tienen etiqueta de cierre ni contenido. Escribir </img> es inválido."
+      },
+      "en": {
+        "title": "Void elements",
+        "prompt": "Name at least five HTML elements that cannot have children.",
+        "answer": "area, base, br, col, embed, hr, img, input, link, meta, source, track and wbr.",
+        "explanation": "They have no closing tag and no content. Writing </img> is invalid."
+      }
+    }
+  },
+  {
+    "id": "prog-html-10",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "doctype",
+      "history"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "La primera línea no es un elemento",
+        "prompt": "¿Por qué toda página empieza con <!DOCTYPE html>?",
+        "answer": null,
+        "explanation": "Es una declaración, no una etiqueta. Activa el modo estándar; sin ella el navegador usa el modo quirks y cambia el modelo de caja."
+      },
+      "en": {
+        "title": "The first line is not an element",
+        "prompt": "Why does every page start with <!DOCTYPE html>?",
+        "answer": null,
+        "explanation": "It is a declaration, not a tag. It enables standards mode; without it the browser uses quirks mode and changes the box model."
+      }
+    }
+  },
+  {
+    "id": "prog-css-01",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "typography",
+      "clamp"
+    ],
+    "code": ":root {\n  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);\n}\nh1 {\n  font-size: clamp(2rem, 5vw, 4rem);\n  line-height: 1.1;\n}",
+    "language": "css",
+    "translations": {
+      "es": {
+        "title": "Tipografía fluida",
+        "prompt": null,
+        "answer": null,
+        "explanation": "clamp() combina mínimo, valor fluido y máximo. Evita saltos bruscos entre breakpoints y mantiene el texto legible."
+      },
+      "en": {
+        "title": "Fluid typography",
+        "prompt": null,
+        "answer": null,
+        "explanation": "clamp() combines a minimum, a fluid value and a maximum. It avoids abrupt jumps between breakpoints while keeping text readable."
+      }
+    }
+  },
+  {
+    "id": "prog-css-02",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "has",
+      "selectors"
+    ],
+    "code": ".card:has(img) {\n  grid-template-columns: 200px 1fr;\n}\nform:has(input:invalid) button {\n  opacity: 0.5;\n}",
+    "language": "css",
+    "translations": {
+      "es": {
+        "title": ":has() mira a los hijos",
+        "prompt": null,
+        "answer": null,
+        "explanation": ":has() permite estilizar un padre según su contenido. Es potente, pero comprueba compatibilidad y cuidado con el coste en listas enormes."
+      },
+      "en": {
+        "title": ":has() looks at children",
+        "prompt": null,
+        "answer": null,
+        "explanation": ":has() styles a parent based on its content. It is powerful, but check support and watch the cost on huge lists."
+      }
+    }
+  },
+  {
+    "id": "prog-css-03",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "grid",
+      "responsive"
+    ],
+    "code": ".grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 1rem;\n}",
+    "language": "css",
+    "translations": {
+      "es": {
+        "title": "Rejilla que se adapta sola",
+        "prompt": null,
+        "answer": null,
+        "explanation": "auto-fit colapsa columnas vacías; minmax() fija un mínimo y reparte el resto. No necesitas media queries."
+      },
+      "en": {
+        "title": "Self-fitting grid",
+        "prompt": null,
+        "answer": null,
+        "explanation": "auto-fit collapses empty columns; minmax() sets a minimum and shares the rest. No media queries needed."
+      }
+    }
+  },
+  {
+    "id": "prog-css-04",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "container-queries",
+      "components"
+    ],
+    "code": ".card {\n  container-type: inline-size;\n}\n@container (min-width: 30rem) {\n  .card__body {\n    display: flex;\n  }\n}",
+    "language": "css",
+    "translations": {
+      "es": {
+        "title": "Consultas de contenedor",
+        "prompt": null,
+        "answer": null,
+        "explanation": "container-type: inline-size convierte al padre en contenedor. Las reglas @container responden a su ancho, no al viewport: componentes reutilizables."
+      },
+      "en": {
+        "title": "Container queries",
+        "prompt": null,
+        "answer": null,
+        "explanation": "container-type: inline-size makes the parent a container. @container rules respond to its width, not the viewport: reusable components."
+      }
+    }
+  },
+  {
+    "id": "prog-css-05",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "accessibility",
+      "motion"
+    ],
+    "code": "@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: 0.01ms !important;\n    transition-duration: 0.01ms !important;\n    scroll-behavior: auto !important;\n  }\n}",
+    "language": "css",
+    "translations": {
+      "es": {
+        "title": "Movimiento reducido",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Respeta a quien pide menos animación por mareo o vértigo. No elimines información: acorta la transición."
+      },
+      "en": {
+        "title": "Reduced motion",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Respect people who ask for less animation due to motion sickness or vertigo. Do not remove information: shorten the transition."
+      }
+    }
+  },
+  {
+    "id": "prog-css-06",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "logical-properties",
+      "rtl"
+    ],
+    "code": ".card {\n  margin-inline: auto;\n  padding-block: 1rem;\n  border-inline-start: 3px solid;\n}",
+    "language": "css",
+    "translations": {
+      "es": {
+        "title": "Propiedades lógicas",
+        "prompt": null,
+        "answer": null,
+        "explanation": "margin-inline y border-inline-start se adaptan a izquierda/derecha según la dirección del texto (LTR/RTL) sin duplicar reglas."
+      },
+      "en": {
+        "title": "Logical properties",
+        "prompt": null,
+        "answer": null,
+        "explanation": "margin-inline and border-inline-start follow the text direction (LTR/RTL) without duplicating rules."
+      }
+    }
+  },
+  {
+    "id": "prog-css-07",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "aspect-ratio",
+      "cls"
+    ],
+    "code": ".video {\n  aspect-ratio: 16 / 9;\n  width: 100%;\n  object-fit: cover;\n}",
+    "language": "css",
+    "translations": {
+      "es": {
+        "title": "Reserva el espacio",
+        "prompt": null,
+        "answer": null,
+        "explanation": "aspect-ratio reserva altura antes de cargar el medio y evita saltos de layout. object-fit controla el recorte."
+      },
+      "en": {
+        "title": "Reserve the space",
+        "prompt": null,
+        "answer": null,
+        "explanation": "aspect-ratio reserves height before the media loads and prevents layout shift. object-fit controls cropping."
+      }
+    }
+  },
+  {
+    "id": "prog-css-08",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "focus",
+      "accessibility"
+    ],
+    "code": ":focus-visible {\n  outline: 2px solid #2563eb;\n  outline-offset: 2px;\n}\nbutton:focus:not(:focus-visible) {\n  outline: none;\n}",
+    "language": "css",
+    "translations": {
+      "es": {
+        "title": "Foco solo con teclado",
+        "prompt": null,
+        "answer": null,
+        "explanation": ":focus-visible muestra el anillo al navegar con teclado, no al hacer clic. No lo elimines sin sustituirlo: es accesibilidad básica."
+      },
+      "en": {
+        "title": "Keyboard-only focus",
+        "prompt": null,
+        "answer": null,
+        "explanation": ":focus-visible shows the ring during keyboard navigation, not on click. Never remove it without a replacement: it is basic accessibility."
+      }
+    }
+  },
+  {
+    "id": "prog-css-09",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "specificity",
+      "selectors"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "¿Quién gana?",
+        "prompt": "¿Qué color se aplica? #nav .link { color: red } y nav a.link { color: blue }",
+        "answer": "Rojo. El selector con ID suma 100; el otro solo tiene una clase, aunque tenga más elementos.",
+        "explanation": "La especificidad es (IDs, clases/atributos/pseudoclases, elementos). Evita IDs para estilos y mantén la especificidad plana."
+      },
+      "en": {
+        "title": "Who wins?",
+        "prompt": "Which color applies? #nav .link { color: red } and nav a.link { color: blue }",
+        "answer": "Red. The ID selector adds 100; the other has only one class, even with more elements.",
+        "explanation": "Specificity is (IDs, classes/attributes/pseudo-classes, elements). Avoid IDs for styling and keep specificity flat."
+      }
+    }
+  },
+  {
+    "id": "prog-css-10",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "where",
+      "is",
+      "specificity"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": ":where() no suma especificidad",
+        "prompt": ":where() y :is() parecen iguales. ¿Cuál es la diferencia clave?",
+        "answer": null,
+        "explanation": ":is() toma la especificidad de su argumento más específico; :where() siempre suma cero. Ideal para resets fáciles de sobrescribir."
+      },
+      "en": {
+        "title": ":where() adds no specificity",
+        "prompt": ":where() and :is() look alike. What is the key difference?",
+        "answer": null,
+        "explanation": ":is() takes the specificity of its most specific argument; :where() always contributes zero. Ideal for resets that are easy to override."
+      }
+    }
+  },
+  {
+    "id": "prog-javascript-01",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "optional-chaining",
+      "nullish"
+    ],
+    "code": "const city = user?.address?.city ?? \"Unknown\";\nconst port = config.port ?? 8080;\n\nconsole.log(city, port);",
+    "language": "javascript",
+    "translations": {
+      "es": {
+        "title": "Encadenamiento opcional y nullish",
+        "prompt": null,
+        "answer": null,
+        "explanation": "?. se detiene si hay null o undefined; ?? solo sustituye valores nullish, no 0 ni \"\" como hace ||."
+      },
+      "en": {
+        "title": "Optional chaining and nullish",
+        "prompt": null,
+        "answer": null,
+        "explanation": "?. stops on null or undefined; ?? only replaces nullish values, not 0 or \"\" like || does."
+      }
+    }
+  },
+  {
+    "id": "prog-javascript-02",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "clone",
+      "structuredClone"
+    ],
+    "code": "const original = { user: { name: \"Ada\" }, tags: [\"dev\"] };\nconst copy = structuredClone(original);\n\ncopy.tags.push(\"ops\");\nconsole.log(original.tags); // [\"dev\"]",
+    "language": "javascript",
+    "translations": {
+      "es": {
+        "title": "Clonado profundo nativo",
+        "prompt": null,
+        "answer": null,
+        "explanation": "structuredClone copia objetos, arrays, Map, Set y Date. Falla con funciones y nodos del DOM; el truco de JSON pierde tipos."
+      },
+      "en": {
+        "title": "Native deep clone",
+        "prompt": null,
+        "answer": null,
+        "explanation": "structuredClone copies objects, arrays, Map, Set and Date. It fails on functions and DOM nodes; the JSON trick loses types."
+      }
+    }
+  },
+  {
+    "id": "prog-javascript-03",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "debounce",
+      "events"
+    ],
+    "code": "function debounce(fn, ms = 300) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), ms);\n  };\n}\n\nconst search = debounce((q) => console.log(q));",
+    "language": "javascript",
+    "translations": {
+      "es": {
+        "title": "Debounce",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Retrasa la llamada hasta que el usuario deja de escribir. Guarda el temporizador en el closure y usa clearTimeout en cada evento."
+      },
+      "en": {
+        "title": "Debounce",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Delays the call until the user stops typing. Keep the timer in the closure and call clearTimeout on every event."
+      }
+    }
+  },
+  {
+    "id": "prog-javascript-04",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "promises",
+      "errors"
+    ],
+    "code": "const results = await Promise.allSettled([\n  fetch(\"/a\"),\n  fetch(\"/b\"),\n]);\n\nfor (const r of results) {\n  if (r.status === \"fulfilled\") console.log(r.value.status);\n  else console.warn(r.reason);\n}",
+    "language": "javascript",
+    "translations": {
+      "es": {
+        "title": "Todas las promesas, con resultado",
+        "prompt": null,
+        "answer": null,
+        "explanation": "allSettled espera a todas y nunca rechaza por un fallo individual. Útil para cargas parciales; all aborta al primer error."
+      },
+      "en": {
+        "title": "Every promise, with a result",
+        "prompt": null,
+        "answer": null,
+        "explanation": "allSettled waits for all and never rejects on a single failure. Useful for partial loads; all aborts on the first error."
+      }
+    }
+  },
+  {
+    "id": "prog-javascript-05",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "events",
+      "delegation"
+    ],
+    "code": "document.querySelector(\"ul\").addEventListener(\"click\", (event) => {\n  const item = event.target.closest(\"li\");\n  if (!item) return;\n  item.classList.toggle(\"done\");\n});",
+    "language": "javascript",
+    "translations": {
+      "es": {
+        "title": "Delegación de eventos",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Un solo listener en el padre sirve para hijos actuales y futuros. closest comprueba que el clic venga de un li."
+      },
+      "en": {
+        "title": "Event delegation",
+        "prompt": null,
+        "answer": null,
+        "explanation": "One listener on the parent works for current and future children. closest checks that the click came from an li."
+      }
+    }
+  },
+  {
+    "id": "prog-javascript-06",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "intl",
+      "formatting"
+    ],
+    "code": "const fmt = new Intl.NumberFormat(\"es-ES\", {\n  style: \"currency\",\n  currency: \"EUR\",\n});\n\nconsole.log(fmt.format(1234.5)); // 1.234,50 €",
+    "language": "javascript",
+    "translations": {
+      "es": {
+        "title": "Formato local sin librerías",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Intl formatea monedas, fechas y números según el locale. Crea el formateador una vez y reutilízalo: es caro de construir."
+      },
+      "en": {
+        "title": "Local formatting without libraries",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Intl formats currencies, dates and numbers per locale. Create the formatter once and reuse it: construction is expensive."
+      }
+    }
+  },
+  {
+    "id": "prog-javascript-07",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "fetch",
+      "abort"
+    ],
+    "code": "async function getJSON(url, ms = 5000) {\n  const ctrl = new AbortController();\n  const id = setTimeout(() => ctrl.abort(), ms);\n  try {\n    const res = await fetch(url, { signal: ctrl.signal });\n    return await res.json();\n  } finally {\n    clearTimeout(id);\n  }\n}",
+    "language": "javascript",
+    "translations": {
+      "es": {
+        "title": "Fetch con tiempo límite",
+        "prompt": null,
+        "answer": null,
+        "explanation": "AbortController cancela una petición que se cuelga. Limpia el temporizador en finally para no dejar timers vivos."
+      },
+      "en": {
+        "title": "Fetch with a timeout",
+        "prompt": null,
+        "answer": null,
+        "explanation": "AbortController cancels a request that hangs. Clear the timer in finally so no timer stays alive."
+      }
+    }
+  },
+  {
+    "id": "prog-javascript-08",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "groupby",
+      "es2024"
+    ],
+    "code": "const people = [\n  { city: \"Madrid\" },\n  { city: \"Oslo\" },\n  { city: \"Madrid\" },\n];\n\nconst byCity = Object.groupBy(people, (p) => p.city);\nconsole.log(byCity.Madrid.length); // 2",
+    "language": "javascript",
+    "translations": {
+      "es": {
+        "title": "Agrupar con Object.groupBy",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ES2024 agrupa sin reducir. Devuelve un objeto cuyas claves son los valores de la función; usa un Map si necesitas claves no string."
+      },
+      "en": {
+        "title": "Group with Object.groupBy",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ES2024 groups without reduce. It returns an object keyed by the callback result; use a Map for non-string keys."
+      }
+    }
+  },
+  {
+    "id": "prog-javascript-09",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "event-loop",
+      "microtasks"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "¿Qué se ejecuta antes?",
+        "prompt": "¿Qué se registra primero: setTimeout(..., 0) o Promise.resolve().then(...)?",
+        "answer": "El callback de la promesa. Las microtareas se vacían antes de la siguiente macrotarea.",
+        "explanation": "Tras el script actual, el motor vacía la cola de microtareas (promesas) y luego toma el siguiente temporizador."
+      },
+      "en": {
+        "title": "What runs first?",
+        "prompt": "What is logged first: setTimeout(..., 0) or Promise.resolve().then(...)?",
+        "answer": "The promise callback. Microtasks drain before the next macrotask.",
+        "explanation": "After the current script, the engine drains the microtask queue (promises), then takes the next timer task."
+      }
+    }
+  },
+  {
+    "id": "prog-javascript-10",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "coercion",
+      "typeof"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "typeof null es 'object'",
+        "prompt": "¿Por qué typeof null devuelve \"object\"?",
+        "answer": null,
+        "explanation": "Un fallo del primer motor de JavaScript: la etiqueta de los objetos era 000 y null se representaba como 0. Corregirlo rompía la web."
+      },
+      "en": {
+        "title": "typeof null is 'object'",
+        "prompt": "Why does typeof null return \"object\"?",
+        "answer": null,
+        "explanation": "A bug in the first JavaScript engine: the type tag for objects was 000 and null was represented as 0. Fixing it would have broken the web."
+      }
+    }
+  },
+  {
+    "id": "prog-typescript-01",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "unions",
+      "narrowing"
+    ],
+    "code": "type Result =\n  | { ok: true; data: string }\n  | { ok: false; error: Error };\n\nfunction handle(r: Result) {\n  if (r.ok) return r.data.length;\n  return r.error.message;\n}",
+    "language": "typescript",
+    "translations": {
+      "es": {
+        "title": "Uniones discriminadas",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Un campo literal común permite que TypeScript estreche el tipo en cada rama. El compilador avisa si olvidas un caso."
+      },
+      "en": {
+        "title": "Discriminated unions",
+        "prompt": null,
+        "answer": null,
+        "explanation": "A shared literal field lets TypeScript narrow the type in each branch. The compiler warns when you forget a case."
+      }
+    }
+  },
+  {
+    "id": "prog-typescript-02",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "satisfies",
+      "literals"
+    ],
+    "code": "const routes = {\n  home: \"/\",\n  user: \"/users/:id\",\n} satisfies Record<string, `/${string}`>;\n\nroutes.home; // \"/\"",
+    "language": "typescript",
+    "translations": {
+      "es": {
+        "title": "satisfies conserva los literales",
+        "prompt": null,
+        "answer": null,
+        "explanation": "satisfies valida la forma sin ensanchar los tipos literales, algo que una anotación normal sí hace. Ideal para tablas de configuración."
+      },
+      "en": {
+        "title": "satisfies keeps literals",
+        "prompt": null,
+        "answer": null,
+        "explanation": "satisfies validates the shape without widening literal types, unlike a normal annotation. Ideal for configuration tables."
+      }
+    }
+  },
+  {
+    "id": "prog-typescript-03",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "generics",
+      "keyof"
+    ],
+    "code": "function pluck<T, K extends keyof T>(items: T[], key: K): T[K][] {\n  return items.map((item) => item[key]);\n}\n\nconst names = pluck([{ name: \"Ada\" }], \"name\");\n// string[]",
+    "language": "typescript",
+    "translations": {
+      "es": {
+        "title": "keyof en genéricos",
+        "prompt": null,
+        "answer": null,
+        "explanation": "K extends keyof T solo permite claves reales y el retorno es T[K][], no any. El error aparece al compilar."
+      },
+      "en": {
+        "title": "keyof in generics",
+        "prompt": null,
+        "answer": null,
+        "explanation": "K extends keyof T only allows real keys and the return is T[K][], not any. Mistakes fail at compile time."
+      }
+    }
+  },
+  {
+    "id": "prog-typescript-04",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "unknown",
+      "type-guard"
+    ],
+    "code": "function isUser(value: unknown): value is { name: string } {\n  return typeof value === \"object\" && value !== null &&\n    \"name\" in value &&\n    typeof (value as { name?: unknown }).name === \"string\";\n}",
+    "language": "typescript",
+    "translations": {
+      "es": {
+        "title": "unknown obliga a comprobar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "unknown no se puede usar sin estrechar. Un type guard con predicado value is T enseña el tipo al compilador y documenta la validación."
+      },
+      "en": {
+        "title": "unknown forces a check",
+        "prompt": null,
+        "answer": null,
+        "explanation": "unknown cannot be used without narrowing. A type guard with a value is T predicate teaches the compiler and documents the validation."
+      }
+    }
+  },
+  {
+    "id": "prog-typescript-05",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "template-literals",
+      "types"
+    ],
+    "code": "type Event = \"click\" | \"focus\";\ntype Handler = `on${Capitalize<Event>}`;\n// \"onClick\" | \"onFocus\"\n\nconst map: Record<Handler, () => void> = {\n  onClick() {},\n  onFocus() {},\n};",
+    "language": "typescript",
+    "translations": {
+      "es": {
+        "title": "Tipos de plantilla",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Los template literal types transforman strings en tiempo de compilación. Capitalize convierte click en Click."
+      },
+      "en": {
+        "title": "Template literal types",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Template literal types transform strings at compile time. Capitalize turns click into Click."
+      }
+    }
+  },
+  {
+    "id": "prog-typescript-06",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "utility-types",
+      "pick"
+    ],
+    "code": "interface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\ntype PublicUser = Omit<User, \"email\">;\ntype UserPreview = Pick<User, \"id\" | \"name\">;",
+    "language": "typescript",
+    "translations": {
+      "es": {
+        "title": "Tipos derivados",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Pick y Omit evitan duplicar la definición de User. Si cambia la fuente, los tipos derivados se actualizan."
+      },
+      "en": {
+        "title": "Derived types",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Pick and Omit avoid duplicating the User definition. When the source changes, derived types follow."
+      }
+    }
+  },
+  {
+    "id": "prog-typescript-07",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "readonly",
+      "arrays"
+    ],
+    "code": "function sum(values: readonly number[]): number {\n  return values.reduce((a, b) => a + b, 0);\n}\n\nconst xs = [1, 2, 3] as const;\nsum(xs);",
+    "language": "typescript",
+    "translations": {
+      "es": {
+        "title": "readonly no copia",
+        "prompt": null,
+        "answer": null,
+        "explanation": "readonly T[] impide mutar el array en la función, pero acepta arrays normales y readonly. as const convierte el literal en tupla de solo lectura."
+      },
+      "en": {
+        "title": "readonly does not copy",
+        "prompt": null,
+        "answer": null,
+        "explanation": "readonly T[] prevents mutation inside the function but accepts normal and readonly arrays. as const makes the literal a readonly tuple."
+      }
+    }
+  },
+  {
+    "id": "prog-typescript-08",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "filter",
+      "type-guard"
+    ],
+    "code": "const isDefined = <T>(value: T | null | undefined): value is T =>\n  value !== null && value !== undefined;\n\nconst values = [1, null, 2].filter(isDefined);\n// number[]",
+    "language": "typescript",
+    "translations": {
+      "es": {
+        "title": "Filtrar sin perder el tipo",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Un predicado de tipo en el callback hace que filter devuelva T[] en lugar de (T | null)[]."
+      },
+      "en": {
+        "title": "Filter without losing the type",
+        "prompt": null,
+        "answer": null,
+        "explanation": "A type predicate in the callback makes filter return T[] instead of (T | null)[]."
+      }
+    }
+  },
+  {
+    "id": "prog-typescript-09",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "interface",
+      "type"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "¿Interface o type?",
+        "prompt": "¿Cuándo conviene preferir interface sobre type en TypeScript?",
+        "answer": "Usa interface para formas de objeto públicas que puedan extenderse o fusionarse; type para uniones, tuplas, primitivos y tipos calculados.",
+        "explanation": "Ambos describen objetos. Las interfaces admiten declaration merging; los tipos son más expresivos pero no se pueden reabrir."
+      },
+      "en": {
+        "title": "Interface or type?",
+        "prompt": "When should you prefer interface over type in TypeScript?",
+        "answer": "Use interface for public object shapes that may be extended or merged; use type for unions, tuples, primitives and computed types.",
+        "explanation": "Both describe objects. Interfaces support declaration merging; types are more expressive but cannot be reopened."
+      }
+    }
+  },
+  {
+    "id": "prog-typescript-10",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "fact",
+    "difficulty": "advanced",
+    "tags": [
+      "structural-typing"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "TypeScript es estructural",
+        "prompt": "¿Dos clases no relacionadas con la misma forma satisfacen el mismo tipo?",
+        "answer": null,
+        "explanation": "Sí, salvo que tengan miembros privados o protegidos, que las hacen nominales. TypeScript compara estructura, no nombres."
+      },
+      "en": {
+        "title": "TypeScript is structural",
+        "prompt": "Do two unrelated classes with the same shape satisfy the same type?",
+        "answer": null,
+        "explanation": "Yes, unless they have private or protected members, which make them nominal. TypeScript compares structure, not names."
+      }
+    }
+  },
+  {
+    "id": "prog-python-01",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "dataclass",
+      "oop"
+    ],
+    "code": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Point:\n    x: float\n    y: float\n\np = Point(1.0, 2.0)\nprint(p)  # Point(x=1.0, y=2.0)",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "Dataclasses",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Generan __init__, __repr__ y comparación. frozen=True lo hace inmutable y hashable, útil como clave o en sets."
+      },
+      "en": {
+        "title": "Dataclasses",
+        "prompt": null,
+        "answer": null,
+        "explanation": "They generate __init__, __repr__ and equality. frozen=True makes instances immutable and hashable, useful as keys or in sets."
+      }
+    }
+  },
+  {
+    "id": "prog-python-02",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "pathlib",
+      "files"
+    ],
+    "code": "from pathlib import Path\n\nroot = Path(\"logs\")\nfor path in root.glob(\"*.log\"):\n    text = path.read_text(encoding=\"utf-8\")\n    print(path.name, len(text))",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "Rutas con pathlib",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Path evita concatenar strings y funciona en Linux, macOS y Windows. read_text indica la codificación explícitamente."
+      },
+      "en": {
+        "title": "Paths with pathlib",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Path avoids string concatenation and works on Linux, macOS and Windows. read_text makes the encoding explicit."
+      }
+    }
+  },
+  {
+    "id": "prog-python-03",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "loops",
+      "enumerate"
+    ],
+    "code": "names = [\"Ada\", \"Linus\", \"Grace\"]\n\nfor i, name in enumerate(names, start=1):\n    print(i, name)",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "enumerate",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Da índice y valor sin llevar un contador manual. start=1 ajusta la numeración para mostrar al usuario."
+      },
+      "en": {
+        "title": "enumerate",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Gives index and value without a manual counter. start=1 adjusts numbering for display."
+      }
+    }
+  },
+  {
+    "id": "prog-python-04",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "context-manager",
+      "resources"
+    ],
+    "code": "from contextlib import contextmanager\n\n@contextmanager\ndef section(title):\n    print(\"start\", title)\n    try:\n        yield\n    finally:\n        print(\"end\", title)\n\nwith section(\"build\"):\n    print(\"working\")",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "Context managers",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El bloque finally garantiza la limpieza aunque haya una excepción. with deja el código legible y simétrico."
+      },
+      "en": {
+        "title": "Context managers",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The finally block guarantees cleanup even if an exception happens. with keeps the code readable and symmetric."
+      }
+    }
+  },
+  {
+    "id": "prog-python-05",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "f-strings",
+      "format"
+    ],
+    "code": "value = 1234.5678\n\nprint(f\"{value:,.2f}\")   # 1,234.57\nprint(f\"{value:>12.2f}\") # right aligned\nprint(f\"{0.42:.1%}\")     # 42.0%",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "Formato con f-strings",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El mini-lenguaje de formato controla separadores, decimales, alineación y porcentajes sin concatenar strings."
+      },
+      "en": {
+        "title": "f-string formatting",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The format mini-language controls separators, decimals, alignment and percentages without string concatenation."
+      }
+    }
+  },
+  {
+    "id": "prog-python-06",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "comprehensions",
+      "collections"
+    ],
+    "code": "rows = [[1, 2], [3], [4, 5]]\n\nflat = [n for row in rows for n in row]\nsquares = {n: n * n for n in flat}\n\nprint(flat, squares)",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "Comprehensions anidadas",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Los for se leen en el mismo orden que los bucles: primero row, luego n. El dict comprehension construye el mapa en una pasada."
+      },
+      "en": {
+        "title": "Nested comprehensions",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The for clauses read in loop order: row first, then n. The dict comprehension builds the map in one pass."
+      }
+    }
+  },
+  {
+    "id": "prog-python-07",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "cache",
+      "recursion"
+    ],
+    "code": "from functools import cache\n\n@cache\ndef fib(n: int) -> int:\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(80))",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "Memoización con cache",
+        "prompt": null,
+        "answer": null,
+        "explanation": "cache guarda resultados por argumentos. La recursión exponencial pasa a lineal; requiere argumentos hashables."
+      },
+      "en": {
+        "title": "Memoization with cache",
+        "prompt": null,
+        "answer": null,
+        "explanation": "cache stores results per arguments. Exponential recursion becomes linear; arguments must be hashable."
+      }
+    }
+  },
+  {
+    "id": "prog-python-08",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "counter",
+      "collections"
+    ],
+    "code": "from collections import Counter\n\nwords = \"to be or not to be\".split()\ncounts = Counter(words)\n\nprint(counts.most_common(2))\n# [('to', 2), ('be', 2)]",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "Counter",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Cuenta elementos en una pasada y devuelve los más comunes. Las claves ausentes valen 0 en lugar de lanzar KeyError."
+      },
+      "en": {
+        "title": "Counter",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Counts items in one pass and returns the most common. Missing keys return 0 instead of raising KeyError."
+      }
+    }
+  },
+  {
+    "id": "prog-python-09",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "mutable-default",
+      "functions"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "La lista compartida",
+        "prompt": "¿Qué falla en def add(item, bucket=[]): bucket.append(item); return bucket?",
+        "answer": "La lista por defecto se crea una sola vez al definir la función, así que todas las llamadas la comparten.",
+        "explanation": "Usa bucket=None y crea una lista nueva dentro, o evita un valor por defecto mutable."
+      },
+      "en": {
+        "title": "The shared list trap",
+        "prompt": "What is wrong with def add(item, bucket=[]): bucket.append(item); return bucket?",
+        "answer": "The default list is created once when the function is defined, so every call shares it.",
+        "explanation": "Use bucket=None and create a new list inside, or avoid a mutable default."
+      }
+    }
+  },
+  {
+    "id": "prog-python-10",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "gil",
+      "threads"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Hilos y el GIL",
+        "prompt": "¿Pueden dos hilos de Python ejecutar bytecode CPU-bound a la vez?",
+        "answer": null,
+        "explanation": "No. El intérprete global de CPython permite que solo un hilo ejecute bytecode a la vez. Los hilos ayudan con E/S; para CPU usa procesos o extensiones nativas."
+      },
+      "en": {
+        "title": "Threads and the GIL",
+        "prompt": "Can two Python threads run CPU-bound bytecode at the same time?",
+        "answer": null,
+        "explanation": "No. CPython's global interpreter lock lets only one thread execute bytecode at once. Threads help with I/O; use processes or native extensions for CPU work."
+      }
+    }
+  },
+  {
+    "id": "prog-c-01",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "arrays",
+      "sizeof"
+    ],
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int values[] = { 3, 1, 4 };\n    size_t n = sizeof values / sizeof values[0];\n    printf(\"%zu\\n\", n);\n    return 0;\n}",
+    "language": "c",
+    "translations": {
+      "es": {
+        "title": "Tamaño de un array",
+        "prompt": null,
+        "answer": null,
+        "explanation": "sizeof values solo funciona donde el array no se ha convertido en puntero. Dentro de una función que lo recibe, usa un parámetro de longitud."
+      },
+      "en": {
+        "title": "Array length",
+        "prompt": null,
+        "answer": null,
+        "explanation": "sizeof values only works where the array has not decayed to a pointer. Inside a function that receives it, pass a length parameter."
+      }
+    }
+  },
+  {
+    "id": "prog-c-02",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "pointers",
+      "functions"
+    ],
+    "code": "void swap(int *a, int *b) {\n    int tmp = *a;\n    *a = *b;\n    *b = tmp;\n}\n\n/* swap(&x, &y); */",
+    "language": "c",
+    "translations": {
+      "es": {
+        "title": "Pasar por referencia",
+        "prompt": null,
+        "answer": null,
+        "explanation": "C pasa todo por valor. Para modificar el original se pasa la dirección y se desreferencia; comprueba que los punteros no sean NULL."
+      },
+      "en": {
+        "title": "Pass by reference",
+        "prompt": null,
+        "answer": null,
+        "explanation": "C passes everything by value. To modify the original, pass its address and dereference; check that pointers are not NULL."
+      }
+    }
+  },
+  {
+    "id": "prog-c-03",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "initialization",
+      "structs"
+    ],
+    "code": "struct Color { unsigned char r, g, b; };\n\nstruct Color red = { .r = 255, .g = 0, .b = 0 };\nint flags[8] = { [2] = 1, [7] = 1 };",
+    "language": "c",
+    "translations": {
+      "es": {
+        "title": "Inicialización designada",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Los inicializadores con nombre y los índices explícitos hacen el código claro. Los campos no mencionados se inicializan a cero."
+      },
+      "en": {
+        "title": "Designated initialization",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Named fields and explicit indexes make code clear. Unmentioned fields are initialized to zero."
+      }
+    }
+  },
+  {
+    "id": "prog-c-04",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "stdint",
+      "portability"
+    ],
+    "code": "#include <stdint.h>\n#include <inttypes.h>\n#include <stdio.h>\n\nuint32_t n = 42;\nprintf(\"%\" PRIu32 \"\\n\", n);",
+    "language": "c",
+    "translations": {
+      "es": {
+        "title": "Enteros de tamaño fijo",
+        "prompt": null,
+        "answer": null,
+        "explanation": "uint32_t garantiza 32 bits; int puede variar. Usa los macros PRI para imprimir sin depender del tamaño del tipo."
+      },
+      "en": {
+        "title": "Fixed-width integers",
+        "prompt": null,
+        "answer": null,
+        "explanation": "uint32_t guarantees 32 bits; int may vary. Use PRI macros to print without depending on the type size."
+      }
+    }
+  },
+  {
+    "id": "prog-c-05",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "static-assert",
+      "compile-time"
+    ],
+    "code": "#include <assert.h>\n#include <stdint.h>\n\nstatic_assert(sizeof(void *) == 8, \"expected 64-bit build\");\nstatic_assert(sizeof(int32_t) == 4, \"int32_t must be 32 bits\");\n\nint main(void) { return 0; }",
+    "language": "c",
+    "translations": {
+      "es": {
+        "title": "Comprobaciones en compilación",
+        "prompt": null,
+        "answer": null,
+        "explanation": "static_assert falla al compilar, no en producción. Detecta suposiciones de tamaño o configuración antes de ejecutar."
+      },
+      "en": {
+        "title": "Compile-time checks",
+        "prompt": null,
+        "answer": null,
+        "explanation": "static_assert fails during compilation, not in production. It catches size or configuration assumptions before runtime."
+      }
+    }
+  },
+  {
+    "id": "prog-c-06",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "qsort",
+      "comparators"
+    ],
+    "code": "#include <stdlib.h>\n\nint cmp_int(const void *a, const void *b) {\n    int x = *(const int *)a;\n    int y = *(const int *)b;\n    return (x > y) - (x < y);\n}\n\n/* qsort(values, n, sizeof values[0], cmp_int); */",
+    "language": "c",
+    "translations": {
+      "es": {
+        "title": "Comparador seguro para qsort",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Restar dos int puede desbordar y devolver el resultado contrario. Comparar y restar los booleanos evita el problema."
+      },
+      "en": {
+        "title": "Safe qsort comparator",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Subtracting two ints can overflow and return the wrong order. Comparing and subtracting the booleans avoids it."
+      }
+    }
+  },
+  {
+    "id": "prog-c-07",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "strings",
+      "snprintf"
+    ],
+    "code": "char buf[32];\nint n = snprintf(buf, sizeof buf, \"%s:%d\", host, port);\n\nif (n < 0 || (size_t)n >= sizeof buf) {\n    /* truncated */\n}",
+    "language": "c",
+    "translations": {
+      "es": {
+        "title": "Construir strings con snprintf",
+        "prompt": null,
+        "answer": null,
+        "explanation": "snprintf siempre termina en NUL y devuelve cuántos caracteres habría escrito. Compara con el tamaño para detectar truncamiento."
+      },
+      "en": {
+        "title": "Build strings with snprintf",
+        "prompt": null,
+        "answer": null,
+        "explanation": "snprintf always NUL-terminates and returns how many characters it would have written. Compare with the size to detect truncation."
+      }
+    }
+  },
+  {
+    "id": "prog-c-08",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "bitmask",
+      "enum"
+    ],
+    "code": "enum Perm {\n    PERM_READ  = 1u << 0,\n    PERM_WRITE = 1u << 1,\n    PERM_EXEC  = 1u << 2\n};\n\nunsigned p = PERM_READ | PERM_EXEC;\nif (p & PERM_READ) puts(\"readable\");",
+    "language": "c",
+    "translations": {
+      "es": {
+        "title": "Máscaras de bits",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Cada permiso ocupa un bit y se combinan con OR. Comprueba con AND; usa unsigned para evitar sorpresas con el bit de signo."
+      },
+      "en": {
+        "title": "Bit masks",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Each permission occupies one bit and they combine with OR. Test with AND; use unsigned to avoid sign-bit surprises."
+      }
+    }
+  },
+  {
+    "id": "prog-c-09",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "undefined-behavior",
+      "overflow"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Desbordamiento firmado",
+        "prompt": "¿Cuál es comportamiento indefinido: INT_MAX + 1 o UINT_MAX + 1?",
+        "answer": "INT_MAX + 1 es indefinido. La aritmética unsigned da la vuelta módulo 2^N.",
+        "explanation": "El compilador puede asumir que el desbordamiento firmado nunca ocurre y optimizar de forma agresiva. Usa unsigned para envolver o aritmética comprobada."
+      },
+      "en": {
+        "title": "Signed overflow",
+        "prompt": "Which is undefined behavior: INT_MAX + 1 or UINT_MAX + 1?",
+        "answer": "INT_MAX + 1 is undefined. Unsigned arithmetic wraps modulo 2^N.",
+        "explanation": "The compiler may assume signed overflow never happens and optimize aggressively. Use unsigned types for wrapping or checked arithmetic."
+      }
+    }
+  },
+  {
+    "id": "prog-c-10",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "arrays",
+      "syntax"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "i[arr] es C válido",
+        "prompt": "Si arr es un array e i un entero, ¿es válido i[arr]?",
+        "answer": null,
+        "explanation": "Sí. arr[i] se define como *(arr + i), y la suma es conmutativa, así que i[arr] significa lo mismo. Nunca lo uses en código real."
+      },
+      "en": {
+        "title": "i[arr] is legal C",
+        "prompt": "If arr is an array and i an integer, is i[arr] valid?",
+        "answer": null,
+        "explanation": "Yes. arr[i] is defined as *(arr + i), and addition is commutative, so i[arr] means the same. Never use it in real code."
+      }
+    }
+  },
+  {
+    "id": "prog-cpp-01",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "raii",
+      "unique_ptr"
+    ],
+    "code": "#include <iostream>\n#include <memory>\n\nstruct Widget { void run() const { std::cout << \"run\\n\"; } };\n\nint main() {\n    auto w = std::make_unique<Widget>();\n    w->run();\n} // freed here",
+    "language": "cpp",
+    "translations": {
+      "es": {
+        "title": "RAII con unique_ptr",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El objeto se libera al salir del ámbito, incluso con excepciones. make_unique evita new explícito y fugas."
+      },
+      "en": {
+        "title": "RAII with unique_ptr",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The object is freed when leaving scope, even on exceptions. make_unique avoids explicit new and leaks."
+      }
+    }
+  },
+  {
+    "id": "prog-cpp-02",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "structured-bindings",
+      "maps"
+    ],
+    "code": "#include <map>\n#include <string>\n\nstd::map<std::string, int> ages{{\"Ada\", 36}, {\"Linus\", 54}};\n\nfor (const auto& [name, age] : ages) {\n    // use name and age\n}",
+    "language": "cpp",
+    "translations": {
+      "es": {
+        "title": "Structured bindings",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Descomponen pares y tuplas en variables con nombre. Usa const auto& para no copiar cada elemento del mapa."
+      },
+      "en": {
+        "title": "Structured bindings",
+        "prompt": null,
+        "answer": null,
+        "explanation": "They unpack pairs and tuples into named variables. Use const auto& to avoid copying each map entry."
+      }
+    }
+  },
+  {
+    "id": "prog-cpp-03",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "constexpr",
+      "compile-time"
+    ],
+    "code": "constexpr int square(int x) { return x * x; }\nstatic_assert(square(5) == 25);\n\nint main() {\n    int buffer[square(4)];\n    return 0;\n}",
+    "language": "cpp",
+    "translations": {
+      "es": {
+        "title": "constexpr",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Se evalúa en compilación cuando es posible. Sirve para constantes, tamaños de array y comprobaciones estáticas."
+      },
+      "en": {
+        "title": "constexpr",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Evaluated at compile time when possible. Useful for constants, array sizes and static checks."
+      }
+    }
+  },
+  {
+    "id": "prog-cpp-04",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "range-for",
+      "references"
+    ],
+    "code": "#include <vector>\n\nstd::vector<int> xs{1, 2, 3};\nint total = 0;\n\nfor (int x : xs) total += x;\nfor (int& x : xs) x *= 2;",
+    "language": "cpp",
+    "translations": {
+      "es": {
+        "title": "Range-for",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Por valor para tipos pequeños; por referencia para modificar o evitar copias. Usa const auto& para objetos caros de solo lectura."
+      },
+      "en": {
+        "title": "Range-for",
+        "prompt": null,
+        "answer": null,
+        "explanation": "By value for small types; by reference to modify or avoid copies. Use const auto& for expensive read-only objects."
+      }
+    }
+  },
+  {
+    "id": "prog-cpp-05",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "optional",
+      "errors"
+    ],
+    "code": "#include <optional>\n#include <string>\n\nstd::optional<int> parse(const std::string& s) {\n    try {\n        return std::stoi(s);\n    } catch (...) {\n        return std::nullopt;\n    }\n}",
+    "language": "cpp",
+    "translations": {
+      "es": {
+        "title": "std::optional",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Representa ausencia sin un centinela como -1. El llamador debe comprobar has_value() o usar value_or()."
+      },
+      "en": {
+        "title": "std::optional",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Represents absence without a sentinel like -1. The caller must check has_value() or use value_or()."
+      }
+    }
+  },
+  {
+    "id": "prog-cpp-06",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "string_view",
+      "performance"
+    ],
+    "code": "#include <iostream>\n#include <string>\n#include <string_view>\n\nvoid print(std::string_view s) { std::cout << s << \"\\n\"; }\n\nint main() {\n    print(\"literal\");\n    std::string owned = \"heap\";\n    print(owned);\n}",
+    "language": "cpp",
+    "translations": {
+      "es": {
+        "title": "string_view",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Vista no propietaria: no copia ni asigna. Nunca debe sobrevivir al string original; úsala en parámetros de solo lectura."
+      },
+      "en": {
+        "title": "string_view",
+        "prompt": null,
+        "answer": null,
+        "explanation": "A non-owning view: no copy or allocation. It must never outlive the original string; use it for read-only parameters."
+      }
+    }
+  },
+  {
+    "id": "prog-cpp-07",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "lambdas",
+      "algorithms"
+    ],
+    "code": "#include <algorithm>\n#include <vector>\n\nstd::vector<int> xs{4, 1, 3};\nstd::sort(xs.begin(), xs.end(), [](int a, int b) {\n    return a > b;\n});",
+    "language": "cpp",
+    "translations": {
+      "es": {
+        "title": "Lambdas",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Un comparador inline evita una función suelta. La lista de captura controla qué variables ve; sin capturas puede convertirse en puntero a función."
+      },
+      "en": {
+        "title": "Lambdas",
+        "prompt": null,
+        "answer": null,
+        "explanation": "An inline comparator avoids a standalone function. The capture list controls visible variables; a captureless lambda can convert to a function pointer."
+      }
+    }
+  },
+  {
+    "id": "prog-cpp-08",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "erase-remove",
+      "containers"
+    ],
+    "code": "#include <algorithm>\n#include <vector>\n\nstd::vector<int> xs{1, 2, 3, 4};\nxs.erase(\n    std::remove_if(xs.begin(), xs.end(),\n                   [](int x) { return x % 2 == 0; }),\n    xs.end());",
+    "language": "cpp",
+    "translations": {
+      "es": {
+        "title": "Idioma erase-remove",
+        "prompt": null,
+        "answer": null,
+        "explanation": "remove_if mueve los elementos conservados y devuelve el nuevo final; erase recorta el vector. En C++20 existe std::erase_if."
+      },
+      "en": {
+        "title": "Erase-remove idiom",
+        "prompt": null,
+        "answer": null,
+        "explanation": "remove_if moves the kept elements and returns the new end; erase shrinks the vector. C++20 has std::erase_if."
+      }
+    }
+  },
+  {
+    "id": "prog-cpp-09",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "move-semantics",
+      "rvalues"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "¿Qué mueve std::move?",
+        "prompt": "¿std::move(x) mueve algo realmente?",
+        "answer": "No. Es un cast a referencia rvalue; el movimiento ocurre solo si se elige un constructor o asignación de movimiento.",
+        "explanation": "El objeto movido queda válido pero sin estado especificado. No lo uses después salvo para destruirlo o reasignarlo."
+      },
+      "en": {
+        "title": "What does std::move move?",
+        "prompt": "Does std::move(x) actually move anything?",
+        "answer": "No. It is a cast to an rvalue reference; the move happens only if a move constructor or assignment is chosen.",
+        "explanation": "The moved-from object stays valid but unspecified. Do not use it afterwards except to destroy or reassign it."
+      }
+    }
+  },
+  {
+    "id": "prog-cpp-10",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "fact",
+    "difficulty": "advanced",
+    "tags": [
+      "undefined-behavior",
+      "optimization"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "El comportamiento indefinido viaja al pasado",
+        "prompt": "¿Puede el UB anterior en una función romper código que se ejecuta antes?",
+        "answer": null,
+        "explanation": "Los compiladores razonan globalmente: si un camino llegaría a UB, asumen que nunca ocurre y pueden eliminar o reordenar código no relacionado. Mantén definidos todos los caminos."
+      },
+      "en": {
+        "title": "Undefined behavior can travel back in time",
+        "prompt": "Can earlier undefined behavior in a function break code that runs before it?",
+        "answer": null,
+        "explanation": "Compilers reason globally: if a path would hit UB, they assume it never happens and may remove or reorder unrelated code. Keep every path defined."
+      }
+    }
+  },
+  {
+    "id": "prog-rust-01",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "result",
+      "error-handling"
+    ],
+    "code": "use std::fs;\n\nfn read_len(path: &str) -> Result<usize, std::io::Error> {\n    let text = fs::read_to_string(path)?;\n    Ok(text.len())\n}",
+    "language": "rust",
+    "translations": {
+      "es": {
+        "title": "El operador ?",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Devuelve el error de inmediato y convierte el tipo con From. main también puede devolver Result para propagar errores."
+      },
+      "en": {
+        "title": "The ? operator",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Returns the error early and converts its type with From. main can also return Result to propagate errors."
+      }
+    }
+  },
+  {
+    "id": "prog-rust-02",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "iterators",
+      "collect"
+    ],
+    "code": "fn main() {\n    let nums = [1, 2, 3, 4, 5];\n    let doubled: Vec<i32> = nums\n        .iter()\n        .filter(|n| *n % 2 == 0)\n        .map(|n| n * 2)\n        .collect();\n    println!(\"{doubled:?}\");\n}",
+    "language": "rust",
+    "translations": {
+      "es": {
+        "title": "Iteradores",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Los adaptadores son perezosos; collect los ejecuta. Se optimizan como bucles y evitan índices manuales."
+      },
+      "en": {
+        "title": "Iterators",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Adapters are lazy; collect drives them. They optimize like loops and avoid manual indexes."
+      }
+    }
+  },
+  {
+    "id": "prog-rust-03",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "lifetimes",
+      "borrowing"
+    ],
+    "code": "fn longest<'a>(a: &'a str, b: &'a str) -> &'a str {\n    if a.len() >= b.len() {\n        a\n    } else {\n        b\n    }\n}",
+    "language": "rust",
+    "translations": {
+      "es": {
+        "title": "Lifetimes",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El lifetime 'a ata la salida a la vida de las entradas. No asigna memoria: solo demuestra al compilador que la referencia es válida."
+      },
+      "en": {
+        "title": "Lifetimes",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The 'a lifetime ties the output to the inputs' lifetime. It allocates nothing: it only proves to the compiler that the reference is valid."
+      }
+    }
+  },
+  {
+    "id": "prog-rust-04",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "enums",
+      "pattern-matching"
+    ],
+    "code": "enum Shape {\n    Circle(f64),\n    Rect { w: f64, h: f64 },\n}\n\nfn area(s: &Shape) -> f64 {\n    match s {\n        Shape::Circle(r) => 3.14159 * r * r,\n        Shape::Rect { w, h } => w * h,\n    }\n}",
+    "language": "rust",
+    "translations": {
+      "es": {
+        "title": "Enums con datos",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Rust combina variantes y datos en un tipo algebraico. match debe cubrir todas las variantes o el compilador falla."
+      },
+      "en": {
+        "title": "Enums with data",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Rust combines variants and data in an algebraic type. match must cover every variant or the compiler fails."
+      }
+    }
+  },
+  {
+    "id": "prog-rust-05",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "traits",
+      "impl"
+    ],
+    "code": "trait Summary {\n    fn summary(&self) -> String;\n}\n\nimpl Summary for String {\n    fn summary(&self) -> String {\n        format!(\"{}...\", &self[..self.len().min(10)])\n    }\n}",
+    "language": "rust",
+    "translations": {
+      "es": {
+        "title": "Traits",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Definen comportamiento compartido sin herencia. Puedes implementar un trait para tipos que no controlas y añadir métodos por defecto."
+      },
+      "en": {
+        "title": "Traits",
+        "prompt": null,
+        "answer": null,
+        "explanation": "They define shared behavior without inheritance. You can implement a trait for types you do not own and provide default methods."
+      }
+    }
+  },
+  {
+    "id": "prog-rust-06",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "option",
+      "combinators"
+    ],
+    "code": "fn main() {\n    let name: Option<&str> = None;\n\n    let len = name.map(str::len).unwrap_or(0);\n    let display = name.unwrap_or(\"anonymous\");\n\n    println!(\"{len} {display}\");\n}",
+    "language": "rust",
+    "translations": {
+      "es": {
+        "title": "Combinadores de Option",
+        "prompt": null,
+        "answer": null,
+        "explanation": "map transforma el valor, unwrap_or da un valor por defecto y unwrap_or_else lo calcula solo si hace falta. Evitan match para casos simples."
+      },
+      "en": {
+        "title": "Option combinators",
+        "prompt": null,
+        "answer": null,
+        "explanation": "map transforms the value, unwrap_or gives a default and unwrap_or_else computes one lazily. They avoid match for simple cases."
+      }
+    }
+  },
+  {
+    "id": "prog-rust-07",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "threads",
+      "send-sync"
+    ],
+    "code": "use std::thread;\n\nfn main() {\n    let handles: Vec<_> = (0..3)\n        .map(|i| thread::spawn(move || i * i))\n        .collect();\n\n    let sum: i32 = handles\n        .into_iter()\n        .map(|h| h.join().unwrap())\n        .sum();\n\n    println!(\"{sum}\");\n}",
+    "language": "rust",
+    "translations": {
+      "es": {
+        "title": "Hilos y move",
+        "prompt": null,
+        "answer": null,
+        "explanation": "move captura cada i por valor en su hilo. join propaga pánicos; el compilador exige Send y Sync donde corresponda."
+      },
+      "en": {
+        "title": "Threads and move",
+        "prompt": null,
+        "answer": null,
+        "explanation": "move captures each i by value in its thread. join propagates panics; the compiler enforces Send and Sync where needed."
+      }
+    }
+  },
+  {
+    "id": "prog-rust-08",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "strings",
+      "str"
+    ],
+    "code": "fn greet(name: &str) -> String {\n    format!(\"Hello, {name}!\")\n}\n\nfn main() {\n    let owned = String::from(\"Ada\");\n    println!(\"{}\", greet(&owned));\n    println!(\"{}\", greet(\"Linus\"));\n}",
+    "language": "rust",
+    "translations": {
+      "es": {
+        "title": "String frente a &str",
+        "prompt": null,
+        "answer": null,
+        "explanation": "&str acepta literales y préstamos de String; devuelve String cuando necesitas poseer el texto. Evita clonar solo para pasar un parámetro."
+      },
+      "en": {
+        "title": "String vs &str",
+        "prompt": null,
+        "answer": null,
+        "explanation": "&str accepts literals and borrowed Strings; return String when you need to own the text. Avoid cloning just to pass a parameter."
+      }
+    }
+  },
+  {
+    "id": "prog-rust-09",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "ownership",
+      "move"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "¿Movido o copiado?",
+        "prompt": "Tras let a = String::from(\"hi\"); let b = a;, ¿puedes usar a?",
+        "answer": "No. String no es Copy; el valor se mueve a b y a deja de ser válido.",
+        "explanation": "Usa a.clone() para una copia profunda o presta con &a. Los tipos Copy, que viven en la pila, permiten usar ambos."
+      },
+      "en": {
+        "title": "Moved or copied?",
+        "prompt": "After let a = String::from(\"hi\"); let b = a;, can you still use a?",
+        "answer": "No. String is not Copy; the value moves to b and a becomes invalid.",
+        "explanation": "Use a.clone() for a deep copy or borrow with &a. Copy types, which live on the stack, keep both usable."
+      }
+    }
+  },
+  {
+    "id": "prog-rust-10",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "null",
+      "option"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Rust no tiene null",
+        "prompt": "¿Cómo representa Rust un valor ausente sin null?",
+        "answer": null,
+        "explanation": "Con Option<T>: None o Some(valor). El compilador obliga a manejar None, eliminando los desreferenciados nulos."
+      },
+      "en": {
+        "title": "Rust has no null",
+        "prompt": "How does Rust represent a missing value without null?",
+        "answer": null,
+        "explanation": "With Option<T>: None or Some(value). The compiler forces you to handle None, eliminating null dereferences."
+      }
+    }
+  },
+  {
+    "id": "prog-go-01",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "errors",
+      "wrapping"
+    ],
+    "code": "func read(path string) ([]byte, error) {\n    data, err := os.ReadFile(path)\n    if err != nil {\n        return nil, fmt.Errorf(\"read %s: %w\", path, err)\n    }\n    return data, nil\n}",
+    "language": "go",
+    "translations": {
+      "es": {
+        "title": "Envolver errores",
+        "prompt": null,
+        "answer": null,
+        "explanation": "%w envuelve el error original; errors.Is y errors.As pueden inspeccionarlo. %v solo conserva el texto y rompe la cadena."
+      },
+      "en": {
+        "title": "Wrapping errors",
+        "prompt": null,
+        "answer": null,
+        "explanation": "%w wraps the original error; errors.Is and errors.As can inspect it. %v only keeps the text and breaks the chain."
+      }
+    }
+  },
+  {
+    "id": "prog-go-02",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "goroutines",
+      "waitgroup"
+    ],
+    "code": "var wg sync.WaitGroup\n\nfor i := 0; i < 3; i++ {\n    wg.Add(1)\n    go func(n int) {\n        defer wg.Done()\n        fmt.Println(n)\n    }(i)\n}\nwg.Wait()",
+    "language": "go",
+    "translations": {
+      "es": {
+        "title": "Goroutines con WaitGroup",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Add debe ejecutarse antes de lanzar la goroutine. Pasar i como argumento evita capturar la variable del bucle en versiones antiguas de Go."
+      },
+      "en": {
+        "title": "Goroutines with WaitGroup",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Add must run before starting the goroutine. Passing i as an argument avoids capturing the loop variable in older Go versions."
+      }
+    }
+  },
+  {
+    "id": "prog-go-03",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "defer",
+      "files"
+    ],
+    "code": "f, err := os.Open(\"data.txt\")\nif err != nil {\n    return err\n}\ndefer f.Close()\n\nscanner := bufio.NewScanner(f)\nfor scanner.Scan() {\n    fmt.Println(scanner.Text())\n}\nreturn scanner.Err()",
+    "language": "go",
+    "translations": {
+      "es": {
+        "title": "defer y cierre de archivos",
+        "prompt": null,
+        "answer": null,
+        "explanation": "defer se ejecuta al volver, en orden LIFO. Comprueba scanner.Err(): un escaneo puede fallar a mitad sin entrar en el bucle."
+      },
+      "en": {
+        "title": "defer and file closing",
+        "prompt": null,
+        "answer": null,
+        "explanation": "defer runs on return, in LIFO order. Check scanner.Err(): scanning can fail midway without entering the loop."
+      }
+    }
+  },
+  {
+    "id": "prog-go-04",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "slices",
+      "append"
+    ],
+    "code": "xs := []int{1, 2, 3}\nys := xs[1:]      // shares the backing array\nys[0] = 20\nfmt.Println(xs)   // [1 20 3]\n\nzs := append([]int(nil), xs...) // explicit copy",
+    "language": "go",
+    "translations": {
+      "es": {
+        "title": "Slices comparten memoria",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Un slice es una vista sobre un array. Modificar una subvista afecta al original; append puede reasignar. Copia con copy o append a nil."
+      },
+      "en": {
+        "title": "Slices share memory",
+        "prompt": null,
+        "answer": null,
+        "explanation": "A slice is a view over an array. Modifying a sub-slice affects the original; append may reallocate. Copy with copy or append to nil."
+      }
+    }
+  },
+  {
+    "id": "prog-go-05",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "interfaces",
+      "methods"
+    ],
+    "code": "type Shape interface {\n    Area() float64\n}\n\ntype Rect struct{ W, H float64 }\n\nfunc (r Rect) Area() float64 { return r.W * r.H }\n\nvar s Shape = Rect{W: 2, H: 3}\nfmt.Println(s.Area())",
+    "language": "go",
+    "translations": {
+      "es": {
+        "title": "Interfaces implícitas",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Un tipo satisface la interfaz sin declararlo. Define interfaces pequeñas en el consumidor; el receptor por valor copia el struct."
+      },
+      "en": {
+        "title": "Implicit interfaces",
+        "prompt": null,
+        "answer": null,
+        "explanation": "A type satisfies the interface without declaring it. Define small interfaces at the consumer; a value receiver copies the struct."
+      }
+    }
+  },
+  {
+    "id": "prog-go-06",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "context",
+      "http"
+    ],
+    "code": "ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)\ndefer cancel()\n\nreq, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)\nif err != nil {\n    return err\n}\nresp, err := http.DefaultClient.Do(req)",
+    "language": "go",
+    "translations": {
+      "es": {
+        "title": "Cancelación con context",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El timeout cancela la petición y se propaga a las capas que respetan context. Llama siempre a cancel para liberar recursos."
+      },
+      "en": {
+        "title": "Cancellation with context",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The timeout cancels the request and propagates to layers that respect context. Always call cancel to release resources."
+      }
+    }
+  },
+  {
+    "id": "prog-go-07",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "json",
+      "struct-tags"
+    ],
+    "code": "type User struct {\n    ID    int    `json:\"id\"`\n    Email string `json:\"email,omitempty\"`\n    Pass  string `json:\"-\"`\n}\n\ndata, _ := json.Marshal(User{ID: 1})",
+    "language": "go",
+    "translations": {
+      "es": {
+        "title": "Etiquetas JSON",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Las struct tags renombran campos, omiten vacíos y excluyen secretos. Al deserializar, los nombres coinciden sin distinguir mayúsculas."
+      },
+      "en": {
+        "title": "JSON struct tags",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Struct tags rename fields, omit empty values and exclude secrets. When unmarshalling, names match case-insensitively."
+      }
+    }
+  },
+  {
+    "id": "prog-go-08",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "select",
+      "channels"
+    ],
+    "code": "select {\ncase msg := <-jobs:\n    fmt.Println(\"job\", msg)\ncase <-time.After(time.Second):\n    fmt.Println(\"timeout\")\ncase <-ctx.Done():\n    return ctx.Err()\n}",
+    "language": "go",
+    "translations": {
+      "es": {
+        "title": "select",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Espera al primer canal listo; si varios lo están, elige al azar. En bucles evita time.After repetido: crea un timer reutilizable."
+      },
+      "en": {
+        "title": "select",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Waits for the first ready channel; if several are ready, it picks randomly. In loops avoid repeated time.After: reuse a timer."
+      }
+    }
+  },
+  {
+    "id": "prog-go-09",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "slices",
+      "nil"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "nil frente a slice vacío",
+        "prompt": "¿Son iguales var xs []int y xs := []int{}?",
+        "answer": "Ambos tienen longitud 0, pero solo el primero es nil. JSON codifica nil como null y el slice vacío como [].",
+        "explanation": "Usa nil para ausencia y []T{} cuando la API exige un array vacío. append funciona con ambos."
+      },
+      "en": {
+        "title": "nil vs empty slice",
+        "prompt": "Are var xs []int and xs := []int{} the same?",
+        "answer": "Both have length 0, but only the first is nil. JSON encodes nil as null and the empty slice as [].",
+        "explanation": "Use nil for absence and []T{} when an API requires an empty array. append works on both."
+      }
+    }
+  },
+  {
+    "id": "prog-go-10",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "goroutines",
+      "runtime"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Las goroutines no son hilos del SO",
+        "prompt": "¿Pueden miles de goroutines correr sobre unos pocos hilos del sistema?",
+        "answer": null,
+        "explanation": "Sí. El runtime de Go multiplexa goroutines sobre hilos del SO. Empiezan con una pila pequeña que crece según hace falta, así que la concurrencia es barata."
+      },
+      "en": {
+        "title": "Goroutines are not OS threads",
+        "prompt": "Can thousands of goroutines run on a few OS threads?",
+        "answer": null,
+        "explanation": "Yes. The Go runtime multiplexes goroutines onto OS threads. They start with a small stack that grows as needed, so cheap concurrency is normal."
+      }
+    }
+  },
+  {
+    "id": "prog-bash-01",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "strict-mode",
+      "scripts"
+    ],
+    "code": "#!/usr/bin/env bash\nset -euo pipefail\nIFS=$'\\n\\t'\n\nname=${1:?usage: $0 <name>}\nprintf 'Hello, %s\\n' \"$name\"",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Modo estricto",
+        "prompt": null,
+        "answer": null,
+        "explanation": "-e sale al fallar un comando, -u trata variables sin definir como error y pipefail conserva fallos en tuberías. Ajusta IFS para no romper palabras."
+      },
+      "en": {
+        "title": "Strict mode",
+        "prompt": null,
+        "answer": null,
+        "explanation": "-e exits on a failed command, -u treats unset variables as errors and pipefail keeps pipeline failures. Adjust IFS to avoid word splitting."
+      }
+    }
+  },
+  {
+    "id": "prog-bash-02",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "find",
+      "loops"
+    ],
+    "code": "find . -type f -name '*.log' -print0 |\n  while IFS= read -r -d '' file; do\n    printf '%s\\n' \"$file\"\n  done",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Nombres con espacios",
+        "prompt": null,
+        "answer": null,
+        "explanation": "find -print0 y read -d '' separan por NUL, así que espacios y saltos de línea no rompen el bucle. Nunca parsees la salida de ls."
+      },
+      "en": {
+        "title": "Names with spaces",
+        "prompt": null,
+        "answer": null,
+        "explanation": "find -print0 and read -d '' split on NUL, so spaces and newlines cannot break the loop. Never parse ls output."
+      }
+    }
+  },
+  {
+    "id": "prog-bash-03",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "parameter-expansion",
+      "strings"
+    ],
+    "code": "file=\"report.tar.gz\"\n\necho \"${file%.gz}\"              # report.tar\necho \"${file%%.*}\"              # report\necho \"${file/report/summary}\"   # summary.tar.gz\necho \"${#file}\"                 # 13",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Expansión de parámetros",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Elimina sufijos, sustituye texto y cuenta caracteres sin lanzar un proceso. % quita lo más corto; %% lo más largo."
+      },
+      "en": {
+        "title": "Parameter expansion",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Remove suffixes, replace text and count characters without spawning a process. % removes the shortest match; %% the longest."
+      }
+    }
+  },
+  {
+    "id": "prog-bash-04",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "trap",
+      "cleanup"
+    ],
+    "code": "tmp=$(mktemp -d)\ncleanup() {\n  rm -rf -- \"$tmp\"\n}\ntrap cleanup EXIT INT TERM\n\ncp data.csv \"$tmp/\"\n# work inside \"$tmp\"",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Limpiar con trap",
+        "prompt": null,
+        "answer": null,
+        "explanation": "trap ejecuta la limpieza al salir, incluso por señal o error. Usa -- con rm y entrecomilla para evitar borrados accidentales."
+      },
+      "en": {
+        "title": "Clean up with trap",
+        "prompt": null,
+        "answer": null,
+        "explanation": "trap runs cleanup on exit, even on a signal or error. Use -- with rm and quote paths to avoid accidental deletion."
+      }
+    }
+  },
+  {
+    "id": "prog-bash-05",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "arrays",
+      "loops"
+    ],
+    "code": "hosts=(web1 web2 db1)\n\nfor host in \"${hosts[@]}\"; do\n  ssh \"$host\" uptime\ndone\n\nprintf '%s\\n' \"${#hosts[@]} hosts\"",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Arrays",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Usa \"${arr[@]}\" para preservar cada elemento; sin comillas se vuelve a dividir. ${#arr[@]} da la longitud. Para claves usa declare -A."
+      },
+      "en": {
+        "title": "Arrays",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Use \"${arr[@]}\" to preserve each element; without quotes it word-splits again. ${#arr[@]} is the length. For keys use declare -A."
+      }
+    }
+  },
+  {
+    "id": "prog-bash-06",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "heredoc",
+      "files"
+    ],
+    "code": "cat > config.env <<'EOF'\nAPP_ENV=production\nDEBUG=false\nEOF",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Here-doc literal",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El delimitador entre comillas evita que el shell expanda $ o backticks. Cambia > por >> para añadir en lugar de sobrescribir."
+      },
+      "en": {
+        "title": "Literal here-doc",
+        "prompt": null,
+        "answer": null,
+        "explanation": "A quoted delimiter stops the shell from expanding $ or backticks. Change > to >> to append instead of overwrite."
+      }
+    }
+  },
+  {
+    "id": "prog-bash-07",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "getopts",
+      "cli"
+    ],
+    "code": "while getopts \":o:v\" opt; do\n  case $opt in\n    o) out=$OPTARG ;;\n    v) verbose=1 ;;\n    :) echo \"missing value for -$OPTARG\" >&2; exit 2 ;;\n    \\?) echo \"invalid option -$OPTARG\" >&2; exit 2 ;;\n  esac\ndone\nshift $((OPTIND - 1))",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Opciones con getopts",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El ':' inicial activa el modo silencioso y distingue valor ausente de opción inválida. Desplaza los argumentos posicionales al final."
+      },
+      "en": {
+        "title": "Options with getopts",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The leading ':' enables silent mode and distinguishes a missing value from an invalid option. Shift positional arguments afterwards."
+      }
+    }
+  },
+  {
+    "id": "prog-bash-08",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "process-substitution",
+      "subshell"
+    ],
+    "code": "while read -r line; do\n  printf '%s\\n' \"$line\"\ndone < <(grep -v '^#' config.txt)",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Process substitution",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Evita el subshell que crea una tubería, así las variables del bucle sobreviven. Es específico de Bash, no de sh."
+      },
+      "en": {
+        "title": "Process substitution",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Avoids the subshell created by a pipe, so loop variables survive. It is Bash-specific, not sh."
+      }
+    }
+  },
+  {
+    "id": "prog-bash-09",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "test",
+      "conditionals"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "¿[ o [[?",
+        "prompt": "¿Por qué preferir [[ ... ]] sobre [ ... ] en Bash?",
+        "answer": "[[ ]] es una palabra clave de Bash: maneja variables sin comillas con seguridad, admite &&, ||, =~ y patrones, y no divide palabras.",
+        "explanation": "[ es un comando (test), así que una variable vacía o un glob pueden romperlo. Aun así, entrecomilla por portabilidad."
+      },
+      "en": {
+        "title": "[ or [[?",
+        "prompt": "Why prefer [[ ... ]] over [ ... ] in Bash?",
+        "answer": "[[ ]] is a Bash keyword: it handles unquoted variables safely, supports &&, ||, =~ and pattern matching, and does not word-split.",
+        "explanation": "[ is a command (test), so an empty variable or a glob can break it. Still quote for portability."
+      }
+    }
+  },
+  {
+    "id": "prog-bash-10",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "shebang",
+      "portability"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "¿Por qué env en el shebang?",
+        "prompt": "¿Por qué escribir #!/usr/bin/env bash en lugar de #!/bin/bash?",
+        "answer": null,
+        "explanation": "env busca bash en PATH, lo que importa en macOS, NixOS y entornos virtuales donde bash no está en /bin/bash. En entornos endurecidos es algo menos predecible."
+      },
+      "en": {
+        "title": "Why env in the shebang?",
+        "prompt": "Why write #!/usr/bin/env bash instead of #!/bin/bash?",
+        "answer": null,
+        "explanation": "env finds bash on PATH, which matters on macOS, NixOS and virtualenvs where bash is not at /bin/bash. It is slightly less predictable in hardened environments."
+      }
+    }
+  },
+  {
+    "id": "prog-sql-01",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "window-functions",
+      "ranking"
+    ],
+    "code": "SELECT\n  employee_id,\n  department_id,\n  salary,\n  RANK() OVER (\n    PARTITION BY department_id\n    ORDER BY salary DESC\n  ) AS rank_in_dept\nFROM employees;",
+    "language": "sql",
+    "translations": {
+      "es": {
+        "title": "Funciones de ventana",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Calculan por partición sin colapsar filas. RANK comparte puesto y salta números; DENSE_RANK no salta; ROW_NUMBER es único."
+      },
+      "en": {
+        "title": "Window functions",
+        "prompt": null,
+        "answer": null,
+        "explanation": "They compute per partition without collapsing rows. RANK shares ties and skips numbers; DENSE_RANK does not skip; ROW_NUMBER is unique."
+      }
+    }
+  },
+  {
+    "id": "prog-sql-02",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "cte",
+      "recursion"
+    ],
+    "code": "WITH RECURSIVE chain AS (\n  SELECT id, manager_id, 1 AS depth\n  FROM employees\n  WHERE manager_id IS NULL\n  UNION ALL\n  SELECT e.id, e.manager_id, c.depth + 1\n  FROM employees e\n  JOIN chain c ON e.manager_id = c.id\n)\nSELECT * FROM chain;",
+    "language": "sql",
+    "translations": {
+      "es": {
+        "title": "CTE recursiva",
+        "prompt": null,
+        "answer": null,
+        "explanation": "La parte ancla inicia el resultado; la recursiva se repite hasta no devolver filas. En jerarquías reales añade un límite para evitar ciclos."
+      },
+      "en": {
+        "title": "Recursive CTE",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The anchor seeds the result; the recursive term repeats until it returns no rows. In real hierarchies add a depth limit to avoid cycles."
+      }
+    }
+  },
+  {
+    "id": "prog-sql-03",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "upsert",
+      "postgresql"
+    ],
+    "code": "INSERT INTO users (id, email)\nVALUES (1, 'a@example.com')\nON CONFLICT (id) DO UPDATE\nSET email = EXCLUDED.email\nRETURNING id, email;",
+    "language": "sql",
+    "translations": {
+      "es": {
+        "title": "Upsert en PostgreSQL",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ON CONFLICT necesita un índice único. EXCLUDED es la fila propuesta; MySQL usa ON DUPLICATE KEY UPDATE y SQL Server MERGE."
+      },
+      "en": {
+        "title": "PostgreSQL upsert",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ON CONFLICT needs a unique index. EXCLUDED is the proposed row; MySQL uses ON DUPLICATE KEY UPDATE and SQL Server uses MERGE."
+      }
+    }
+  },
+  {
+    "id": "prog-sql-04",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "indexes",
+      "explain"
+    ],
+    "code": "CREATE INDEX idx_orders_customer_created\n  ON orders (customer_id, created_at DESC);\n\nEXPLAIN ANALYZE\nSELECT * FROM orders\nWHERE customer_id = 42\nORDER BY created_at DESC\nLIMIT 10;",
+    "language": "sql",
+    "translations": {
+      "es": {
+        "title": "Índice compuesto",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El orden importa: sirve para customer_id y para customer_id + created_at, no solo para created_at. EXPLAIN ANALYZE confirma el plan real."
+      },
+      "en": {
+        "title": "Composite index",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Column order matters: it serves customer_id and customer_id + created_at, not created_at alone. EXPLAIN ANALYZE confirms the real plan."
+      }
+    }
+  },
+  {
+    "id": "prog-sql-05",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "group-by",
+      "having"
+    ],
+    "code": "SELECT\n  department_id,\n  COUNT(*) AS people,\n  AVG(salary) AS avg_salary\nFROM employees\nGROUP BY department_id\nHAVING COUNT(*) >= 5\nORDER BY avg_salary DESC;",
+    "language": "sql",
+    "translations": {
+      "es": {
+        "title": "Agrupar y filtrar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "WHERE filtra filas antes de agrupar; HAVING filtra grupos ya agregados. ORDER BY puede usar el alias en muchos motores."
+      },
+      "en": {
+        "title": "Group and filter",
+        "prompt": null,
+        "answer": null,
+        "explanation": "WHERE filters rows before grouping; HAVING filters aggregated groups. ORDER BY can use the alias in many engines."
+      }
+    }
+  },
+  {
+    "id": "prog-sql-06",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "joins",
+      "null"
+    ],
+    "code": "SELECT c.name, o.total\nFROM customers c\nLEFT JOIN orders o\n  ON o.customer_id = c.id\nWHERE o.id IS NULL;",
+    "language": "sql",
+    "translations": {
+      "es": {
+        "title": "Clientes sin pedidos",
+        "prompt": null,
+        "answer": null,
+        "explanation": "LEFT JOIN conserva todas las filas de la izquierda y rellena con NULL las que no tienen pareja. WHERE o.id IS NULL deja solo las huérfanas."
+      },
+      "en": {
+        "title": "Customers without orders",
+        "prompt": null,
+        "answer": null,
+        "explanation": "LEFT JOIN keeps every left row and fills unmatched ones with NULL. WHERE o.id IS NULL keeps only the unmatched ones."
+      }
+    }
+  },
+  {
+    "id": "prog-sql-07",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "null",
+      "coalesce"
+    ],
+    "code": "SELECT\n  COALESCE(nickname, first_name, 'anonymous') AS display_name\nFROM users\nWHERE deleted_at IS NULL;",
+    "language": "sql",
+    "translations": {
+      "es": {
+        "title": "COALESCE",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Devuelve el primer valor no nulo de la lista. Recuerda que NULL no se compara con =; usa IS NULL e IS NOT NULL."
+      },
+      "en": {
+        "title": "COALESCE",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Returns the first non-null value in the list. Remember NULL is not compared with =; use IS NULL and IS NOT NULL."
+      }
+    }
+  },
+  {
+    "id": "prog-sql-08",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "pagination",
+      "keyset"
+    ],
+    "code": "SELECT id, created_at\nFROM events\nWHERE (created_at, id) < ($1, $2)\nORDER BY created_at DESC, id DESC\nLIMIT 50;",
+    "language": "sql",
+    "translations": {
+      "es": {
+        "title": "Paginación keyset",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Usa la última fila como cursor en lugar de OFFSET. Es estable ante inserciones y aprovecha el índice; OFFSET se vuelve lento al avanzar."
+      },
+      "en": {
+        "title": "Keyset pagination",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Uses the last row as a cursor instead of OFFSET. It is stable under inserts and uses the index; OFFSET gets slower as you page."
+      }
+    }
+  },
+  {
+    "id": "prog-sql-09",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "where",
+      "having"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "¿WHERE o HAVING?",
+        "prompt": "Quieres solo departamentos con más de cinco empleados. ¿Qué cláusula filtra el COUNT?",
+        "answer": "HAVING, porque COUNT(*) es un agregado que se calcula después de agrupar. WHERE se ejecuta antes de agrupar.",
+        "explanation": "Filtra filas individuales en WHERE (más barato) y grupos en HAVING. Algunos motores permiten usar alias en HAVING."
+      },
+      "en": {
+        "title": "WHERE or HAVING?",
+        "prompt": "You want only departments with more than five employees. Which clause filters the count?",
+        "answer": "HAVING, because COUNT(*) is an aggregate computed after grouping. WHERE runs before grouping.",
+        "explanation": "Filter individual rows in WHERE (cheaper) and groups in HAVING. Some databases allow aliases in HAVING."
+      }
+    }
+  },
+  {
+    "id": "prog-sql-10",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "null",
+      "three-valued-logic"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "NULL no es un valor",
+        "prompt": "¿Qué devuelve NULL = NULL en SQL?",
+        "answer": null,
+        "explanation": "Unknown, que WHERE trata como falso. Usa IS NULL / IS NOT NULL. La lógica de tres valores (verdadero, falso, desconocido) explica las sorpresas de NOT IN con NULL."
+      },
+      "en": {
+        "title": "NULL is not a value",
+        "prompt": "What does NULL = NULL return in SQL?",
+        "answer": null,
+        "explanation": "Unknown, which WHERE treats as false. Use IS NULL / IS NOT NULL. Three-valued logic (true, false, unknown) explains NOT IN surprises with NULL."
+      }
+    }
+  },
+  {
+    "id": "prog-regex-01",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "named-groups",
+      "captures"
+    ],
+    "code": "const re = /(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})/;\nconst m = \"2026-12-08\".match(re);\n\nconsole.log(m.groups.year); // \"2026\"",
+    "language": "regex",
+    "translations": {
+      "es": {
+        "title": "Grupos con nombre",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Los grupos con nombre hacen legible la captura y evitan contar índices. Si no hay coincidencia, match devuelve null."
+      },
+      "en": {
+        "title": "Named groups",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Named groups make captures readable and avoid counting indexes. If there is no match, match returns null."
+      }
+    }
+  },
+  {
+    "id": "prog-regex-02",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "lookbehind",
+      "lookaround"
+    ],
+    "code": "const price = \"€42.50\";\nconst amount = price.match(/(?<=€)\\d+(?:\\.\\d+)?/)?.[0];\n\nconsole.log(amount); // \"42.50\"",
+    "language": "regex",
+    "translations": {
+      "es": {
+        "title": "Lookbehind",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El lookbehind comprueba lo anterior sin consumirlo, así el importe no incluye el euro. Los grupos no capturadores (?:) no ocupan índice."
+      },
+      "en": {
+        "title": "Lookbehind",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Lookbehind checks what precedes without consuming it, so the amount excludes the euro sign. Non-capturing groups (?:) take no index."
+      }
+    }
+  },
+  {
+    "id": "prog-regex-03",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "replace",
+      "captures"
+    ],
+    "code": "const text = \"ada@example.com\";\nconst masked = text.replace(/(.).*?(@.*)/, \"$1***$2\");\n\nconsole.log(masked); // \"a***@example.com\"",
+    "language": "regex",
+    "translations": {
+      "es": {
+        "title": "Reemplazo con capturas",
+        "prompt": null,
+        "answer": null,
+        "explanation": "$1 y $2 insertan grupos en el reemplazo. Para transformar con lógica usa una función como segundo argumento."
+      },
+      "en": {
+        "title": "Replacement with captures",
+        "prompt": null,
+        "answer": null,
+        "explanation": "$1 and $2 insert groups into the replacement. For logic-based transforms, pass a function as the second argument."
+      }
+    }
+  },
+  {
+    "id": "prog-regex-04",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "boundaries",
+      "words"
+    ],
+    "code": "const re = /\\bcat\\b/g;\n\nconsole.log(\"cat concat cat.\".match(re));\n// [\"cat\", \"cat\"]",
+    "language": "regex",
+    "translations": {
+      "es": {
+        "title": "Límites de palabra",
+        "prompt": null,
+        "answer": null,
+        "explanation": "\\b marca una transición entre carácter de palabra y no palabra; no consume nada. \\B es lo contrario. No requiere flag."
+      },
+      "en": {
+        "title": "Word boundaries",
+        "prompt": null,
+        "answer": null,
+        "explanation": "\\b marks a transition between word and non-word characters; it consumes nothing. \\B is the opposite. No flag needed."
+      }
+    }
+  },
+  {
+    "id": "prog-regex-05",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "flags",
+      "stateful"
+    ],
+    "code": "const re = /^error:/gim;\n\nconsole.log(re.test(\"Error: disk full\")); // true",
+    "language": "regex",
+    "translations": {
+      "es": {
+        "title": "Flags i, m y g",
+        "prompt": null,
+        "answer": null,
+        "explanation": "i ignora mayúsculas, m hace que ^ y $ actúen por línea, y g recuerda lastIndex entre llamadas. Con g, test() alterna resultados."
+      },
+      "en": {
+        "title": "Flags i, m and g",
+        "prompt": null,
+        "answer": null,
+        "explanation": "i ignores case, m makes ^ and $ match per line, and g remembers lastIndex between calls. With g, test() alternates results."
+      }
+    }
+  },
+  {
+    "id": "prog-regex-06",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "lazy",
+      "quantifiers"
+    ],
+    "code": "const html = \"<b>one</b><b>two</b>\";\n\nconsole.log(html.match(/<b>.*?<\\/b>/g));\n// [\"<b>one</b>\", \"<b>two</b>\"]",
+    "language": "regex",
+    "translations": {
+      "es": {
+        "title": "Cuantificador perezoso",
+        "prompt": null,
+        "answer": null,
+        "explanation": ".*? se detiene en el primer cierre posible; .* devoraría hasta el último. El lazy no siempre es más rápido: puede provocar más retroceso."
+      },
+      "en": {
+        "title": "Lazy quantifier",
+        "prompt": null,
+        "answer": null,
+        "explanation": ".*? stops at the first possible close; .* would swallow up to the last one. Lazy is not always faster: it can cause more backtracking."
+      }
+    }
+  },
+  {
+    "id": "prog-regex-07",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "unicode",
+      "property-escapes"
+    ],
+    "code": "const re = /\\p{Script=Greek}+/gu;\n\nconsole.log(\"αβγ abc\".match(re));\n// [\"αβγ\"]",
+    "language": "regex",
+    "translations": {
+      "es": {
+        "title": "Propiedades Unicode",
+        "prompt": null,
+        "answer": null,
+        "explanation": "\\p{...} coincide por categoría o script y necesita el flag u. Ejemplos: \\p{L}, \\p{N}, \\p{Emoji}. Sin u, no funciona."
+      },
+      "en": {
+        "title": "Unicode properties",
+        "prompt": null,
+        "answer": null,
+        "explanation": "\\p{...} matches by category or script and needs the u flag. Examples: \\p{L}, \\p{N}, \\p{Emoji}. Without u, it does not work."
+      }
+    }
+  },
+  {
+    "id": "prog-regex-08",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "split",
+      "delimiters"
+    ],
+    "code": "const csv = \"a, b ,c\";\n\nconsole.log(csv.split(/\\s*,\\s*/));\n// [\"a\", \"b\", \"c\"]",
+    "language": "regex",
+    "translations": {
+      "es": {
+        "title": "split con regex",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El patrón actúa como delimitador y absorbe espacios. Para CSV real con comillas o saltos de línea usa un parser, no regex."
+      },
+      "en": {
+        "title": "split with regex",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The pattern acts as the delimiter and absorbs spaces. For real CSV with quotes or newlines, use a parser, not regex."
+      }
+    }
+  },
+  {
+    "id": "prog-regex-09",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "greedy",
+      "quantifiers"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Voraz o perezoso",
+        "prompt": "Con <.+> aplicado a <a><b>, ¿qué coincide?",
+        "answer": "Toda la cadena <a><b>, porque + es voraz y solo retrocede cuando lo necesita.",
+        "explanation": "Añade ? (<.+?>) para parar en el primer >. Lo voraz suele ser más rápido cuando el patrón acierta."
+      },
+      "en": {
+        "title": "Greedy or lazy",
+        "prompt": "With <.+> applied to <a><b>, what matches?",
+        "answer": "The whole string <a><b>, because + is greedy and backtracks only as needed.",
+        "explanation": "Add ? (<.+?>) to stop at the first >. Greedy is usually faster when the pattern still succeeds."
+      }
+    }
+  },
+  {
+    "id": "prog-regex-10",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "fact",
+    "difficulty": "advanced",
+    "tags": [
+      "backtracking",
+      "security"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Backtracking catastrófico",
+        "prompt": "¿Por qué ^(a+)+$ puede congelarse con una cadena larga de aes terminada en b?",
+        "answer": null,
+        "explanation": "Los cuantificadores anidados crean exponencialmente muchas formas de dividir la entrada; el motor las prueba todas. Usa grupos atómicos o reescribe el patrón. Nunca ejecutes regex no confiable en un servidor."
+      },
+      "en": {
+        "title": "Catastrophic backtracking",
+        "prompt": "Why can ^(a+)+$ freeze on a long string of a's ending in b?",
+        "answer": null,
+        "explanation": "Nested quantifiers create exponentially many ways to split the input; the engine tries them all. Prefer atomic groups or rewrite the pattern. Never run untrusted regex on a server."
+      }
+    }
+  }
+]

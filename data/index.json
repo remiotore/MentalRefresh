@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "programming",
+      "nameKey": "cat_programming",
+      "color": "#f7df1e",
+      "subcategories": [
+        { "id": "html", "nameKey": "sub_programming_html", "color": "#e34f26" },
+        { "id": "css", "nameKey": "sub_programming_css", "color": "#2965f1" },
+        { "id": "javascript", "nameKey": "sub_programming_javascript", "color": "#f7df1e" },
+        { "id": "typescript", "nameKey": "sub_programming_typescript", "color": "#3178c6" },
+        { "id": "python", "nameKey": "sub_programming_python", "color": "#3776ab" },
+        { "id": "c", "nameKey": "sub_programming_c", "color": "#a8b9cc" },
+        { "id": "cpp", "nameKey": "sub_programming_cpp", "color": "#00599c" },
+        { "id": "rust", "nameKey": "sub_programming_rust", "color": "#dea584" },
+        { "id": "go", "nameKey": "sub_programming_go", "color": "#00add8" },
+        { "id": "bash", "nameKey": "sub_programming_bash", "color": "#4eaa25" },
+        { "id": "sql", "nameKey": "sub_programming_sql", "color": "#e38c00" },
+        { "id": "regex", "nameKey": "sub_programming_regex", "color": "#7b61ff" }
+      ]
+    },
+    {
+      "id": "networking",
+      "nameKey": "cat_networking",
+      "color": "#1971c2",
+      "subcategories": [
+        { "id": "subnetting", "nameKey": "sub_networking_subnetting", "color": "#0b7285" },
+        { "id": "ports-protocols", "nameKey": "sub_networking_ports_protocols", "color": "#1971c2" },
+        { "id": "tcp-udp", "nameKey": "sub_networking_tcp_udp", "color": "#5f3dc4" },
+        { "id": "dns-http", "nameKey": "sub_networking_dns_http", "color": "#0c8599" },
+        { "id": "tls", "nameKey": "sub_networking_tls", "color": "#2b8a3e" },
+        { "id": "concepts", "nameKey": "sub_networking_concepts", "color": "#e8590c" }
+      ]
+    },
+    {
+      "id": "os",
+      "nameKey": "cat_os",
+      "color": "#495057",
+      "subcategories": [
+        { "id": "linux", "nameKey": "sub_os_linux", "color": "#fcc624" },
+        { "id": "windows", "nameKey": "sub_os_windows", "color": "#0078d4" },
+        { "id": "macos", "nameKey": "sub_os_macos", "color": "#6e6e73" },
+        { "id": "permissions", "nameKey": "sub_os_permissions", "color": "#c92a2a" },
+        { "id": "processes", "nameKey": "sub_os_processes", "color": "#9c36b5" },
+        { "id": "filesystem", "nameKey": "sub_os_filesystem", "color": "#495057" }
+      ]
+    },
+    {
+      "id": "devops",
+      "nameKey": "cat_devops",
+      "color": "#2496ed",
+      "subcategories": [
+        { "id": "docker", "nameKey": "sub_devops_docker", "color": "#2496ed" },
+        { "id": "kubernetes", "nameKey": "sub_devops_kubernetes", "color": "#326ce5" },
+        { "id": "aws", "nameKey": "sub_devops_aws", "color": "#ff9900" },
+        { "id": "git", "nameKey": "sub_devops_git", "color": "#f05032" },
+        { "id": "cicd", "nameKey": "sub_devops_cicd", "color": "#2088ff" },
+        { "id": "linux-server", "nameKey": "sub_devops_linux_server", "color": "#2f9e44" },
+        { "id": "terraform", "nameKey": "sub_devops_terraform", "color": "#7b42bc" }
+      ]
+    },
+    {
+      "id": "security",
+      "nameKey": "cat_security",
+      "color": "#c2255c",
+      "subcategories": [
+        { "id": "crypto", "nameKey": "sub_security_crypto", "color": "#ae3ec9" },
+        { "id": "web", "nameKey": "sub_security_web", "color": "#c2255c" },
+        { "id": "hardening", "nameKey": "sub_security_hardening", "color": "#e67700" }
+      ]
+    }
+  ]
+}

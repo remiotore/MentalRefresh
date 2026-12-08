@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "os-linux-01",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "disk",
+      "du",
+      "shell"
+    ],
+    "code": "du -sh /var/* 2>/dev/null | sort -h | tail -5",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Qué ocupa el disco",
+        "prompt": null,
+        "answer": null,
+        "explanation": "du suma el espacio de cada directorio, sort -h ordena con sufijos legibles y tail deja los cinco mayores. 2>/dev/null oculta los errores de permisos para que no ensucien la lista."
+      },
+      "en": {
+        "title": "What is using the disk",
+        "prompt": null,
+        "answer": null,
+        "explanation": "du adds up the space of each directory, sort -h orders with readable suffixes and tail keeps the five largest. 2>/dev/null hides permission errors so they do not clutter the list."
+      }
+    }
+  },
+  {
+    "id": "os-linux-02",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "systemd",
+      "journalctl",
+      "logs"
+    ],
+    "code": "journalctl -u nginx --since \"1 hour ago\" --no-pager -n 50\njournalctl -u nginx -f",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Leer el journal de un servicio",
+        "prompt": null,
+        "answer": null,
+        "explanation": "La primera orden muestra las 50 entradas más recientes de la última hora sin abrir el paginador; la segunda sigue el log en vivo. -u filtra por unidad de systemd."
+      },
+      "en": {
+        "title": "Read a service journal",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The first command shows the latest 50 entries from the last hour without opening the pager; the second follows the log live. -u filters by systemd unit."
+      }
+    }
+  },
+  {
+    "id": "os-linux-03",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "find",
+      "cleanup",
+      "logs"
+    ],
+    "code": "find /var/log -type f -name \"*.log\" -mtime +30 -print -delete",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Borrar logs antiguos",
+        "prompt": null,
+        "answer": null,
+        "explanation": "find recorre solo archivos .log con más de 30 días; -print lista lo que borra y -delete lo elimina. Ejecuta primero sin -delete para revisar la lista."
+      },
+      "en": {
+        "title": "Delete old logs",
+        "prompt": null,
+        "answer": null,
+        "explanation": "find walks only .log files older than 30 days; -print lists what it deletes and -delete removes it. Run it once without -delete to review the list."
+      }
+    }
+  },
+  {
+    "id": "os-linux-04",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "operators",
+      "jobs"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "& frente a &&",
+        "prompt": "¿Qué diferencia hay entre `make &` y `make && ./run`?",
+        "answer": "`make &` lanza make en segundo plano y devuelve el prompt al instante. `make && ./run` ejecuta make en primer plano y solo lanza ./run si termina con código 0.",
+        "explanation": "& es control de trabajos del shell; && es una cadena condicional que mira el código de salida del comando anterior."
+      },
+      "en": {
+        "title": "& versus &&",
+        "prompt": "What is the difference between `make &` and `make && ./run`?",
+        "answer": "`make &` starts make in the background and returns the prompt immediately. `make && ./run` runs make in the foreground and only starts ./run if it exits with code 0.",
+        "explanation": "& is shell job control; && is a conditional chain that checks the previous command's exit status."
+      }
+    }
+  },
+  {
+    "id": "os-linux-05",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "bash",
+      "scripts",
+      "errors"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Bash estricto",
+        "prompt": "¿Qué hace `set -euo pipefail` al inicio de un script?",
+        "answer": "-e aborta ante cualquier orden que falle, -u trata una variable sin definir como error y -o pipefail hace que una tubería falle si falla cualquiera de sus partes, no solo la última.",
+        "explanation": "Sin pipefail, `grep x fichero | sort` devuelve el estado de sort aunque grep no encuentre nada. Es la cabecera habitual de scripts de producción."
+      },
+      "en": {
+        "title": "Strict bash",
+        "prompt": "What does `set -euo pipefail` do at the top of a script?",
+        "answer": "-e aborts on any failing command, -u treats an unset variable as an error and -o pipefail makes a pipeline fail if any stage fails, not just the last one.",
+        "explanation": "Without pipefail, `grep x file | sort` returns sort's status even when grep finds nothing. It is the usual header for production scripts."
+      }
+    }
+  },
+  {
+    "id": "os-linux-06",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "fhs",
+      "etc",
+      "var"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "/etc no guarda datos",
+        "prompt": "¿Para qué sirven /etc y /var?",
+        "answer": null,
+        "explanation": "/etc contiene configuración estática del sistema y de los servicios. /var guarda datos que cambian en ejecución: logs, colas, cachés, bases de datos y spool. Por eso /var suele crecer y /etc no."
+      },
+      "en": {
+        "title": "/etc holds no data",
+        "prompt": "What are /etc and /var for?",
+        "answer": null,
+        "explanation": "/etc holds static system and service configuration. /var holds data that changes at runtime: logs, queues, caches, databases and spool. That is why /var grows and /etc does not."
+      }
+    }
+  },
+  {
+    "id": "os-linux-07",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "systemd",
+      "targets",
+      "boot"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Objetivos, no runlevels",
+        "prompt": "¿Qué sustituye a los runlevels en systemd?",
+        "answer": null,
+        "explanation": "Los targets, que agrupan unidades. multi-user.target equivale al antiguo runlevel 3 (consola con red) y graphical.target al 5 (interfaz gráfica). Se consulta con systemctl get-default y se cambia con systemctl set-default."
+      },
+      "en": {
+        "title": "Targets, not runlevels",
+        "prompt": "What replaced runlevels in systemd?",
+        "answer": null,
+        "explanation": "Targets, which group units. multi-user.target matches the old runlevel 3 (networked console) and graphical.target matches 5 (graphical interface). Check it with systemctl get-default and change it with systemctl set-default."
+      }
+    }
+  },
+  {
+    "id": "os-linux-08",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "load",
+      "uptime",
+      "performance"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Carga de 6,5 en 8 núcleos",
+        "prompt": "En un servidor de 8 núcleos `uptime` marca 6,5. ¿Está saturado?",
+        "answer": "No por ese dato: 6,5 es menor que 8, así que aún queda capacidad. Hay que mirar la tendencia de 1, 5 y 15 minutos y los procesos en estado D, porque la carga de Linux también cuenta tareas bloqueadas por E/S.",
+        "explanation": "La carga es la media de procesos ejecutables o en espera no interrumpible. Una cifra sostenida por encima del número de núcleos indica cola, pero puede venir de disco y no de CPU."
+      },
+      "en": {
+        "title": "Load 6.5 on 8 cores",
+        "prompt": "On an 8-core server `uptime` reports 6.5. Is it saturated?",
+        "answer": "Not from that number alone: 6.5 is below 8, so there is still headroom. Check the 1, 5 and 15 minute trend and processes in state D, because Linux load also counts tasks blocked on I/O.",
+        "explanation": "Load is the average number of runnable or uninterruptible tasks. A value sustained above the core count means a queue, but it may come from disk rather than CPU."
+      }
+    }
+  },
+  {
+    "id": "os-windows-01",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "powershell",
+      "services",
+      "list"
+    ],
+    "code": "Get-Service | Where-Object Status -eq 'Running' | Sort-Object DisplayName | Select-Object -First 10",
+    "language": "powershell",
+    "translations": {
+      "es": {
+        "title": "Servicios en ejecución",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Get-Service devuelve todos los servicios; Where-Object filtra los activos, Sort-Object ordena por nombre visible y Select-Object recorta la salida. La tubería pasa objetos, no texto."
+      },
+      "en": {
+        "title": "Running services",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Get-Service returns every service; Where-Object keeps the active ones, Sort-Object orders by display name and Select-Object trims the output. The pipeline passes objects, not text."
+      }
+    }
+  },
+  {
+    "id": "os-windows-02",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "powershell",
+      "cleanup",
+      "logs"
+    ],
+    "code": "Get-ChildItem C:\\Logs -Recurse -Filter *.log | Where-Object LastWriteTime -lt (Get-Date).AddDays(-30) | Remove-Item -WhatIf",
+    "language": "powershell",
+    "translations": {
+      "es": {
+        "title": "Limpieza con simulación",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Recorre C:\\Logs, selecciona los .log sin modificar en 30 días y los pasa a Remove-Item. -WhatIf muestra qué borraría sin tocar nada; quítalo cuando la lista sea correcta."
+      },
+      "en": {
+        "title": "Dry-run cleanup",
+        "prompt": null,
+        "answer": null,
+        "explanation": "It walks C:\\Logs, picks .log files untouched for 30 days and passes them to Remove-Item. -WhatIf shows what it would delete without touching anything; drop it once the list looks right."
+      }
+    }
+  },
+  {
+    "id": "os-windows-03",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "batch",
+      "robocopy",
+      "backup"
+    ],
+    "code": "@echo off\nset \"DEST=%USERPROFILE%\\backup\"\nrobocopy C:\\Projects \"%DEST%\" /MIR /R:2 /W:2\nexit /b %ERRORLEVEL%",
+    "language": "bat",
+    "translations": {
+      "es": {
+        "title": "Copia espejo con robocopy",
+        "prompt": null,
+        "answer": null,
+        "explanation": "/MIR replica el árbol y borra en destino lo que ya no existe en origen; /R:2 y /W:2 limitan reintentos y espera. Robocopy usa códigos 0-7 para éxito, así que solo valores >=8 son error real."
+      },
+      "en": {
+        "title": "Mirror copy with robocopy",
+        "prompt": null,
+        "answer": null,
+        "explanation": "/MIR mirrors the tree and deletes destination files missing from the source; /R:2 and /W:2 cap retries and wait time. Robocopy uses codes 0-7 for success, so only values >=8 are real failures."
+      }
+    }
+  },
+  {
+    "id": "os-windows-04",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "uac",
+      "security",
+      "admin"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Qué hace UAC",
+        "prompt": "¿Qué ocurre realmente cuando un administrador acepta el aviso de UAC?",
+        "answer": "Windows inicia el proceso con un token de acceso completo en lugar del token filtrado con el que corría. No cambia de usuario: eleva los privilegios de esa instancia del proceso.",
+        "explanation": "El administrador trabaja normalmente con un token filtrado. UAC pide consentimiento para usar el token completo, lo que limita el daño de un proceso comprometido."
+      },
+      "en": {
+        "title": "What UAC does",
+        "prompt": "What actually happens when an administrator accepts the UAC prompt?",
+        "answer": "Windows starts the process with a full access token instead of the filtered token it was running with. It does not switch users: it elevates the privileges of that process instance.",
+        "explanation": "An administrator normally works with a filtered token. UAC asks for consent to use the full token, which limits the damage a compromised process can do."
+      }
+    }
+  },
+  {
+    "id": "os-windows-05",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "ntfs",
+      "shares",
+      "acl"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Dos capas de permisos",
+        "prompt": "Un usuario tiene Control total en el recurso compartido pero solo Lectura en NTFS. ¿Qué puede hacer por red?",
+        "answer": "Solo leer. Cuando se accede por red se aplican ambos conjuntos y prevalece el más restrictivo; NTFS nunca concede más de lo que permite el recurso compartido.",
+        "explanation": "Los permisos de recurso compartido solo existen en el acceso de red. En local se aplican únicamente los de NTFS, donde el usuario sí tendría Control total."
+      },
+      "en": {
+        "title": "Two permission layers",
+        "prompt": "A user has Full control on the share but only Read on NTFS. What can they do over the network?",
+        "answer": "Read only. Network access applies both sets and the most restrictive wins; NTFS never grants more than the share allows.",
+        "explanation": "Share permissions only exist for network access. Locally only NTFS applies, where that user would indeed have Full control."
+      }
+    }
+  },
+  {
+    "id": "os-windows-06",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "registry",
+      "hives",
+      "config"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Dónde vive el registro",
+        "prompt": "¿En qué archivos se guardan HKLM y HKCU?",
+        "answer": null,
+        "explanation": "HKLM se reparte en varios hives bajo C:\\Windows\\System32\\config (SYSTEM, SOFTWARE, SAM, SECURITY). HKCU se guarda en el NTUSER.DAT del perfil de cada usuario y se carga al iniciar sesión."
+      },
+      "en": {
+        "title": "Where the registry lives",
+        "prompt": "Which files store HKLM and HKCU?",
+        "answer": null,
+        "explanation": "HKLM is split across several hives under C:\\Windows\\System32\\config (SYSTEM, SOFTWARE, SAM, SECURITY). HKCU lives in each profile's NTUSER.DAT and is loaded at sign-in."
+      }
+    }
+  },
+  {
+    "id": "os-windows-07",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "services",
+      "scheduler",
+      "tasks"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Servicio o tarea programada",
+        "prompt": "¿Cuándo conviene un servicio y cuándo el Programador de tareas?",
+        "answer": null,
+        "explanation": "Un servicio corre en segundo plano de forma continua desde el arranque, sin sesión de usuario. El Programador de tareas lanza procesos en momentos o eventos concretos y puede correr con la sesión del usuario."
+      },
+      "en": {
+        "title": "Service or scheduled task",
+        "prompt": "When should you use a service and when Task Scheduler?",
+        "answer": null,
+        "explanation": "A service runs continuously in the background from boot, with no user session. Task Scheduler starts processes at specific times or events and can run inside the user's session."
+      }
+    }
+  },
+  {
+    "id": "os-windows-08",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "sid",
+      "accounts",
+      "acl"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Renombrar no rompe permisos",
+        "prompt": "¿Por qué renombrar una cuenta no altera sus permisos en archivos?",
+        "answer": "Porque las ACL guardan el SID, un identificador único que no cambia al renombrar. Si en cambio borras la cuenta y creas otra con el mismo nombre, el SID nuevo no coincide y los permisos antiguos quedan huérfanos.",
+        "explanation": "Los nombres son solo etiquetas para mostrar. Toda autorización se resuelve contra el SID; por eso migrar cuentas exige conservar o reasignar el SID."
+      },
+      "en": {
+        "title": "Renaming keeps permissions",
+        "prompt": "Why does renaming an account leave its file permissions intact?",
+        "answer": "Because ACLs store the SID, a unique identifier that does not change on rename. If you delete the account and create another with the same name instead, the new SID does not match and the old permissions are orphaned.",
+        "explanation": "Names are display labels only. Every authorization check resolves against the SID; that is why migrating accounts requires preserving or reassigning it."
+      }
+    }
+  },
+  {
+    "id": "os-macos-01",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "defaults",
+      "dock",
+      "preferences"
+    ],
+    "code": "defaults write com.apple.dock autohide -bool true\nkillall Dock",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Ocultar el Dock por terminal",
+        "prompt": null,
+        "answer": null,
+        "explanation": "defaults escribe la preferencia en el dominio com.apple.dock y killall Dock reinicia el Dock para que la lea. Es el mismo mecanismo que usan los perfiles de configuración."
+      },
+      "en": {
+        "title": "Hide the Dock from the terminal",
+        "prompt": null,
+        "answer": null,
+        "explanation": "defaults writes the preference into the com.apple.dock domain and killall Dock restarts the Dock so it reloads. It is the same mechanism configuration profiles use."
+      }
+    }
+  },
+  {
+    "id": "os-macos-02",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "launchd",
+      "agents",
+      "services"
+    ],
+    "code": "launchctl list | grep com.example.backup\nlaunchctl kickstart -k gui/$(id -u)/com.example.backup",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Reiniciar un agente launchd",
+        "prompt": null,
+        "answer": null,
+        "explanation": "launchctl list muestra los trabajos cargados; un guion en la columna PID significa que no está corriendo. kickstart -k lo mata y lo arranca de nuevo en el dominio gráfico del usuario."
+      },
+      "en": {
+        "title": "Restart a launchd agent",
+        "prompt": null,
+        "answer": null,
+        "explanation": "launchctl list shows loaded jobs; a dash in the PID column means it is not running. kickstart -k kills it and starts it again in the user's graphical domain."
+      }
+    }
+  },
+  {
+    "id": "os-macos-03",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "quarantine",
+      "xattr",
+      "gatekeeper"
+    ],
+    "code": "xattr -l ~/Downloads/tool.zip\nxattr -d com.apple.quarantine ~/Downloads/tool.zip",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Ver y quitar la cuarentena",
+        "prompt": null,
+        "answer": null,
+        "explanation": "La primera orden lista los atributos extendidos; el com.apple.quarantine lo pone el navegador al descargar. Borrarlo salta el aviso de Gatekeeper: hazlo solo con archivos de confianza."
+      },
+      "en": {
+        "title": "Inspect and clear quarantine",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The first command lists extended attributes; com.apple.quarantine is set by the browser on download. Removing it skips the Gatekeeper prompt: only do this with files you trust."
+      }
+    }
+  },
+  {
+    "id": "os-macos-04",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "apfs",
+      "hfs",
+      "volumes"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "APFS frente a HFS+",
+        "prompt": "¿Qué ventajas aporta APFS sobre HFS+?",
+        "answer": "Copy-on-write, snapshots instantáneos, cifrado nativo por volumen, espacio compartido entre volúmenes del mismo contenedor y asignación de espacio bajo demanda. HFS+ es el formato heredado de los Mac anteriores a 2017.",
+        "explanation": "APFS está pensado para SSD y añade clones y snapshots sin duplicar datos. HFS+ sigue usándose en discos mecánicos antiguos y en algunos medios extraíbles."
+      },
+      "en": {
+        "title": "APFS versus HFS+",
+        "prompt": "What does APFS offer over HFS+?",
+        "answer": "Copy-on-write, instant snapshots, native per-volume encryption, shared free space across volumes in a container and on-demand allocation. HFS+ is the legacy format from Macs before 2017.",
+        "explanation": "APFS is designed for SSDs and adds clones and snapshots without duplicating data. HFS+ is still used on old spinning disks and some removable media."
+      }
+    }
+  },
+  {
+    "id": "os-macos-05",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "gatekeeper",
+      "notarization",
+      "signing"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Firma, notarización y Gatekeeper",
+        "prompt": "¿Qué comprueba Gatekeeper y qué añade la notarización?",
+        "answer": "Gatekeeper verifica que la app esté firmada con un certificado de desarrollador y, si procede, que Apple la haya notarizado. La notarización es un escaneo automático de Apple al binario; no es una auditoría manual ni garantiza que sea segura.",
+        "explanation": "Developer ID firma el código e identifica al autor; la notarización adjunta un ticket que permite a Gatekeeper validar el binario sin conexión. Sin firma, macOS bloquea la primera apertura."
+      },
+      "en": {
+        "title": "Signing, notarization and Gatekeeper",
+        "prompt": "What does Gatekeeper check and what does notarization add?",
+        "answer": "Gatekeeper verifies the app is signed with a developer certificate and, when applicable, that Apple has notarized it. Notarization is an automated Apple scan of the binary; it is not a manual audit and does not prove the app is safe.",
+        "explanation": "A Developer ID signs the code and identifies the author; notarization attaches a ticket that lets Gatekeeper validate the binary offline. Without a signature, macOS blocks the first launch."
+      }
+    }
+  },
+  {
+    "id": "os-macos-06",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "homebrew",
+      "apple-silicon",
+      "paths"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Homebrew cambia de prefijo",
+        "prompt": "¿Dónde instala Homebrew en un Mac con Apple Silicon?",
+        "answer": null,
+        "explanation": "En /opt/homebrew. En Macs Intel usaba /usr/local. El cambio evita mezclar binarios de distinta arquitectura y obliga a añadir /opt/homebrew/bin al PATH."
+      },
+      "en": {
+        "title": "Homebrew moved its prefix",
+        "prompt": "Where does Homebrew install on an Apple Silicon Mac?",
+        "answer": null,
+        "explanation": "Under /opt/homebrew. On Intel Macs it used /usr/local. The move avoids mixing binaries of different architectures and requires adding /opt/homebrew/bin to PATH."
+      }
+    }
+  },
+  {
+    "id": "os-macos-07",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "ds_store",
+      "finder",
+      "metadata"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Qué es .DS_Store",
+        "prompt": "¿Qué contiene un archivo .DS_Store?",
+        "answer": null,
+        "explanation": "Metadatos del Finder para esa carpeta: posición de iconos, vista elegida y atributos de presentación. No son datos tuyos y se pueden borrar; macOS lo recrea. En recursos de red se evita con la preferencia DSDontWriteNetworkStores."
+      },
+      "en": {
+        "title": "What .DS_Store is",
+        "prompt": "What does a .DS_Store file contain?",
+        "answer": null,
+        "explanation": "Finder metadata for that folder: icon positions, chosen view and display attributes. It is not your data and can be deleted; macOS recreates it. On network shares it is disabled with the DSDontWriteNetworkStores preference."
+      }
+    }
+  },
+  {
+    "id": "os-macos-08",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "sip",
+      "security",
+      "system"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Qué protege SIP",
+        "prompt": "¿Qué impide System Integrity Protection incluso a root?",
+        "answer": "Modificar, borrar o inyectar código en rutas protegidas como /System, /bin, /sbin y /usr salvo /usr/local, además de limitar la depuración de procesos del sistema y la carga de kexts sin firma.",
+        "explanation": "SIP se gestiona con csrutil desde Recuperación. Desactivarlo reduce mucho la seguridad y puede impedir que el Mac arranque tras ciertas modificaciones."
+      },
+      "en": {
+        "title": "What SIP protects",
+        "prompt": "What does System Integrity Protection block even for root?",
+        "answer": "Modifying, deleting or injecting code into protected paths such as /System, /bin, /sbin and /usr except /usr/local, plus limiting debugging of system processes and loading unsigned kexts.",
+        "explanation": "SIP is managed with csrutil from Recovery. Disabling it greatly reduces security and can stop the Mac from booting after certain changes."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-01",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "chmod",
+      "modes",
+      "files"
+    ],
+    "code": "chmod 640 app.conf\nchmod 750 scripts",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Permisos numéricos",
+        "prompt": null,
+        "answer": null,
+        "explanation": "640 deja lectura y escritura al dueño, lectura al grupo y nada a otros. 750 da todo al dueño, lectura y ejecución al grupo y nada a otros. Cada dígito es dueño, grupo y otros."
+      },
+      "en": {
+        "title": "Numeric modes",
+        "prompt": null,
+        "answer": null,
+        "explanation": "640 gives the owner read and write, the group read and others nothing. 750 gives the owner everything, the group read and execute and others nothing. Each digit is owner, group and others."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-02",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "setgid",
+      "sticky",
+      "directories"
+    ],
+    "code": "chmod 2775 /srv/shared\nchmod 1777 /srv/uploads",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Bits especiales en directorios",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El 2 inicial activa setgid: los archivos nuevos heredan el grupo del directorio, ideal para equipos. El 1 activa el sticky bit: cualquiera puede crear en uploads pero solo el dueño borra lo suyo."
+      },
+      "en": {
+        "title": "Special bits on directories",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The leading 2 sets setgid: new files inherit the directory's group, which suits teams. The leading 1 sets the sticky bit: anyone can create in uploads but only the owner can delete their own files."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-03",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "acl",
+      "setfacl",
+      "access"
+    ],
+    "code": "setfacl -m u:alice:rwx /srv/report\ngetfacl /srv/report",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Permiso extra sin cambiar el grupo",
+        "prompt": null,
+        "answer": null,
+        "explanation": "setfacl añade una entrada para alice sin tocar el dueño ni el grupo; getfacl muestra la ACL resultante, incluida la máscara. El sistema de archivos debe montarse con soporte de ACL."
+      },
+      "en": {
+        "title": "Extra access without changing the group",
+        "prompt": null,
+        "answer": null,
+        "explanation": "setfacl adds an entry for alice without touching owner or group; getfacl shows the resulting ACL, including the mask. The filesystem must be mounted with ACL support."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-04",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "chmod",
+      "octal",
+      "basics"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Leer 755",
+        "prompt": "¿Qué permite exactamente el modo 755?",
+        "answer": "Dueño: lectura, escritura y ejecución (7). Grupo: lectura y ejecución (5). Otros: lectura y ejecución (5). Es lo habitual para directorios y ejecutables públicos.",
+        "explanation": "En octal, 4 es lectura, 2 escritura y 1 ejecución; se suman por cada clase. En un directorio, la ejecución es lo que permite atravesarlo y acceder a sus entradas."
+      },
+      "en": {
+        "title": "Reading 755",
+        "prompt": "What exactly does mode 755 allow?",
+        "answer": "Owner: read, write and execute (7). Group: read and execute (5). Others: read and execute (5). It is the usual mode for public directories and executables.",
+        "explanation": "In octal, 4 is read, 2 is write and 1 is execute; they are added per class. On a directory, execute is what allows traversing it and reaching its entries."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-05",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "sticky",
+      "tmp",
+      "security"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Por qué /tmp es 1777",
+        "prompt": "¿Por qué /tmp usa 1777 y no 777?",
+        "answer": "Porque el sticky bit impide que un usuario borre o renombre archivos de otro dentro del directorio, aunque todos puedan escribir. Sin él, cualquiera podría borrar los temporales ajenos.",
+        "explanation": "777 daría escritura total sin protección. Con 1777 se mantiene la escritura compartida y solo el dueño del archivo, el del directorio o root pueden eliminarlo."
+      },
+      "en": {
+        "title": "Why /tmp is 1777",
+        "prompt": "Why does /tmp use 1777 instead of 777?",
+        "answer": "Because the sticky bit stops a user from deleting or renaming another user's files in that directory, even though everyone can write. Without it, anyone could delete other people's temporary files.",
+        "explanation": "777 would allow full writing with no protection. With 1777 shared writing stays but only the file owner, the directory owner or root can remove it."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-06",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "umask",
+      "defaults",
+      "creation"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Lo que umask quita",
+        "prompt": "Con umask 022, ¿qué permisos tendrá un archivo nuevo?",
+        "answer": null,
+        "explanation": "644 en archivos y 755 en directorios. umask no concede permisos, los resta de la base: 666-022=644 y 777-022=755. Los ejecutables creados por un compilador reciben además el bit x."
+      },
+      "en": {
+        "title": "What umask takes away",
+        "prompt": "With umask 022, what permissions will a new file have?",
+        "answer": null,
+        "explanation": "644 for files and 755 for directories. umask does not grant permissions, it subtracts from the base: 666-022=644 and 777-022=755. Executables produced by a compiler also get the x bit."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-07",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "suid",
+      "passwd",
+      "security"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Por qué passwd puede editar /etc/shadow",
+        "prompt": "¿Cómo consigue /usr/bin/passwd escribir en /etc/shadow sin ser root?",
+        "answer": null,
+        "explanation": "Tiene el bit SUID activo: al ejecutarse adopta el UID del propietario, root, durante ese proceso. Por eso puede actualizar el hash de la contraseña, y por eso un SUID mal programado es un riesgo grave."
+      },
+      "en": {
+        "title": "Why passwd can edit /etc/shadow",
+        "prompt": "How does /usr/bin/passwd write to /etc/shadow without being root?",
+        "answer": null,
+        "explanation": "It has the SUID bit set: when executed it takes on the owner's UID, root, for that process. That lets it update the password hash, and it is also why a poorly written SUID program is a serious risk."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-08",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "capabilities",
+      "ports",
+      "least-privilege"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Puerto 80 sin root",
+        "prompt": "¿Cómo permitir que un binario escuche en el puerto 80 sin darle root?",
+        "answer": "Con `sudo setcap cap_net_bind_service=+ep /ruta/binario`. La capability se limita a esa acción concreta y sobrevive a reinicios; se consulta con getcap y se retira con setcap -r.",
+        "explanation": "Es preferible a SUID porque no entrega todos los privilegios. Cuidado: si el binario es escribible por otros, pueden reemplazarlo y heredar la capability."
+      },
+      "en": {
+        "title": "Port 80 without root",
+        "prompt": "How can a binary listen on port 80 without giving it root?",
+        "answer": "With `sudo setcap cap_net_bind_service=+ep /path/to/binary`. The capability is limited to that specific action and survives reboots; check it with getcap and remove it with setcap -r.",
+        "explanation": "It is preferable to SUID because it does not hand over every privilege. Careful: if others can write to the binary, they can replace it and inherit the capability."
+      }
+    }
+  },
+  {
+    "id": "os-processes-01",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "ps",
+      "memory",
+      "monitoring"
+    ],
+    "code": "ps aux --sort=-%mem | head -5",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Los que más memoria usan",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ps aux lista todos los procesos; --sort=-%mem ordena de mayor a menor uso de memoria y head recorta las cinco primeras filas, incluida la cabecera."
+      },
+      "en": {
+        "title": "Top memory consumers",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ps aux lists every process; --sort=-%mem orders by memory use, highest first, and head trims it to the first five rows, header included."
+      }
+    }
+  },
+  {
+    "id": "os-processes-02",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "signals",
+      "kill",
+      "nginx"
+    ],
+    "code": "kill -TERM 4242\nkill -HUP $(cat /run/nginx.pid)",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Señales útiles",
+        "prompt": null,
+        "answer": null,
+        "explanation": "TERM pide una salida ordenada: el proceso cierra archivos y libera recursos. HUP en nginx recarga la configuración sin cortar las conexiones. Comprueba siempre el PID antes de enviar nada."
+      },
+      "en": {
+        "title": "Useful signals",
+        "prompt": null,
+        "answer": null,
+        "explanation": "TERM asks for an orderly shutdown: the process closes files and releases resources. HUP on nginx reloads configuration without dropping connections. Always verify the PID before sending anything."
+      }
+    }
+  },
+  {
+    "id": "os-processes-03",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "systemd",
+      "units",
+      "services"
+    ],
+    "code": "[Unit]\nDescription=Backup worker\nAfter=network.target\n\n[Service]\nExecStart=/usr/local/bin/backup\nRestart=on-failure\nRestartSec=5\n\n[Install]\nWantedBy=multi-user.target",
+    "language": "plaintext",
+    "translations": {
+      "es": {
+        "title": "Unidad systemd mínima",
+        "prompt": null,
+        "answer": null,
+        "explanation": "After solo ordena el arranque, no exige que la red esté lista. Restart=on-failure reinicia tras un fallo, no tras una salida limpia. Tras crearla: systemctl daemon-reload y enable --now."
+      },
+      "en": {
+        "title": "Minimal systemd unit",
+        "prompt": null,
+        "answer": null,
+        "explanation": "After only orders startup, it does not require the network to be ready. Restart=on-failure restarts after a failure, not after a clean exit. After creating it: systemctl daemon-reload and enable --now."
+      }
+    }
+  },
+  {
+    "id": "os-processes-04",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "signals",
+      "term",
+      "kill"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "TERM no es KILL",
+        "prompt": "¿Por qué conviene probar SIGTERM antes que SIGKILL?",
+        "answer": "Porque TERM se puede capturar: el programa guarda estado y cierra conexiones. KILL no se puede capturar ni ignorar, el núcleo lo termina de inmediato y puede dejar archivos corruptos o bloqueos.",
+        "explanation": "El orden habitual es TERM, esperar unos segundos y solo entonces KILL. systemd y Docker hacen exactamente eso con su timeout de parada."
+      },
+      "en": {
+        "title": "TERM is not KILL",
+        "prompt": "Why should you try SIGTERM before SIGKILL?",
+        "answer": "Because TERM can be caught: the program saves state and closes connections. KILL cannot be caught or ignored, the kernel terminates it immediately and may leave corrupt files or stale locks.",
+        "explanation": "The usual order is TERM, wait a few seconds and only then KILL. systemd and Docker do exactly that with their stop timeout."
+      }
+    }
+  },
+  {
+    "id": "os-processes-05",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "zombie",
+      "wait",
+      "parent"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Procesos zombi",
+        "prompt": "Un proceso aparece como zombi. ¿Se puede matar con kill?",
+        "answer": "No: ya terminó y solo conserva su entrada en la tabla para que el padre lea el estado de salida. Se elimina cuando el padre llama a wait(); si el padre no lo hace, hay que corregir o reiniciar al padre.",
+        "explanation": "Los zombis no consumen CPU ni memoria, pero ocupan un PID. Muchos zombis indican un fallo del proceso padre, no de los hijos."
+      },
+      "en": {
+        "title": "Zombie processes",
+        "prompt": "A process shows up as a zombie. Can you kill it?",
+        "answer": "No: it has already exited and only keeps its table entry so the parent can read the exit status. It disappears when the parent calls wait(); if the parent never does, fix or restart the parent.",
+        "explanation": "Zombies use no CPU or memory but hold a PID. Many zombies point to a bug in the parent, not in the children."
+      }
+    }
+  },
+  {
+    "id": "os-processes-06",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "pid1",
+      "init",
+      "systemd"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "El proceso 1",
+        "prompt": "¿Qué papel tiene el PID 1?",
+        "answer": null,
+        "explanation": "Es el primer proceso del espacio de usuario y el ancestro de todos los demás. Monta el sistema, arranca servicios y adopta y recolecta los procesos huérfanos. Si muere, el kernel entra en pánico."
+      },
+      "en": {
+        "title": "Process 1",
+        "prompt": "What role does PID 1 play?",
+        "answer": null,
+        "explanation": "It is the first userspace process and the ancestor of every other one. It mounts the system, starts services and adopts and reaps orphaned processes. If it dies, the kernel panics."
+      }
+    }
+  },
+  {
+    "id": "os-processes-07",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "nohup",
+      "sighup",
+      "sessions"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Sobrevivir al cierre de sesión",
+        "prompt": "¿Qué hace nohup y por qué se usa con &?",
+        "answer": null,
+        "explanation": "Ignora SIGHUP, la señal que la terminal envía a sus trabajos al cerrarse, y redirige la salida a nohup.out si no indicas otra. Se combina con & para dejarlo en segundo plano; hoy suele preferirse systemd o tmux."
+      },
+      "en": {
+        "title": "Surviving logout",
+        "prompt": "What does nohup do and why is it used with &?",
+        "answer": null,
+        "explanation": "It ignores SIGHUP, the signal a terminal sends its jobs when it closes, and redirects output to nohup.out unless told otherwise. It is combined with & to leave the job in the background; today systemd or tmux is usually preferred."
+      }
+    }
+  },
+  {
+    "id": "os-processes-08",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "nice",
+      "priority",
+      "scheduling"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Prioridad con nice",
+        "prompt": "¿Qué rango maneja nice y qué significa el valor más bajo?",
+        "answer": "De -20 a 19. Cuanto más bajo, más prioridad recibe la CPU; 0 es el valor por defecto y 19 la menor prioridad. Solo root puede bajar de 0; renice ajusta un proceso en marcha.",
+        "explanation": "nice no reserva CPU: es un peso para el planificador. Un proceso con nice 19 sigue corriendo cuando no hay nada más que hacer."
+      },
+      "en": {
+        "title": "Priority with nice",
+        "prompt": "What range does nice use and what does the lowest value mean?",
+        "answer": "From -20 to 19. The lower the value, the more CPU priority it gets; 0 is the default and 19 the lowest priority. Only root can go below 0; renice adjusts a running process.",
+        "explanation": "nice does not reserve CPU: it is a weight for the scheduler. A process at nice 19 still runs when there is nothing else to do."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-01",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "df",
+      "inodes",
+      "capacity"
+    ],
+    "code": "df -h\ndf -i",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Espacio e inodos",
+        "prompt": null,
+        "answer": null,
+        "explanation": "df -h muestra espacio libre por sistema de archivos en unidades legibles; df -i muestra inodos libres. Si df -i llega al 100 %, no podrás crear archivos aunque quede espacio."
+      },
+      "en": {
+        "title": "Space and inodes",
+        "prompt": null,
+        "answer": null,
+        "explanation": "df -h shows free space per filesystem in readable units; df -i shows free inodes. If df -i hits 100 %, you cannot create files even with space left."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-02",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "mount",
+      "findmnt",
+      "lsblk"
+    ],
+    "code": "findmnt -no SOURCE,FSTYPE,OPTIONS /\nlsblk -f",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Qué hay montado",
+        "prompt": null,
+        "answer": null,
+        "explanation": "findmnt responde qué dispositivo y opciones usa una ruta concreta, útil ante un montaje inesperado. lsblk -f añade etiqueta, UUID y tipo de sistema de cada partición."
+      },
+      "en": {
+        "title": "What is mounted",
+        "prompt": null,
+        "answer": null,
+        "explanation": "findmnt answers which device and options back a given path, useful when a mount is unexpected. lsblk -f adds label, UUID and filesystem type for each partition."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-03",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "rsync",
+      "backup",
+      "sync"
+    ],
+    "code": "rsync -aHAX --delete --info=progress2 /srv/data/ /backup/data/",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Copia fiel de un árbol",
+        "prompt": null,
+        "answer": null,
+        "explanation": "-a conserva permisos, tiempos y enlaces; -H conserva enlaces duros; -A y -X, ACLs y atributos extendidos. --delete borra en destino lo que ya no existe en origen. La barra final de origen cambia el resultado."
+      },
+      "en": {
+        "title": "Faithful tree copy",
+        "prompt": null,
+        "answer": null,
+        "explanation": "-a keeps permissions, times and symlinks; -H keeps hard links; -A and -X keep ACLs and extended attributes. --delete removes destination files missing from the source. The trailing slash on the source changes the result."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-04",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "journaling",
+      "crash",
+      "ext4"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Para qué sirve el journaling",
+        "prompt": "¿Qué evita el journaling tras un corte de luz?",
+        "answer": "Evita recorrer y reparar todo el sistema de archivos: las operaciones pendientes se replican desde el journal, lo que acelera el arranque y reduce el riesgo de metadatos inconsistentes.",
+        "explanation": "No protege los datos de usuario ni garantiza que una escritura llegue al disco; el journal protege la coherencia de los metadatos. Para durabilidad real hace falta fsync y hardware honesto."
+      },
+      "en": {
+        "title": "What journaling is for",
+        "prompt": "What does journaling prevent after a power loss?",
+        "answer": "It avoids scanning and repairing the whole filesystem: pending operations are replayed from the journal, which speeds up boot and reduces the risk of inconsistent metadata.",
+        "explanation": "It does not protect user data or guarantee that a write reaches the disk; the journal protects metadata consistency. Real durability needs fsync and honest hardware."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-05",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "links",
+      "hardlink",
+      "symlink"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Dos tipos de enlace",
+        "prompt": "¿En qué se diferencian un enlace duro y uno simbólico?",
+        "answer": "Un enlace duro es otro nombre para el mismo inodo: comparte datos y no puede cruzar sistemas de archivos ni apuntar a un directorio. Uno simbólico es un archivo aparte que contiene una ruta; puede apuntar a cualquier cosa y se rompe si el destino desaparece.",
+        "explanation": "Borrar el original no destruye los datos mientras quede un enlace duro. Con un enlace simbólico, el destino se resuelve al usarlo, no al crearlo."
+      },
+      "en": {
+        "title": "Two kinds of links",
+        "prompt": "How do a hard link and a symbolic link differ?",
+        "answer": "A hard link is another name for the same inode: it shares data and cannot cross filesystems or point to a directory. A symbolic link is a separate file holding a path; it can point anywhere and breaks if the target disappears.",
+        "explanation": "Deleting the original does not destroy the data while a hard link remains. With a symlink, the target is resolved when used, not when created."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-06",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "ext4",
+      "names",
+      "limits"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Límite de nombre en ext4",
+        "prompt": "¿Cuál es la longitud máxima de un nombre de archivo en ext4?",
+        "answer": null,
+        "explanation": "255 bytes, no 255 caracteres. Un nombre con acentos o emoji en UTF-8 ocupa varios bytes por carácter y puede agotar el límite antes de lo que parece."
+      },
+      "en": {
+        "title": "Name limit on ext4",
+        "prompt": "What is the maximum file name length on ext4?",
+        "answer": null,
+        "explanation": "255 bytes, not 255 characters. A name with accents or emoji in UTF-8 takes several bytes per character and can hit the limit sooner than expected."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-07",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "proc",
+      "virtual",
+      "kernel"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "/proc no ocupa disco",
+        "prompt": "¿Qué es /proc y por qué no aparece en df?",
+        "answer": null,
+        "explanation": "Es un sistema de archivos virtual que el kernel genera en memoria para exponer procesos y parámetros: /proc/cpuinfo, /proc/meminfo, /proc/<pid>. No almacena datos y por eso no consume espacio en disco."
+      },
+      "en": {
+        "title": "/proc takes no disk",
+        "prompt": "What is /proc and why does it not show in df?",
+        "answer": null,
+        "explanation": "It is a virtual filesystem the kernel generates in memory to expose processes and parameters: /proc/cpuinfo, /proc/meminfo, /proc/<pid>. It stores no data and therefore uses no disk space."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-08",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "inodes",
+      "limits",
+      "troubleshooting"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Sin espacio con espacio libre",
+        "prompt": "df -h muestra un 40 % libre pero no puedes crear archivos. ¿Qué revisas?",
+        "answer": "Los inodos con df -i. Cada archivo consume uno y un volumen con millones de archivos pequeños puede agotarlos aunque queden bloques libres. Se liberan borrando archivos; el número se fija al crear el sistema.",
+        "explanation": "También puede ser cuota de usuario o de grupo. Si el problema son los inodos, mkfs permite reservar más con -i, pero solo al formatear."
+      },
+      "en": {
+        "title": "No space with free space",
+        "prompt": "df -h shows 40 % free yet you cannot create files. What do you check?",
+        "answer": "Inodes with df -i. Every file uses one and a volume with millions of small files can run out while blocks remain free. Deleting files frees them; the count is fixed when the filesystem is created.",
+        "explanation": "It could also be a user or group quota. If inodes are the problem, mkfs can reserve more with -i, but only at format time."
+      }
+    }
+  }
+]

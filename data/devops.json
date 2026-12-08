@@ -1,0 +1,1514 @@
+[
+  {
+    "id": "devops-docker-01",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "dockerfile",
+      "node"
+    ],
+    "code": "FROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nUSER node\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]",
+    "language": "dockerfile",
+    "translations": {
+      "es": {
+        "title": "Dockerfile en capas",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Cada instrucción crea una capa cacheada. Copiar primero package*.json hace que npm ci solo se repita cuando cambian las dependencias."
+      },
+      "en": {
+        "title": "Layered Dockerfile",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Each instruction creates a cached layer. Copying package*.json first means npm ci only reruns when the dependencies change."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-02",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "run",
+      "volumes"
+    ],
+    "code": "docker run -d --name web \\\n  -p 8080:80 \\\n  -v \"$PWD/site:/usr/share/nginx/html:ro\" \\\n  -e TZ=UTC \\\n  --restart unless-stopped \\\n  nginx:alpine",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Contenedor con puerto, volumen y política de reinicio",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El volumen montado en solo lectura (ro) evita que el contenedor modifique los archivos del host; --restart unless-stopped lo revive tras un reinicio del daemon salvo que lo pares a mano."
+      },
+      "en": {
+        "title": "Container with port, volume and restart policy",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The read-only volume (ro) prevents the container from modifying host files; --restart unless-stopped brings it back after a daemon restart unless you stop it manually."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-03",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "compose",
+      "healthcheck"
+    ],
+    "code": "services:\n  api:\n    build: .\n    ports: [\"3000:3000\"]\n    depends_on:\n      db:\n        condition: service_healthy\n  db:\n    image: postgres:16-alpine\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n    volumes: [\"pgdata:/var/lib/postgresql/data\"]\nvolumes:\n  pgdata:",
+    "language": "yaml",
+    "translations": {
+      "es": {
+        "title": "Compose con arranque ordenado",
+        "prompt": null,
+        "answer": null,
+        "explanation": "depends_on por sí solo espera al arranque, no a que la base esté lista. Con condition: service_healthy la API no se inicia hasta que el healthcheck de Postgres pasa."
+      },
+      "en": {
+        "title": "Compose with ordered startup",
+        "prompt": null,
+        "answer": null,
+        "explanation": "depends_on alone waits for startup, not for the database to be ready. With condition: service_healthy the API does not start until the Postgres healthcheck passes."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-04",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "multi-stage",
+      "go"
+    ],
+    "code": "FROM golang:1.22 AS build\nWORKDIR /src\nCOPY go.mod go.sum ./\nRUN go mod download\nCOPY . .\nRUN CGO_ENABLED=0 go build -o /app ./cmd/server\n\nFROM gcr.io/distroless/static-debian12\nCOPY --from=build /app /app\nUSER nonroot:nonroot\nENTRYPOINT [\"/app\"]",
+    "language": "dockerfile",
+    "translations": {
+      "es": {
+        "title": "Build multi-etapa sobre distroless",
+        "prompt": null,
+        "answer": null,
+        "explanation": "La imagen final solo contiene el binario estático: sin compilador ni shell. Menos superficie de ataque y menos MB que arrastrar la imagen de Go completa."
+      },
+      "en": {
+        "title": "Multi-stage build on distroless",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The final image only holds the static binary: no compiler and no shell. Less attack surface and fewer MB than shipping the whole Go image."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-05",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "concepts",
+      "images"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Imagen frente a contenedor",
+        "prompt": "¿Cuál es la diferencia entre una imagen y un contenedor?",
+        "answer": "La imagen es una plantilla inmutable de solo lectura; el contenedor es una instancia en ejecución con una capa escribible encima.",
+        "explanation": "Puedes crear muchos contenedores de la misma imagen. Al borrar el contenedor se pierde su capa escribible salvo que los datos estén en un volumen."
+      },
+      "en": {
+        "title": "Image vs container",
+        "prompt": "What is the difference between an image and a container?",
+        "answer": "The image is an immutable read-only template; the container is a running instance with a writable layer on top.",
+        "explanation": "You can create many containers from one image. Deleting the container loses its writable layer unless the data lives in a volume."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-06",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "cmd",
+      "entrypoint"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "CMD y ENTRYPOINT",
+        "prompt": "¿Cómo se combinan CMD y ENTRYPOINT?",
+        "answer": "ENTRYPOINT fija el ejecutable y CMD aporta los argumentos por defecto; los argumentos pasados en docker run sustituyen a CMD.",
+        "explanation": "Con ENTRYPOINT [\"nginx\"] y CMD [\"-g\", \"daemon off;\"] el comando efectivo es nginx -g 'daemon off;'. docker run imagen -t ejecuta nginx -t."
+      },
+      "en": {
+        "title": "CMD and ENTRYPOINT",
+        "prompt": "How do CMD and ENTRYPOINT combine?",
+        "answer": "ENTRYPOINT sets the executable and CMD supplies the default arguments; arguments passed to docker run replace CMD.",
+        "explanation": "With ENTRYPOINT [\"nginx\"] and CMD [\"-g\", \"daemon off;\"] the effective command is nginx -g 'daemon off;'. docker run image -t runs nginx -t."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-07",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "layers",
+      "cache"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Una capa invalida las siguientes",
+        "prompt": "¿Qué pasa si cambia una capa intermedia?",
+        "answer": null,
+        "explanation": "Docker reutiliza las capas cacheadas hasta la primera que cambia y reconstruye todas las posteriores. Por eso las instrucciones que cambian poco van arriba del Dockerfile."
+      },
+      "en": {
+        "title": "One layer invalidates the next",
+        "prompt": "What happens when an intermediate layer changes?",
+        "answer": null,
+        "explanation": "Docker reuses cached layers up to the first changed one and rebuilds every layer after it. That is why instructions that rarely change go at the top of the Dockerfile."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-08",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "storage",
+      "volumes"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Los datos del contenedor no son permanentes",
+        "prompt": "¿Dónde se guardan los archivos que escribe un contenedor?",
+        "answer": null,
+        "explanation": "En su capa escribible, que se elimina con docker rm. Para persistir datos usa un volumen o un bind mount; los volúmenes además sobreviven a la recreación del contenedor."
+      },
+      "en": {
+        "title": "Container data is not permanent",
+        "prompt": "Where do the files a container writes live?",
+        "answer": null,
+        "explanation": "In its writable layer, which is deleted with docker rm. To persist data use a volume or a bind mount; volumes also survive container recreation."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-01",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "deployment",
+      "pods"
+    ],
+    "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 3\n  selector:\n    matchLabels: { app: web }\n  template:\n    metadata:\n      labels: { app: web }\n    spec:\n      containers:\n        - name: web\n          image: nginx:1.27-alpine",
+    "language": "yaml",
+    "translations": {
+      "es": {
+        "title": "Deployment mínimo",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El selector debe coincidir con las labels del template o la API rechaza el objeto. El Deployment crea un ReplicaSet que mantiene tres pods vivos."
+      },
+      "en": {
+        "title": "Minimal Deployment",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The selector must match the template labels or the API rejects the object. The Deployment creates a ReplicaSet that keeps three pods alive."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-02",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "service",
+      "networking"
+    ],
+    "code": "apiVersion: v1\nkind: Service\nmetadata:\n  name: web\nspec:\n  selector:\n    app: web\n  ports:\n    - port: 80\n      targetPort: 8080\n  type: ClusterIP",
+    "language": "yaml",
+    "translations": {
+      "es": {
+        "title": "Service interno",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El Service da una IP y un DNS estable (web) delante de pods efímeros. port es el puerto del Service y targetPort el del contenedor."
+      },
+      "en": {
+        "title": "Internal Service",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The Service provides a stable IP and DNS name (web) in front of ephemeral pods. port is the Service port and targetPort the container port."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-03",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "probes",
+      "resources"
+    ],
+    "code": "containers:\n  - name: api\n    image: api:1.2.0\n    resources:\n      requests: { cpu: 100m, memory: 128Mi }\n      limits: { memory: 256Mi }\n    readinessProbe:\n      httpGet: { path: /healthz, port: 8080 }\n      periodSeconds: 5\n    livenessProbe:\n      httpGet: { path: /livez, port: 8080 }",
+    "language": "yaml",
+    "translations": {
+      "es": {
+        "title": "Probes y límites de memoria",
+        "prompt": null,
+        "answer": null,
+        "explanation": "readinessProbe saca el pod del Service sin reiniciarlo; livenessProbe sí lo reinicia. Superar el límite de memoria provoca OOMKilled, no swapping."
+      },
+      "en": {
+        "title": "Probes and memory limits",
+        "prompt": null,
+        "answer": null,
+        "explanation": "readinessProbe removes the pod from the Service without restarting it; livenessProbe does restart it. Exceeding the memory limit causes OOMKilled, not swapping."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-04",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "kubectl",
+      "operations"
+    ],
+    "code": "kubectl get pods -n prod -o wide\nkubectl logs deploy/api -n prod --tail=100 -f\nkubectl exec -it api-0 -n prod -- sh\nkubectl rollout status deploy/api -n prod\nkubectl rollout undo deploy/api -n prod",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Diagnóstico con kubectl",
+        "prompt": null,
+        "answer": null,
+        "explanation": "logs acepta un Deployment y elige un pod. rollout status bloquea hasta terminar el despliegue y rollout undo vuelve a la revisión anterior."
+      },
+      "en": {
+        "title": "Troubleshooting with kubectl",
+        "prompt": null,
+        "answer": null,
+        "explanation": "logs accepts a Deployment and picks a pod. rollout status blocks until the rollout finishes and rollout undo returns to the previous revision."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-05",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "deployment",
+      "self-healing"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Borrar un pod gestionado",
+        "prompt": "¿Qué ocurre si borras un pod creado por un Deployment?",
+        "answer": "El ReplicaSet detecta que faltan réplicas y crea un pod nuevo con otro nombre.",
+        "explanation": "Por eso no se depura editando pods a mano: el ReplicaSet los reemplaza. Los cambios van en el template del Deployment."
+      },
+      "en": {
+        "title": "Deleting a managed pod",
+        "prompt": "What happens if you delete a pod created by a Deployment?",
+        "answer": "The ReplicaSet notices the missing replica and creates a new pod with a different name.",
+        "explanation": "That is why you do not debug by editing pods by hand: the ReplicaSet replaces them. Changes belong in the Deployment template."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-06",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "probes",
+      "reliability"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Readiness frente a liveness",
+        "prompt": "¿Cuándo usarías una readinessProbe y cuándo una livenessProbe?",
+        "answer": "readinessProbe para dependencias temporales: sin base de datos el pod deja de recibir tráfico pero sigue vivo. livenessProbe para procesos colgados que solo se arreglan reiniciando.",
+        "explanation": "Una liveness mal calibrada crea bucles de reinicio: si comprueba una dependencia externa, un fallo de esa dependencia reinicia todos los pods a la vez."
+      },
+      "en": {
+        "title": "Readiness vs liveness",
+        "prompt": "When would you use a readinessProbe and when a livenessProbe?",
+        "answer": "readinessProbe for temporary dependencies: without the database the pod stops receiving traffic but stays alive. livenessProbe for hung processes that only a restart fixes.",
+        "explanation": "A badly tuned liveness creates restart loops: if it checks an external dependency, that dependency failing restarts every pod at once."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-07",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "dns",
+      "service"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "DNS de un Service",
+        "prompt": "¿Cómo resuelve un pod el nombre de un Service?",
+        "answer": null,
+        "explanation": "Con <servicio>.<namespace>.svc.cluster.local, o solo <servicio> si está en el mismo namespace. CoreDNS mantiene esos registros."
+      },
+      "en": {
+        "title": "Service DNS",
+        "prompt": "How does a pod resolve a Service name?",
+        "answer": null,
+        "explanation": "As <service>.<namespace>.svc.cluster.local, or just <service> if it is in the same namespace. CoreDNS maintains those records."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-08",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "fact",
+    "difficulty": "advanced",
+    "tags": [
+      "namespaces",
+      "deletion"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Borrar un namespace es asíncrono",
+        "prompt": "¿Por qué un namespace puede quedarse en Terminating?",
+        "answer": null,
+        "explanation": "El borrado es en cascada y espera a que finalicen los finalizers de sus recursos. Un finalizer cuyo controlador ya no existe deja el namespace atascado."
+      },
+      "en": {
+        "title": "Deleting a namespace is asynchronous",
+        "prompt": "Why can a namespace stay in Terminating?",
+        "answer": null,
+        "explanation": "Deletion cascades and waits for the finalizers of its resources. A finalizer whose controller no longer exists leaves the namespace stuck."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-01",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "s3",
+      "cli"
+    ],
+    "code": "aws s3 sync ./dist s3://acme-site-prod \\\n  --delete \\\n  --cache-control \"public,max-age=31536000,immutable\" \\\n  --exclude \"index.html\"\naws s3 cp ./dist/index.html s3://acme-site-prod/index.html \\\n  --cache-control \"no-cache\"",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Sincronizar un sitio estático",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Los assets con hash se cachean un año; el index.html se sube aparte sin caché para que un despliegue se vea al instante. --delete elimina objetos que ya no existen."
+      },
+      "en": {
+        "title": "Syncing a static site",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Hashed assets are cached for a year; index.html is uploaded separately with no cache so a deploy shows up immediately. --delete removes objects that no longer exist."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-02",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "iam",
+      "s3"
+    ],
+    "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\"],\n    \"Resource\": \"arn:aws:s3:::acme-uploads/*\"\n  }]\n}",
+    "language": "json",
+    "translations": {
+      "es": {
+        "title": "Política IAM de mínimo privilegio",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El ARN termina en /* porque apunta a objetos; el bucket se referencia sin barra final. La política solo permite leer y solo en ese prefijo."
+      },
+      "en": {
+        "title": "Least-privilege IAM policy",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The ARN ends in /* because it targets objects; the bucket is referenced without a trailing slash. The policy only allows reads and only under that prefix."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-03",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "ec2",
+      "cli"
+    ],
+    "code": "aws ec2 describe-instances \\\n  --filters Name=instance-state-name,Values=running \\\n  --query 'Reservations[].Instances[].{id:InstanceId,ip:PublicIpAddress}' \\\n  --output table",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Consultar EC2 con --query",
+        "prompt": null,
+        "answer": null,
+        "explanation": "--query es JMESPath y se evalúa en el cliente: filtra la respuesta sin pedir menos datos a la API. --output table solo cambia la presentación."
+      },
+      "en": {
+        "title": "Querying EC2 with --query",
+        "prompt": null,
+        "answer": null,
+        "explanation": "--query is JMESPath and runs client-side: it filters the response without requesting less data from the API. --output table only changes presentation."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-04",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "sts",
+      "credentials"
+    ],
+    "code": "CREDS=$(aws sts assume-role \\\n  --role-arn arn:aws:iam::123456789012:role/deploy \\\n  --role-session-name ci \\\n  --query Credentials --output json)\nexport AWS_ACCESS_KEY_ID=$(jq -r .AccessKeyId <<<\"$CREDS\")\nexport AWS_SECRET_ACCESS_KEY=$(jq -r .SecretAccessKey <<<\"$CREDS\")\nexport AWS_SESSION_TOKEN=$(jq -r .SessionToken <<<\"$CREDS\")",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Asumir un rol en CI",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Las credenciales de STS son temporales y caducan; AWS_SESSION_TOKEN es obligatorio junto a las otras dos. Nunca las escribas a disco en un runner compartido."
+      },
+      "en": {
+        "title": "Assuming a role in CI",
+        "prompt": null,
+        "answer": null,
+        "explanation": "STS credentials are temporary and expire; AWS_SESSION_TOKEN is required alongside the other two. Never write them to disk on a shared runner."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-05",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "networking",
+      "security-groups"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Security group frente a NACL",
+        "prompt": "¿En qué se diferencian un security group y una network ACL?",
+        "answer": "El security group es con estado y se aplica a nivel de instancia o ENI; la NACL no tiene estado y se aplica a nivel de subred.",
+        "explanation": "En un security group solo defines reglas de entrada y la respuesta sale automáticamente. En una NACL debes permitir también el tráfico de vuelta en los puertos efímeros."
+      },
+      "en": {
+        "title": "Security group vs NACL",
+        "prompt": "How do a security group and a network ACL differ?",
+        "answer": "A security group is stateful and applies at the instance or ENI level; a NACL is stateless and applies at the subnet level.",
+        "explanation": "In a security group you only define inbound rules and the reply leaves automatically. In a NACL you must also allow the return traffic on ephemeral ports."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-06",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "billing",
+      "costs"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Qué se cobra en AWS",
+        "prompt": "¿Qué tráfico de red se cobra en AWS?",
+        "answer": "La salida a internet y el tráfico entre zonas de disponibilidad. La entrada desde internet es gratuita, y el tráfico dentro de la misma zona entre servicios privados también.",
+        "explanation": "Cada GB de salida cuenta: por eso un CDN delante de S3 o CloudFront reduce la factura, ya que el tráfico S3 a CloudFront no se cobra."
+      },
+      "en": {
+        "title": "What AWS charges for",
+        "prompt": "Which network traffic does AWS charge for?",
+        "answer": "Outbound internet traffic and traffic between availability zones. Inbound internet traffic is free, and so is traffic within the same zone between private services.",
+        "explanation": "Every outbound GB counts: that is why a CDN in front of S3 or CloudFront lowers the bill, since S3-to-CloudFront traffic is not charged."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-07",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "iam",
+      "security"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "La cuenta root no se usa a diario",
+        "prompt": "¿Por qué no deberías trabajar con el usuario root?",
+        "answer": null,
+        "explanation": "Root puede cerrar la cuenta, cambiar el método de pago y borrar cualquier recurso, y sus permisos no se pueden limitar. Activa MFA y usa roles o usuarios IAM con permisos acotados."
+      },
+      "en": {
+        "title": "The root account is not for daily use",
+        "prompt": "Why should you not work with the root user?",
+        "answer": null,
+        "explanation": "Root can close the account, change the payment method and delete any resource, and its permissions cannot be restricted. Enable MFA and use roles or IAM users with scoped permissions."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-08",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "s3",
+      "durability"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "S3 replica, no sustituye copias",
+        "prompt": "¿Qué protege la durabilidad de S3 y qué no?",
+        "answer": null,
+        "explanation": "S3 replica objetos entre varias zonas y resiste la pérdida de una zona entera, pero no te protege de un borrado accidental ni de un objeto sobrescrito. Para eso usa versioning y Object Lock."
+      },
+      "en": {
+        "title": "S3 replicates, it is not a backup",
+        "prompt": "What does S3 durability protect and what does it not?",
+        "answer": null,
+        "explanation": "S3 replicates objects across zones and survives losing a whole zone, but it does not protect you from an accidental delete or an overwritten object. For that use versioning and Object Lock."
+      }
+    }
+  },
+  {
+    "id": "devops-git-01",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "branch",
+      "commit"
+    ],
+    "code": "git switch -c feature/login\ngit add -p\ngit commit -m \"Add login form\"\ngit push -u origin feature/login",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Rama nueva y commit por partes",
+        "prompt": null,
+        "answer": null,
+        "explanation": "add -p te deja revisar y elegir hunks, así el commit cuenta una sola historia. -u guarda el upstream y los siguientes push ya no necesitan argumentos."
+      },
+      "en": {
+        "title": "New branch and partial commit",
+        "prompt": null,
+        "answer": null,
+        "explanation": "add -p lets you review and pick hunks so the commit tells one story. -u stores the upstream and later pushes need no arguments."
+      }
+    }
+  },
+  {
+    "id": "devops-git-02",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "rebase",
+      "history"
+    ],
+    "code": "git fetch origin\ngit rebase -i origin/main\n# reword, squash or drop commits in the editor\ngit push --force-with-lease",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Rebase interactivo antes del PR",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Reescribir tu rama local deja un historial lineal y legible. --force-with-lease falla si alguien más empujó a esa rama, a diferencia de --force."
+      },
+      "en": {
+        "title": "Interactive rebase before the PR",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Rewriting your local branch leaves a linear, readable history. --force-with-lease fails if someone else pushed to that branch, unlike --force."
+      }
+    }
+  },
+  {
+    "id": "devops-git-03",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "bisect",
+      "debugging"
+    ],
+    "code": "git bisect start\ngit bisect bad HEAD\ngit bisect good v1.4.0\ngit bisect run npm test\ngit bisect reset",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Encontrar el commit que rompió algo",
+        "prompt": null,
+        "answer": null,
+        "explanation": "bisect hace búsqueda binaria entre un commit bueno y uno malo. Con run ejecuta el test en cada paso y termina solo cuando encuentra el primer commit malo."
+      },
+      "en": {
+        "title": "Finding the commit that broke something",
+        "prompt": null,
+        "answer": null,
+        "explanation": "bisect does a binary search between a good and a bad commit. With run it executes the test at each step and stops at the first bad commit."
+      }
+    }
+  },
+  {
+    "id": "devops-git-04",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "branches",
+      "cleanup"
+    ],
+    "code": "git fetch --prune\ngit branch --merged main | grep -v 'main' | xargs -r git branch -d",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Limpiar ramas ya fusionadas",
+        "prompt": null,
+        "answer": null,
+        "explanation": "git branch -d solo borra si la rama ya está fusionada, así que es seguro. --prune elimina las referencias remotas de ramas borradas en origin."
+      },
+      "en": {
+        "title": "Clean up merged branches",
+        "prompt": null,
+        "answer": null,
+        "explanation": "git branch -d only deletes when the branch is already merged, so it is safe. --prune removes remote references for branches deleted on origin."
+      }
+    }
+  },
+  {
+    "id": "devops-git-05",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "merge",
+      "rebase"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Merge o rebase",
+        "prompt": "¿Qué diferencia hay entre merge y rebase?",
+        "answer": "merge crea un commit de fusión y conserva el historial real; rebase reescribe tus commits sobre otra base y deja una línea recta.",
+        "explanation": "Regla práctica: rebase solo en ramas locales que nadie más usa. Reescribir una rama compartida obliga a los demás a reconciliar su trabajo."
+      },
+      "en": {
+        "title": "Merge or rebase",
+        "prompt": "What is the difference between merge and rebase?",
+        "answer": "merge creates a merge commit and keeps the real history; rebase rewrites your commits on top of another base and leaves a straight line.",
+        "explanation": "Rule of thumb: rebase only local branches nobody else uses. Rewriting a shared branch forces everyone else to reconcile their work."
+      }
+    }
+  },
+  {
+    "id": "devops-git-06",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "reset",
+      "reflog"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Recuperar un commit borrado",
+        "prompt": "Hiciste git reset --hard y perdiste commits. ¿Cómo los recuperas?",
+        "answer": "Con git reflog, que registra a dónde apuntaba HEAD. Localiza el commit y crea una rama con git branch rescue <hash>.",
+        "explanation": "reset --hard mueve la rama y descarta los cambios del árbol, pero los objetos siguen en el reflog hasta que git gc los limpia."
+      },
+      "en": {
+        "title": "Recovering a deleted commit",
+        "prompt": "You ran git reset --hard and lost commits. How do you recover them?",
+        "answer": "With git reflog, which records where HEAD pointed. Find the commit and create a branch with git branch rescue <hash>.",
+        "explanation": "reset --hard moves the branch and discards working tree changes, but the objects remain in the reflog until git gc cleans them."
+      }
+    }
+  },
+  {
+    "id": "devops-git-07",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "gitignore",
+      "tracking"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": ".gitignore no destrackea archivos",
+        "prompt": "¿Basta con añadir un archivo a .gitignore para dejar de versionarlo?",
+        "answer": null,
+        "explanation": "No. .gitignore solo afecta a archivos sin seguimiento. Si ya está versionado, hay que sacarlo del índice con git rm --cached."
+      },
+      "en": {
+        "title": ".gitignore does not untrack files",
+        "prompt": "Is adding a file to .gitignore enough to stop versioning it?",
+        "answer": null,
+        "explanation": "No. .gitignore only affects untracked files. If it is already tracked, remove it from the index with git rm --cached."
+      }
+    }
+  },
+  {
+    "id": "devops-git-08",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "fact",
+    "difficulty": "advanced",
+    "tags": [
+      "tags",
+      "releases"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Tag ligero frente a anotado",
+        "prompt": "¿Qué distingue un tag anotado de uno ligero?",
+        "answer": null,
+        "explanation": "El anotado es un objeto con autor, fecha y mensaje, y es lo que firma GPG; el ligero es solo un puntero a un commit. Para releases usa siempre anotado."
+      },
+      "en": {
+        "title": "Lightweight vs annotated tag",
+        "prompt": "What distinguishes an annotated tag from a lightweight one?",
+        "answer": null,
+        "explanation": "The annotated tag is an object with author, date and message, and it is what GPG signs; the lightweight one is just a pointer to a commit. Always use annotated for releases."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-01",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "github-actions",
+      "node"
+    ],
+    "code": "name: ci\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 20\n          cache: npm\n      - run: npm ci\n      - run: npm test",
+    "language": "yaml",
+    "translations": {
+      "es": {
+        "title": "Pipeline mínimo en GitHub Actions",
+        "prompt": null,
+        "answer": null,
+        "explanation": "npm ci instala desde el lockfile y falla si package.json y package-lock.json no coinciden, algo que npm install no garantiza. cache: npm reutiliza la caché entre ejecuciones."
+      },
+      "en": {
+        "title": "Minimal GitHub Actions pipeline",
+        "prompt": null,
+        "answer": null,
+        "explanation": "npm ci installs from the lockfile and fails if package.json and package-lock.json disagree, which npm install does not guarantee. cache: npm reuses the cache across runs."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-02",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "github-actions",
+      "deploy"
+    ],
+    "code": "deploy:\n    needs: test\n    if: github.ref == 'refs/heads/main'\n    runs-on: ubuntu-latest\n    environment: production\n    concurrency: deploy-prod\n    steps:\n      - run: ./deploy.sh\n        env:\n          TOKEN: ${{ secrets.DEPLOY_TOKEN }}",
+    "language": "yaml",
+    "translations": {
+      "es": {
+        "title": "Deploy solo desde main",
+        "prompt": null,
+        "answer": null,
+        "explanation": "needs exige que test pase antes. environment: production permite requerir aprobación manual, y concurrency impide dos despliegues simultáneos."
+      },
+      "en": {
+        "title": "Deploy only from main",
+        "prompt": null,
+        "answer": null,
+        "explanation": "needs requires test to pass first. environment: production allows requiring manual approval, and concurrency prevents two simultaneous deploys."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-03",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "matrix",
+      "testing"
+    ],
+    "code": "jobs:\n  test:\n    strategy:\n      fail-fast: false\n      matrix:\n        node: [18, 20, 22]\n        os: [ubuntu-latest, macos-latest]\n    runs-on: ${{ matrix.os }}\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: ${{ matrix.node }}",
+    "language": "yaml",
+    "translations": {
+      "es": {
+        "title": "Matriz de versiones y sistemas",
+        "prompt": null,
+        "answer": null,
+        "explanation": "La matriz genera una combinación por cada cruce: seis jobs. fail-fast: false deja terminar las demás para ver todos los fallos, no solo el primero."
+      },
+      "en": {
+        "title": "Version and OS matrix",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The matrix creates one job per combination: six jobs. fail-fast: false lets the rest finish so you see every failure, not just the first."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-04",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "gitlab-ci",
+      "docker"
+    ],
+    "code": "stages: [build, test, deploy]\n\nbuild:\n  stage: build\n  script:\n    - docker build -t \"$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA\" .\n    - docker push \"$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA\"\n\ntest:\n  stage: test\n  script:\n    - docker run --rm \"$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA\" npm test",
+    "language": "yaml",
+    "translations": {
+      "es": {
+        "title": "Etiquetar la imagen con el SHA",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Etiquetar por CI_COMMIT_SHA hace la imagen inmutable y trazable: test despliega exactamente el artefacto que se construyó y volver atrás es elegir otro SHA."
+      },
+      "en": {
+        "title": "Tagging the image with the SHA",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Tagging by CI_COMMIT_SHA makes the image immutable and traceable: the test job deploys exactly the artifact that was built, and rolling back means picking another SHA."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-05",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "stages",
+      "pipelines"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Orden de las etapas",
+        "prompt": "¿Qué significa que build, test y deploy sean etapas distintas?",
+        "answer": "Dentro de una etapa los jobs corren en paralelo; una etapa no empieza hasta que la anterior termina bien. Así un test fallido impide el despliegue.",
+        "explanation": "Si el pipeline despliega antes de probar, un error llega a producción. Prueba el mismo artefacto que vas a desplegar, no uno reconstruido después."
+      },
+      "en": {
+        "title": "Stage ordering",
+        "prompt": "What does it mean that build, test and deploy are separate stages?",
+        "answer": "Within a stage jobs run in parallel; a stage does not start until the previous one succeeds. So a failing test blocks the deploy.",
+        "explanation": "If the pipeline deploys before testing, a bug reaches production. Test the same artifact you are going to deploy, not one rebuilt afterwards."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-06",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "cache",
+      "artifacts"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Caché frente a artefactos",
+        "prompt": "¿Cuándo usar caché y cuándo artefactos en CI?",
+        "answer": "La caché acelera jobs futuros y es descartable: dependencias descargadas. Los artefactos son el resultado del build que debe pasar de un job a otro: el binario o la imagen.",
+        "explanation": "Confundirlos rompe el pipeline: si dependes de la caché para obtener el build, una caché fría te deja sin nada. Si subes dependencias como artefactos, gastas almacenamiento y tiempo."
+      },
+      "en": {
+        "title": "Cache vs artifacts",
+        "prompt": "When should you use cache and when artifacts in CI?",
+        "answer": "Cache speeds up future jobs and is disposable: downloaded dependencies. Artifacts are the build output that must move between jobs: the binary or the image.",
+        "explanation": "Mixing them up breaks the pipeline: if you rely on cache for the build, a cold cache leaves you with nothing. If you upload dependencies as artifacts, you waste storage and time."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-07",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "jobs",
+      "parallelism"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Sin needs, los jobs van en paralelo",
+        "prompt": "¿Se ejecutan los jobs de un workflow en orden?",
+        "answer": null,
+        "explanation": "No. Los jobs son independientes por defecto y corren en paralelo en runners distintos. Si uno depende de otro, declara needs explícitamente."
+      },
+      "en": {
+        "title": "Without needs, jobs run in parallel",
+        "prompt": "Do workflow jobs run in order?",
+        "answer": null,
+        "explanation": "No. Jobs are independent by default and run in parallel on separate runners. If one depends on another, declare needs explicitly."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-08",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "secrets",
+      "security"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Los PR de forks no reciben secretos",
+        "prompt": "¿Por qué un workflow no ve los secretos en un pull request de un fork?",
+        "answer": null,
+        "explanation": "Porque el código del PR no es de confianza y podría imprimir o exfiltrar el secreto. GitHub no los inyecta en ese caso; el trabajo con secretos se hace tras el merge o con aprobación manual."
+      },
+      "en": {
+        "title": "Fork PRs get no secrets",
+        "prompt": "Why does a workflow not see secrets on a pull request from a fork?",
+        "answer": null,
+        "explanation": "Because the PR code is untrusted and could print or exfiltrate the secret. GitHub does not inject them in that case; work that needs secrets runs after merge or with manual approval."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-01",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "systemd",
+      "service"
+    ],
+    "code": "[Unit]\nDescription=My API\nAfter=network.target\n\n[Service]\nUser=app\nWorkingDirectory=/srv/api\nExecStart=/srv/api/server\nRestart=on-failure\nNoNewPrivileges=true\n\n[Install]\nWantedBy=multi-user.target",
+    "language": "ini",
+    "translations": {
+      "es": {
+        "title": "Unidad systemd para una API",
+        "prompt": null,
+        "answer": null,
+        "explanation": "User=app evita correr como root y Restart=on-failure levanta el servicio si cae. NoNewPrivileges impide que el proceso gane privilegios con setuid."
+      },
+      "en": {
+        "title": "systemd unit for an API",
+        "prompt": null,
+        "answer": null,
+        "explanation": "User=app avoids running as root and Restart=on-failure brings the service back if it crashes. NoNewPrivileges stops the process from gaining privileges via setuid."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-02",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "firewall",
+      "ssh"
+    ],
+    "code": "ufw default deny incoming\nufw allow 22/tcp\nufw allow 80,443/tcp\nufw enable\nsshd -T | grep -E 'permitrootlogin|passwordauthentication'",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Abrir solo lo necesario",
+        "prompt": null,
+        "answer": null,
+        "explanation": "La política por defecto niega la entrada. Antes de recargar SSH, sshd -T muestra la configuración efectiva: deberías ver permitrootlogin no y passwordauthentication no."
+      },
+      "en": {
+        "title": "Open only what is needed",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The default policy denies inbound traffic. Before reloading SSH, sshd -T shows the effective config: you should see permitrootlogin no and passwordauthentication no."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-03",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "disk",
+      "logs"
+    ],
+    "code": "df -h /\njournalctl --disk-usage\njournalctl --vacuum-time=7d\ndu -xh /var | sort -h | tail -n 10",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Disco lleno por logs",
+        "prompt": null,
+        "answer": null,
+        "explanation": "df dice qué partición se llenó; du encuentra el directorio culpable. vacuum-time recorta el journal sin tocar los logs de la aplicación en /var/log."
+      },
+      "en": {
+        "title": "Disk full from logs",
+        "prompt": null,
+        "answer": null,
+        "explanation": "df shows which partition filled up; du finds the guilty directory. vacuum-time trims the journal without touching application logs in /var/log."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-04",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "nginx",
+      "reverse-proxy"
+    ],
+    "code": "server {\n  listen 443 ssl;\n  server_name api.example.com;\n\n  location / {\n    proxy_pass http://127.0.0.1:3000;\n    proxy_set_header Host $host;\n    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n    proxy_set_header X-Forwarded-Proto $scheme;\n  }\n}",
+    "language": "nginx",
+    "translations": {
+      "es": {
+        "title": "Reverse proxy con cabeceras reales",
+        "prompt": null,
+        "answer": null,
+        "explanation": "proxy_pass a 127.0.0.1 mantiene la app fuera de la red pública. Sin X-Forwarded-*, la app cree que la petición viene de localhost y genera URLs http en lugar de https."
+      },
+      "en": {
+        "title": "Reverse proxy with real headers",
+        "prompt": null,
+        "answer": null,
+        "explanation": "proxy_pass to 127.0.0.1 keeps the app off the public network. Without X-Forwarded-*, the app thinks the request comes from localhost and generates http URLs instead of https."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-05",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "ssh",
+      "authentication"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "SSH con claves, no con contraseña",
+        "prompt": "¿Por qué desactivar el login por contraseña en SSH?",
+        "answer": "Porque las contraseñas se pueden adivinar por fuerza bruta y reutilizar. Con clave pública y passwordauthentication no, el atacante necesita la clave privada, que nunca sale del cliente.",
+        "explanation": "Desactiva también el login de root: cada intento fallido contra root es un intento contra una cuenta conocida. Usa un usuario normal y sudo."
+      },
+      "en": {
+        "title": "SSH with keys, not passwords",
+        "prompt": "Why disable password login over SSH?",
+        "answer": "Because passwords can be brute-forced and reused. With a public key and passwordauthentication no, an attacker needs the private key, which never leaves the client.",
+        "explanation": "Also disable root login: every failed attempt against root is an attempt on a known account. Use a normal user and sudo."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-06",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "permissions",
+      "security"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Por qué no correr servicios como root",
+        "prompt": "¿Qué riesgo tiene ejecutar una aplicación web como root?",
+        "answer": "Un fallo de la aplicación pasa a ser un compromiso total del servidor: puede leer /etc/shadow, abrir puertos y modificar binarios. Con un usuario sin privilegios el daño queda acotado a sus archivos.",
+        "explanation": "Combinado con NoNewPrivileges y permisos mínimos en el directorio, el impacto de una vulnerabilidad se reduce sin cambiar el código de la app."
+      },
+      "en": {
+        "title": "Why not run services as root",
+        "prompt": "What is the risk of running a web app as root?",
+        "answer": "An application bug becomes a full server compromise: it can read /etc/shadow, open ports and modify binaries. Under an unprivileged user the damage is limited to its files.",
+        "explanation": "Combined with NoNewPrivileges and minimal directory permissions, the impact of a vulnerability shrinks without changing app code."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-07",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "journald",
+      "logs"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "El journal no siempre sobrevive al reinicio",
+        "prompt": "¿Por qué desaparecen los logs de journalctl tras reiniciar?",
+        "answer": null,
+        "explanation": "Porque journald usa almacenamiento volátil por defecto en muchos sistemas. Con Storage=persistent en /etc/systemd/journald.conf escribe en /var/log/journal y conserva el historial."
+      },
+      "en": {
+        "title": "The journal does not always survive a reboot",
+        "prompt": "Why do journalctl logs disappear after a reboot?",
+        "answer": null,
+        "explanation": "Because journald uses volatile storage by default on many systems. With Storage=persistent in /etc/systemd/journald.conf it writes to /var/log/journal and keeps the history."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-08",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "bind",
+      "exposure"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "0.0.0.0 escucha en todas las interfaces",
+        "prompt": "¿Qué diferencia hay entre escuchar en 127.0.0.1 y en 0.0.0.0?",
+        "answer": null,
+        "explanation": "127.0.0.1 solo acepta conexiones locales; 0.0.0.0 acepta en todas las interfaces, así que el firewall es la única barrera. Para una base de datos usa localhost salvo que otro host la necesite."
+      },
+      "en": {
+        "title": "0.0.0.0 listens on every interface",
+        "prompt": "What is the difference between listening on 127.0.0.1 and on 0.0.0.0?",
+        "answer": null,
+        "explanation": "127.0.0.1 only accepts local connections; 0.0.0.0 accepts on every interface, so the firewall is the only barrier. For a database use localhost unless another host needs it."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-01",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "provider",
+      "s3"
+    ],
+    "code": "terraform {\n  required_providers {\n    aws = { source = \"hashicorp/aws\", version = \"~> 5.0\" }\n  }\n}\n\nprovider \"aws\" {\n  region = \"eu-west-1\"\n}\n\nresource \"aws_s3_bucket\" \"logs\" {\n  bucket = \"acme-logs-prod\"\n}",
+    "language": "hcl",
+    "translations": {
+      "es": {
+        "title": "Provider y recurso mínimo",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El bloque terraform fija la versión del provider, no la de Terraform. Sin versión, un terraform init futuro puede traer una mayor con cambios incompatibles."
+      },
+      "en": {
+        "title": "Minimal provider and resource",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The terraform block pins the provider version, not Terraform's. Without a version, a future terraform init may pull a major release with breaking changes."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-02",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "modules",
+      "vpc"
+    ],
+    "code": "module \"vpc\" {\n  source  = \"terraform-aws-modules/vpc/aws\"\n  version = \"5.8.1\"\n\n  name = \"prod\"\n  cidr = \"10.0.0.0/16\"\n  azs  = [\"eu-west-1a\", \"eu-west-1b\"]\n}",
+    "language": "hcl",
+    "translations": {
+      "es": {
+        "title": "Módulo con versión fijada",
+        "prompt": null,
+        "answer": null,
+        "explanation": "version fija el módulo a una release concreta. Sin ella, dos terraform init en fechas distintas pueden producir infraestructuras distintas desde el mismo código."
+      },
+      "en": {
+        "title": "Module with a pinned version",
+        "prompt": null,
+        "answer": null,
+        "explanation": "version pins the module to a specific release. Without it, two terraform init runs on different dates can produce different infrastructure from the same code."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-03",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "state",
+      "backend"
+    ],
+    "code": "terraform {\n  backend \"s3\" {\n    bucket         = \"acme-tfstate\"\n    key            = \"prod/network.tfstate\"\n    region         = \"eu-west-1\"\n    dynamodb_table = \"tf-locks\"\n    encrypt        = true\n  }\n}",
+    "language": "hcl",
+    "translations": {
+      "es": {
+        "title": "Estado remoto bloqueado",
+        "prompt": null,
+        "answer": null,
+        "explanation": "dynamodb_table evita que dos applies concurrentes se pisen. encrypt cifra el state, que guarda valores sensibles en texto plano. El bucket debe tener versioning."
+      },
+      "en": {
+        "title": "Remote state with locking",
+        "prompt": null,
+        "answer": null,
+        "explanation": "dynamodb_table prevents two concurrent applies from clobbering each other. encrypt protects the state, which stores sensitive values in plain text. The bucket must have versioning enabled."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-04",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "for-each",
+      "lifecycle"
+    ],
+    "code": "resource \"aws_instance\" \"app\" {\n  for_each      = toset([\"a\", \"b\"])\n  ami           = data.aws_ami.ubuntu.id\n  instance_type = \"t3.micro\"\n  subnet_id     = aws_subnet.private[each.key].id\n\n  lifecycle {\n    prevent_destroy = true\n    ignore_changes  = [ami]\n  }\n}",
+    "language": "hcl",
+    "translations": {
+      "es": {
+        "title": "for_each y protección de recursos",
+        "prompt": null,
+        "answer": null,
+        "explanation": "for_each indexa por clave, así quitar \"b\" destruye solo esa instancia. Con count, quitar el índice intermedio reemplaza los siguientes. prevent_destroy bloquea un destroy accidental."
+      },
+      "en": {
+        "title": "for_each and resource protection",
+        "prompt": null,
+        "answer": null,
+        "explanation": "for_each indexes by key, so removing \"b\" destroys only that instance. With count, removing a middle index replaces the ones after it. prevent_destroy blocks an accidental destroy."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-05",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "state",
+      "workflow"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Para qué sirve el state",
+        "prompt": "¿Por qué Terraform necesita el archivo de estado?",
+        "answer": "Es el mapa entre tus recursos declarados y los objetos reales en el proveedor. Sin state no sabe qué existe ya, qué actualizar y qué borrar.",
+        "explanation": "Si editas infraestructura a mano, el state queda desactualizado: el plan mostrará cambios para devolverla a lo declarado. Por eso el state vive en un backend remoto compartido."
+      },
+      "en": {
+        "title": "What the state is for",
+        "prompt": "Why does Terraform need the state file?",
+        "answer": "It maps your declared resources to the real objects in the provider. Without state it does not know what already exists, what to update and what to delete.",
+        "explanation": "If you edit infrastructure by hand, the state goes stale: the plan shows changes to bring it back to what is declared. That is why state lives in a shared remote backend."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-06",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "count",
+      "for-each"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "count frente a for_each",
+        "prompt": "¿Cuándo conviene for_each en lugar de count?",
+        "answer": "Cuando los recursos tienen identidad propia, como usuarios o subredes por nombre. for_each indexa por clave y borrar un elemento no afecta a los demás.",
+        "explanation": "count indexa por posición: si quitas el primero de tres, los otros dos se recrean porque cambian de índice. for_each evita esos reemplazos."
+      },
+      "en": {
+        "title": "count vs for_each",
+        "prompt": "When is for_each better than count?",
+        "answer": "When resources have their own identity, such as users or subnets by name. for_each indexes by key and removing one element does not affect the others.",
+        "explanation": "count indexes by position: if you remove the first of three, the other two are recreated because their index changes. for_each avoids those replacements."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-07",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "state",
+      "secrets"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "El state guarda secretos en claro",
+        "prompt": "¿Es seguro subir el state a un repositorio?",
+        "answer": null,
+        "explanation": "No. El state incluye valores sensibles como contraseñas y claves en texto plano, incluso si están marcados como sensitive. Guárdalo en un backend cifrado con acceso restringido."
+      },
+      "en": {
+        "title": "The state stores secrets in plain text",
+        "prompt": "Is it safe to commit the state to a repository?",
+        "answer": null,
+        "explanation": "No. The state includes sensitive values such as passwords and keys in plain text, even when marked sensitive. Keep it in an encrypted backend with restricted access."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-08",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "drift",
+      "plan"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "El plan detecta el drift",
+        "prompt": "¿Qué pasa si alguien cambia un recurso por la consola de AWS?",
+        "answer": null,
+        "explanation": "El siguiente terraform plan muestra esa diferencia como drift y propone revertirla. Terraform no la corrige hasta que apliques, así que revisa el plan antes de aprobar."
+      },
+      "en": {
+        "title": "The plan detects drift",
+        "prompt": "What happens if someone changes a resource in the AWS console?",
+        "answer": null,
+        "explanation": "The next terraform plan shows that difference as drift and proposes reverting it. Terraform does not fix it until you apply, so review the plan before approving."
+      }
+    }
+  }
+]

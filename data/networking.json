@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "net-subnetting-01",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "cidr",
+      "hosts"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Hosts utilizables en una /26",
+        "prompt": "¿Cuántas direcciones IPv4 de host utilizables ofrece una /26?",
+        "answer": "62. 64 direcciones totales menos red y broadcast.",
+        "explanation": "2^(32-26)=64; utilizables = 64-2. Máscara 255.255.255.192, bloque de 64."
+      },
+      "en": {
+        "title": "Usable hosts in a /26",
+        "prompt": "How many usable IPv4 host addresses does a /26 provide?",
+        "answer": "62. 64 total addresses minus network and broadcast.",
+        "explanation": "2^(32-26)=64; usable = 64-2. Mask 255.255.255.192, block size 64."
+      }
+    }
+  },
+  {
+    "id": "net-subnetting-02",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "cidr",
+      "masks"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Máscara de una /20",
+        "prompt": "¿Cuál es la máscara decimal de 10.0.0.0/20 y cuántas redes /24 contiene?",
+        "answer": "255.255.240.0; 16 redes /24 (2^4).",
+        "explanation": "20 bits de red = 8+8+4; 12 bits de host. El tamaño de bloque es 16 en el tercer octeto."
+      },
+      "en": {
+        "title": "Mask of a /20",
+        "prompt": "What is the dotted-decimal mask of 10.0.0.0/20 and how many /24 networks does it contain?",
+        "answer": "255.255.240.0; 16 /24 networks (2^4).",
+        "explanation": "20 network bits = 8+8+4; 12 host bits. The block size is 16 in the third octet."
+      }
+    }
+  },
+  {
+    "id": "net-subnetting-03",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "python",
+      "ipaddress"
+    ],
+    "code": "import ipaddress\n\nnet = ipaddress.ip_network(\"192.168.10.0/26\")\nprint(net.netmask)           # 255.255.255.192\nprint(net.num_addresses)     # 64\nprint(net.broadcast_address)\nprint(list(net.hosts())[0])  # 192.168.10.1",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "Calcular una subred con Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El módulo ipaddress valida y calcula máscara, broadcast y hosts. Usa strict=False si la IP tiene bits de host. ip_address representa una IP suelta."
+      },
+      "en": {
+        "title": "Compute a subnet with Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The ipaddress module validates and computes the mask, broadcast and hosts. Use strict=False if the address has host bits. ip_address represents a single IP."
+      }
+    }
+  },
+  {
+    "id": "net-subnetting-04",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "cidr",
+      "prefix"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "¿Qué significa /24?",
+        "prompt": "¿Qué fijan los 24 bits de 192.168.1.0/24?",
+        "answer": "Los primeros 24 bits (192.168.1) son la red; los últimos 8 son bits de host.",
+        "explanation": "Una /24 equivale a 255.255.255.0 y 256 direcciones, 254 utilizables."
+      },
+      "en": {
+        "title": "What does /24 mean?",
+        "prompt": "What do the 24 bits in 192.168.1.0/24 fix?",
+        "answer": "The first 24 bits (192.168.1) are the network; the last 8 are host bits.",
+        "explanation": "A /24 equals 255.255.255.0 and 256 addresses, 254 usable."
+      }
+    }
+  },
+  {
+    "id": "net-subnetting-05",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "private-ranges",
+      "ipv4"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Tres rangos privados",
+        "prompt": "¿Qué rangos IPv4 están reservados para redes privadas?",
+        "answer": null,
+        "explanation": "10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) y 192.168.0.0/16. También 169.254.0.0/16 link-local y 127.0.0.0/8 loopback."
+      },
+      "en": {
+        "title": "Three private ranges",
+        "prompt": "Which IPv4 ranges are reserved for private networks?",
+        "answer": null,
+        "explanation": "10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) and 192.168.0.0/16. Also 169.254.0.0/16 link-local and 127.0.0.0/8 loopback."
+      }
+    }
+  },
+  {
+    "id": "net-subnetting-06",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "vlsm",
+      "split"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Dividir una /24 en cuatro",
+        "prompt": "Necesitas cuatro subredes iguales de 192.168.1.0/24. Indica prefijos y límites.",
+        "answer": "Cuatro /26: .0–.63, .64–.127, .128–.191 y .192–.255 (incluyendo red y broadcast).",
+        "explanation": "Se toman 2 bits; cada /26 tiene 64 direcciones. La primera utilizable de la primera es .1 y el broadcast .63."
+      },
+      "en": {
+        "title": "Split a /24 into four",
+        "prompt": "You need four equal subnets from 192.168.1.0/24. Give their prefixes and boundaries.",
+        "answer": "Four /26s: .0–.63, .64–.127, .128–.191 and .192–.255 (including network and broadcast).",
+        "explanation": "Borrow 2 bits; each /26 has 64 addresses. The first usable address is .1 and the broadcast is .63."
+      }
+    }
+  },
+  {
+    "id": "net-subnetting-07",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "subnets"
+    ],
+    "code": "from ipaddress import ip_network\n\nfor subnet in ip_network(\"10.0.0.0/24\").subnets(new_prefix=26):\n    print(subnet)\n# 10.0.0.0/26 ... 10.0.0.192/26",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "Dividir con subnets()",
+        "prompt": null,
+        "answer": null,
+        "explanation": "subnets() divide una red en prefijos más específicos. El nuevo prefijo debe ser mayor; falla si no cabe exactamente."
+      },
+      "en": {
+        "title": "Split with subnets()",
+        "prompt": null,
+        "answer": null,
+        "explanation": "subnets() splits a network into more specific prefixes. The new prefix must be longer; it fails if it does not fit exactly."
+      }
+    }
+  },
+  {
+    "id": "net-subnetting-08",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "loopback",
+      "ipv4"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "127.0.0.0/8 no es un solo host",
+        "prompt": "¿Cuántas direcciones hay en el bloque IPv4 de loopback?",
+        "answer": null,
+        "explanation": "16.777.216, aunque casi todos los sistemas solo configuran 127.0.0.1. Cualquier 127.x.x.x debería volver al propio host; no es una red normal."
+      },
+      "en": {
+        "title": "127.0.0.0/8 is not one host",
+        "prompt": "How many addresses are in the IPv4 loopback block?",
+        "answer": null,
+        "explanation": "16,777,216, although almost every system only configures 127.0.0.1. Any 127.x.x.x should loop back; it is not a normal network."
+      }
+    }
+  },
+  {
+    "id": "net-subnetting-09",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "rfc3021",
+      "point-to-point"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "¿Puede una /31 tener hosts?",
+        "prompt": "RFC 3021 permite enlaces punto a punto /31. ¿Cuántas direcciones son utilizables?",
+        "answer": "Dos. En una /31 no se reservan dirección de red ni broadcast.",
+        "explanation": "Es común en enlaces punto a punto. /32 es una ruta a un solo host. No todo el equipo antiguo soporta /31."
+      },
+      "en": {
+        "title": "Can a /31 have hosts?",
+        "prompt": "RFC 3021 allows /31 point-to-point links. How many addresses are usable?",
+        "answer": "Two. A /31 reserves neither a network nor a broadcast address.",
+        "explanation": "Common on point-to-point links. /32 is a single-host route. Not all legacy gear supports /31."
+      }
+    }
+  },
+  {
+    "id": "net-subnetting-10",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "fact",
+    "difficulty": "advanced",
+    "tags": [
+      "ipv6",
+      "multicast"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "IPv6 no tiene broadcast",
+        "prompt": "¿Cómo alcanza IPv6 a todos los nodos de una subred si no hay broadcast?",
+        "answer": null,
+        "explanation": "Usa multicast, normalmente ff02::1 para todos los nodos del enlace. Se eliminó broadcast para no despertar a todos los hosts."
+      },
+      "en": {
+        "title": "IPv6 has no broadcast",
+        "prompt": "How does IPv6 reach all nodes in a subnet if there is no broadcast address?",
+        "answer": null,
+        "explanation": "It uses multicast, commonly ff02::1 for all nodes on the link. Broadcast was removed to avoid waking every host."
+      }
+    }
+  },
+  {
+    "id": "net-ports-protocols-01",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "ssh",
+      "ports"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Puerto 22",
+        "prompt": "¿Qué protocolo usa TCP/22 por defecto?",
+        "answer": "SSH.",
+        "explanation": "Secure Shell para acceso remoto y túneles. Telnet es 23 y viaja en claro."
+      },
+      "en": {
+        "title": "Port 22",
+        "prompt": "Which protocol uses TCP port 22 by default?",
+        "answer": "SSH.",
+        "explanation": "Secure Shell for remote login and tunnels. Telnet is 23 and sends plaintext."
+      }
+    }
+  },
+  {
+    "id": "net-ports-protocols-02",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "dns",
+      "ports"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Puerto 53",
+        "prompt": "¿Qué puerto usa DNS y sobre qué transportes?",
+        "answer": "53, sobre UDP para la mayoría de consultas y TCP para respuestas grandes o transferencias de zona.",
+        "explanation": "DoH usa 443, DoT usa 853. DNS sobre UDP evita el coste de abrir TCP."
+      },
+      "en": {
+        "title": "Port 53",
+        "prompt": "Which port does DNS use, and over which transports?",
+        "answer": "53, over UDP for most queries and TCP for large answers or zone transfers.",
+        "explanation": "DoH uses 443, DoT uses 853. DNS over UDP avoids TCP setup cost."
+      }
+    }
+  },
+  {
+    "id": "net-ports-protocols-03",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "http",
+      "https"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "80 y 443",
+        "prompt": "¿Cuáles son los puertos por defecto de HTTP y HTTPS?",
+        "answer": "80 para HTTP y 443 para HTTPS.",
+        "explanation": "Las URL los omiten por defecto; un servidor puede usar otro puerto."
+      },
+      "en": {
+        "title": "80 vs 443",
+        "prompt": "What are the default ports for HTTP and HTTPS?",
+        "answer": "80 for HTTP and 443 for HTTPS.",
+        "explanation": "URLs omit them by default; a server can use any port."
+      }
+    }
+  },
+  {
+    "id": "net-ports-protocols-04",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "smtp",
+      "mail"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Tres puertos de correo",
+        "prompt": "¿Para qué sirven los puertos 25, 587 y 465?",
+        "answer": null,
+        "explanation": "25 es SMTP entre servidores, 587 es envío autenticado con STARTTLS y 465 es envío con TLS implícito (SMTPS)."
+      },
+      "en": {
+        "title": "Three mail ports",
+        "prompt": "What are ports 25, 587 and 465 for?",
+        "answer": null,
+        "explanation": "25 is server-to-server SMTP, 587 is authenticated submission with STARTTLS, and 465 is implicit TLS submission (SMTPS)."
+      }
+    }
+  },
+  {
+    "id": "net-ports-protocols-05",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "rdp",
+      "remote"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Escritorio remoto",
+        "prompt": "¿En qué puerto escucha Microsoft RDP por defecto?",
+        "answer": "TCP 3389 (y UDP 3389 en transportes modernos).",
+        "explanation": "Nunca lo expongas directamente; usa VPN o un gateway y MFA."
+      },
+      "en": {
+        "title": "Remote desktop",
+        "prompt": "Which port does Microsoft RDP listen on by default?",
+        "answer": "TCP 3389 (and UDP 3389 for newer transports).",
+        "explanation": "Never expose it directly; use a VPN or gateway and MFA."
+      }
+    }
+  },
+  {
+    "id": "net-ports-protocols-06",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "services",
+      "ss"
+    ],
+    "code": "getent services ssh\ngetent services 443\nss -ltnp | grep ':443'",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Consultar puertos y servicios",
+        "prompt": null,
+        "answer": null,
+        "explanation": "getent resuelve nombres de servicio desde /etc/services; ss muestra sockets a la escucha. Ver el proceso puede requerir privilegios."
+      },
+      "en": {
+        "title": "Look up ports and services",
+        "prompt": null,
+        "answer": null,
+        "explanation": "getent resolves service names from /etc/services; ss lists listening sockets. Seeing the process may require privileges."
+      }
+    }
+  },
+  {
+    "id": "net-ports-protocols-07",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "dhcp",
+      "udp"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Puertos DHCP",
+        "prompt": "¿Qué puertos usa DHCPv4?",
+        "answer": "UDP 67 en el servidor y UDP 68 en el cliente.",
+        "explanation": "DHCPv6 usa UDP 546/547 y multicast ff02::1:2."
+      },
+      "en": {
+        "title": "DHCP ports",
+        "prompt": "Which ports does DHCPv4 use?",
+        "answer": "UDP 67 on the server and UDP 68 on the client.",
+        "explanation": "DHCPv6 uses UDP 546/547 and multicast ff02::1:2."
+      }
+    }
+  },
+  {
+    "id": "net-ports-protocols-08",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "ntp",
+      "time"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "NTP usa UDP 123",
+        "prompt": "¿Por qué importa una hora exacta en TLS y en los logs?",
+        "answer": null,
+        "explanation": "Los certificados tienen ventanas de validez; Kerberos rechaza desfases; correlacionar logs entre hosts exige relojes sincronizados. NTP usa UDP 123."
+      },
+      "en": {
+        "title": "NTP is UDP 123",
+        "prompt": "Why does accurate time matter for TLS and logs?",
+        "answer": null,
+        "explanation": "Certificates have validity windows; Kerberos rejects clock skew; correlating logs across hosts needs synchronized clocks. NTP uses UDP 123."
+      }
+    }
+  },
+  {
+    "id": "net-ports-protocols-09",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "snmp",
+      "udp"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Puertos SNMP",
+        "prompt": "¿Qué puertos usa SNMP para consultas y traps?",
+        "answer": "UDP 161 para consultas y UDP 162 para traps/informs.",
+        "explanation": "SNMPv3 añade autenticación y cifrado; las community strings de v1/v2c van en claro."
+      },
+      "en": {
+        "title": "SNMP ports",
+        "prompt": "Which ports does SNMP use for queries and traps?",
+        "answer": "UDP 161 for queries and UDP 162 for traps/informs.",
+        "explanation": "SNMPv3 adds authentication and encryption; v1/v2c community strings are plaintext."
+      }
+    }
+  },
+  {
+    "id": "net-ports-protocols-10",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "proxy",
+      "socks"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "SOCKS frente a proxy HTTP",
+        "prompt": "¿Cuál es la diferencia entre un proxy SOCKS y uno HTTP?",
+        "answer": null,
+        "explanation": "SOCKS reenvía conexiones TCP/UDP arbitrarias sin entender el protocolo; un proxy HTTP analiza HTTP y puede cachear, filtrar o reescribir cabeceras."
+      },
+      "en": {
+        "title": "SOCKS vs HTTP proxy",
+        "prompt": "What is the difference between a SOCKS proxy and an HTTP proxy?",
+        "answer": null,
+        "explanation": "SOCKS forwards arbitrary TCP/UDP connections without understanding the protocol; an HTTP proxy parses HTTP and can cache, filter or rewrite headers."
+      }
+    }
+  },
+  {
+    "id": "net-tcp-udp-01",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "handshake",
+      "syn"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Tres paquetes",
+        "prompt": "Nombra los tres paquetes del handshake TCP y sus flags.",
+        "answer": "SYN, SYN-ACK, ACK.",
+        "explanation": "El cliente elige su ISN; el servidor lo confirma y envía el suyo; el cliente confirma. Después fluyen los datos."
+      },
+      "en": {
+        "title": "Three packets",
+        "prompt": "Name the three packets of the TCP handshake and their flags.",
+        "answer": "SYN, SYN-ACK, ACK.",
+        "explanation": "The client picks its ISN; the server acknowledges and sends its own; the client acknowledges. Then data flows."
+      }
+    }
+  },
+  {
+    "id": "net-tcp-udp-02",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "udp",
+      "latency"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "¿Cuándo UDP?",
+        "prompt": "Nombra tres cargas donde UDP encaja mejor que TCP.",
+        "answer": "Consultas DNS, vídeo/voz en vivo y juegos online (también DHCP, QUIC).",
+        "explanation": "Sin handshake ni retransmisiones que añadan latencia; la aplicación gestiona pérdidas y orden."
+      },
+      "en": {
+        "title": "When UDP?",
+        "prompt": "Name three workloads where UDP fits better than TCP.",
+        "answer": "DNS queries, live video/voice and online games (also DHCP, QUIC).",
+        "explanation": "No handshake or retransmission delay; the application handles loss and ordering."
+      }
+    }
+  },
+  {
+    "id": "net-tcp-udp-03",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "quic",
+      "http3"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "QUIC va sobre UDP",
+        "prompt": "¿Por qué HTTP/3 usa UDP si TCP es fiable?",
+        "answer": null,
+        "explanation": "QUIC implementa sus propios flujos, recuperación de pérdidas y cifrado en espacio de usuario. Evita el bloqueo head-of-line entre flujos independientes y acelera el handshake."
+      },
+      "en": {
+        "title": "QUIC runs on UDP",
+        "prompt": "Why does HTTP/3 use UDP if TCP is reliable?",
+        "answer": null,
+        "explanation": "QUIC implements its own streams, loss recovery and encryption in user space. It avoids head-of-line blocking between independent streams and speeds up the handshake."
+      }
+    }
+  },
+  {
+    "id": "net-tcp-udp-04",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "head-of-line",
+      "http2"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Bloqueo head-of-line en TCP",
+        "prompt": "¿Por qué un segmento TCP perdido puede retrasar datos no relacionados de la misma conexión?",
+        "answer": "TCP entrega bytes en orden; los posteriores esperan en el buffer hasta que se retransmite el segmento perdido.",
+        "explanation": "HTTP/2 multiplexa flujos sobre una conexión TCP, así que una pérdida bloquea todos. QUIC lo resuelve por flujo."
+      },
+      "en": {
+        "title": "TCP head-of-line blocking",
+        "prompt": "Why can one lost TCP segment delay unrelated data on the same connection?",
+        "answer": "TCP delivers bytes in order; later bytes wait in the receive buffer until the missing segment is retransmitted.",
+        "explanation": "HTTP/2 multiplexes streams over one TCP connection, so one loss stalls all streams. QUIC fixes this per stream."
+      }
+    }
+  },
+  {
+    "id": "net-tcp-udp-05",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "tcpdump",
+      "pcap"
+    ],
+    "code": "sudo tcpdump -ni eth0   'tcp port 443 and tcp[tcpflags] & tcp-syn != 0'",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Capturar SYNs",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Captura paquetes SYN con un filtro BPF; -n evita DNS y -i elige la interfaz. Requiere root o capacidades."
+      },
+      "en": {
+        "title": "Capture SYNs",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Captures SYN packets with a BPF filter; -n avoids DNS and -i selects the interface. Requires root or capabilities."
+      }
+    }
+  },
+  {
+    "id": "net-tcp-udp-06",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "mss",
+      "mtu"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "MSS frente a MTU",
+        "prompt": "¿Cómo se relacionan MSS y MTU en Ethernet?",
+        "answer": "La MTU es 1500 bytes para el paquete IP; la MSS es MTU menos cabeceras IP y TCP, normalmente 1460.",
+        "explanation": "Cabeceras IPv4 20 + TCP 20. En IPv6 la MSS puede ser 1440. El descubrimiento de MTU evita fragmentar."
+      },
+      "en": {
+        "title": "MSS vs MTU",
+        "prompt": "How do MSS and MTU relate on Ethernet?",
+        "answer": "MTU is 1500 bytes for the IP packet; MSS is MTU minus IP and TCP headers, usually 1460.",
+        "explanation": "IPv4 header 20 + TCP header 20. With IPv6, MSS can be 1440. Path MTU discovery avoids fragmentation."
+      }
+    }
+  },
+  {
+    "id": "net-tcp-udp-07",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "sockets",
+      "tuples"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Un socket es una 4-tupla",
+        "prompt": "¿Qué identifica una conexión TCP en un host?",
+        "answer": null,
+        "explanation": "IP origen, puerto origen, IP destino y puerto destino. Por eso dos clientes pueden usar el mismo puerto local con destinos distintos y un socket en escucha acepta muchas conexiones."
+      },
+      "en": {
+        "title": "A socket is a 4-tuple",
+        "prompt": "What identifies a TCP connection on a host?",
+        "answer": null,
+        "explanation": "Source IP, source port, destination IP and destination port. That is why two clients can use the same local port with different destinations, and why a listening socket accepts many connections."
+      }
+    }
+  },
+  {
+    "id": "net-tcp-udp-08",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "time-wait",
+      "teardown"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "TIME_WAIT",
+        "prompt": "¿Por qué el lado que cierra una conexión TCP espera en TIME_WAIT?",
+        "answer": "Para absorber segmentos duplicados retardados y asegurar que el ACK final llega si el peer retransmite su FIN.",
+        "explanation": "Suele durar 2×MSL. Puede agotar puertos en clientes muy activos; ajústalo con cuidado."
+      },
+      "en": {
+        "title": "TIME_WAIT",
+        "prompt": "Why does the side that closes a TCP connection wait in TIME_WAIT?",
+        "answer": "To absorb delayed duplicate segments and ensure the final ACK reaches the peer if it retransmits its FIN.",
+        "explanation": "Typically 2×MSL. It can exhaust ports on busy clients; tune carefully."
+      }
+    }
+  },
+  {
+    "id": "net-tcp-udp-09",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "ss",
+      "sockets"
+    ],
+    "code": "ss -s\nss -tan state established\nss -lunp",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Ver sockets",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ss -s resume, state established filtra TCP y -lunp lista UDP a la escucha. -p puede necesitar privilegios."
+      },
+      "en": {
+        "title": "Inspect sockets",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ss -s summarizes, state established filters TCP and -lunp lists listening UDP. -p may need privileges."
+      }
+    }
+  },
+  {
+    "id": "net-tcp-udp-10",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "fact",
+    "difficulty": "advanced",
+    "tags": [
+      "congestion",
+      "cwnd"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "El control de congestión vive en TCP",
+        "prompt": "¿Qué controla realmente el control de congestión de TCP?",
+        "answer": null,
+        "explanation": "Los bytes en vuelo del emisor, mediante cwnd y la ventana del receptor. Pérdida o ECN reducen cwnd; CUBIC y BBR difieren en cómo sondean capacidad."
+      },
+      "en": {
+        "title": "Congestion control lives in TCP",
+        "prompt": "What does TCP congestion control actually control?",
+        "answer": null,
+        "explanation": "The sender's in-flight bytes, via cwnd and the receiver window. Loss or ECN signals reduce cwnd; CUBIC and BBR differ in how they probe capacity."
+      }
+    }
+  },
+  {
+    "id": "net-dns-http-01",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "dns",
+      "records"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "A frente a AAAA",
+        "prompt": "¿A qué asigna un registro DNS A y a qué un AAAA?",
+        "answer": "A asigna una dirección IPv4; AAAA asigna una IPv6.",
+        "explanation": "CNAME crea un alias; MX indica servidores de correo; TXT es texto libre (SPF, DKIM, verificación)."
+      },
+      "en": {
+        "title": "A vs AAAA",
+        "prompt": "What does an A DNS record map a name to, and what does AAAA map to?",
+        "answer": "A maps to an IPv4 address; AAAA maps to an IPv6 address.",
+        "explanation": "CNAME aliases a name; MX lists mail servers; TXT holds arbitrary text (SPF, DKIM, verification)."
+      }
+    }
+  },
+  {
+    "id": "net-dns-http-02",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "dns",
+      "ttl"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "TTL de DNS",
+        "prompt": "¿Qué significa un TTL de DNS de 300?",
+        "answer": "Los resolvers pueden cachear el registro hasta 300 segundos.",
+        "explanation": "Un TTL bajo acelera cambios pero aumenta consultas. Algunos resolvers lo recortan; el caching negativo usa el mínimo del SOA."
+      },
+      "en": {
+        "title": "DNS TTL",
+        "prompt": "What does a DNS TTL of 300 mean?",
+        "answer": "Resolvers may cache the record for up to 300 seconds.",
+        "explanation": "A low TTL speeds up changes but increases queries. Some resolvers clamp it; negative caching uses the SOA minimum."
+      }
+    }
+  },
+  {
+    "id": "net-dns-http-03",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "dig",
+      "dns"
+    ],
+    "code": "dig +short example.com A\ndig +short example.com AAAA\ndig +trace example.com\ndig @1.1.1.1 example.com MX",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Consultas con dig",
+        "prompt": null,
+        "answer": null,
+        "explanation": "+short muestra solo la respuesta; @ elige resolver; +trace sigue la delegación desde la raíz. dig usa el puerto 53."
+      },
+      "en": {
+        "title": "Queries with dig",
+        "prompt": null,
+        "answer": null,
+        "explanation": "+short shows only the answer; @ selects the resolver; +trace follows delegation from the root. dig uses port 53."
+      }
+    }
+  },
+  {
+    "id": "net-dns-http-04",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "http-status",
+      "legal"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "418 es broma, 451 es real",
+        "prompt": "¿Qué significa HTTP 451?",
+        "answer": null,
+        "explanation": "No disponible por razones legales, definido en RFC 7725. 418 I'm a teapot es un RFC de inocentada pero está muy implementado."
+      },
+      "en": {
+        "title": "418 is a joke, 451 is real",
+        "prompt": "What does HTTP 451 mean?",
+        "answer": null,
+        "explanation": "Unavailable For Legal Reasons, defined in RFC 7725. 418 I'm a teapot is an April Fools' RFC but widely implemented."
+      }
+    }
+  },
+  {
+    "id": "net-dns-http-05",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "http",
+      "methods"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Seguros e idempotentes",
+        "prompt": "¿Qué métodos HTTP son seguros y cuáles son idempotentes pero no seguros?",
+        "answer": "GET, HEAD, OPTIONS y TRACE son seguros. PUT y DELETE son idempotentes pero no seguros.",
+        "explanation": "Seguro significa sin cambio de estado intencionado. Idempotente significa que repetir tiene el mismo efecto. POST no es ninguno."
+      },
+      "en": {
+        "title": "Safe and idempotent",
+        "prompt": "Which HTTP methods are safe, and which are idempotent but not safe?",
+        "answer": "GET, HEAD, OPTIONS and TRACE are safe. PUT and DELETE are idempotent but not safe.",
+        "explanation": "Safe means no intended state change. Idempotent means repeating has the same effect. POST is neither."
+      }
+    }
+  },
+  {
+    "id": "net-dns-http-06",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "cache",
+      "headers"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Cache-Control",
+        "prompt": "¿Qué diferencia hay entre no-cache y no-store?",
+        "answer": "no-cache permite almacenar pero exige revalidar antes de reutilizar; no-store prohíbe almacenar.",
+        "explanation": "max-age fija frescura; s-maxage aplica a cachés compartidas; stale-while-revalidate refresca en segundo plano."
+      },
+      "en": {
+        "title": "Cache-Control",
+        "prompt": "What is the difference between no-cache and no-store?",
+        "answer": "no-cache allows storing but requires revalidation before reuse; no-store forbids storing at all.",
+        "explanation": "max-age sets freshness; s-maxage applies to shared caches; stale-while-revalidate refreshes in the background."
+      }
+    }
+  },
+  {
+    "id": "net-dns-http-07",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "curl",
+      "headers"
+    ],
+    "code": "curl -sS -D - -o /dev/null https://example.com\ncurl -sS -H 'Accept: application/json' \\\n  https://api.example.com/health",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Cabeceras con curl",
+        "prompt": null,
+        "answer": null,
+        "explanation": "-D muestra cabeceras, -o descarta el cuerpo y -sS silencia pero muestra errores. -I envía HEAD."
+      },
+      "en": {
+        "title": "Headers with curl",
+        "prompt": null,
+        "answer": null,
+        "explanation": "-D shows headers, -o discards the body and -sS is quiet but shows errors. -I sends a HEAD request."
+      }
+    }
+  },
+  {
+    "id": "net-dns-http-08",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "root-servers",
+      "anycast"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Los servidores raíz no son una máquina",
+        "prompt": "¿Cuántas identidades de servidor raíz DNS hay?",
+        "answer": null,
+        "explanation": "13 nombres (a–m), servidos por cientos de instancias anycast en todo el mundo. El límite es el tamaño del paquete del protocolo, no el número de máquinas."
+      },
+      "en": {
+        "title": "Root servers are not one machine",
+        "prompt": "How many root DNS server identities are there?",
+        "answer": null,
+        "explanation": "13 names (a–m), served by hundreds of anycast instances worldwide. The limit is protocol packet size, not machine count."
+      }
+    }
+  },
+  {
+    "id": "net-dns-http-09",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "http2",
+      "multiplexing"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Multiplexación HTTP/2",
+        "prompt": "¿Cómo envía HTTP/2 muchas peticiones por una sola conexión TCP?",
+        "answer": "Como flujos independientes identificados por stream ID, divididos en frames e intercalados.",
+        "explanation": "La compresión de cabeceras (HPACK) y el framing binario reducen overhead. Una pérdida TCP sigue bloqueando todos los flujos; HTTP/3 lo resuelve."
+      },
+      "en": {
+        "title": "HTTP/2 multiplexing",
+        "prompt": "How does HTTP/2 send many requests over one TCP connection?",
+        "answer": "As independent streams identified by stream IDs, split into frames and interleaved.",
+        "explanation": "Header compression (HPACK) and binary framing reduce overhead. TCP loss still blocks all streams; HTTP/3 fixes that."
+      }
+    }
+  },
+  {
+    "id": "net-dns-http-10",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "dnssec",
+      "privacy"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "DNSSEC firma, no cifra",
+        "prompt": "¿Oculta DNSSEC las consultas o respuestas DNS?",
+        "answer": null,
+        "explanation": "No. Añade firmas para que los resolvers verifiquen autenticidad e integridad. Las consultas siguen visibles salvo que uses DoT, DoH o DoQ."
+      },
+      "en": {
+        "title": "DNSSEC signs, it does not encrypt",
+        "prompt": "Does DNSSEC hide DNS queries or answers?",
+        "answer": null,
+        "explanation": "No. It adds signatures so resolvers can verify authenticity and integrity. Queries stay visible unless you use DoT, DoH or DoQ."
+      }
+    }
+  },
+  {
+    "id": "net-tls-01",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "tls13",
+      "handshake"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Handshake TLS 1.3",
+        "prompt": "¿Cuántos round trips necesita un handshake TLS 1.3 completo antes de los datos de aplicación?",
+        "answer": "Un round trip (1-RTT); 0-RTT es posible al reanudar, con riesgo de replay.",
+        "explanation": "ClientHello incluye key share; el servidor responde con el suyo y el certificado; ambos derivan claves. TLS 1.2 necesita dos round trips."
+      },
+      "en": {
+        "title": "TLS 1.3 handshake",
+        "prompt": "How many round trips does a full TLS 1.3 handshake need before application data?",
+        "answer": "One round trip (1-RTT); 0-RTT is possible on resumption, with replay trade-offs.",
+        "explanation": "ClientHello includes a key share; the server responds with its share and certificate; both derive keys. TLS 1.2 needs two round trips."
+      }
+    }
+  },
+  {
+    "id": "net-tls-02",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "certificates",
+      "pki"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Cadena de confianza",
+        "prompt": "¿Qué verifica un navegador en una cadena de certificados TLS?",
+        "answer": "Firmas hasta una raíz confiable, coincidencia de hostname/SAN, fechas, key usage y estado de revocación.",
+        "explanation": "La raíz está en el almacén de confianza; los intermedios deben encadenar. Un certificado autofirmado falla salvo que se confíe explícitamente."
+      },
+      "en": {
+        "title": "Chain of trust",
+        "prompt": "What does a browser verify in a TLS certificate chain?",
+        "answer": "Signatures up to a trusted root, hostname/SAN match, validity dates, key usage and revocation status.",
+        "explanation": "The root is in the trust store; intermediates must chain correctly. A self-signed cert fails unless explicitly trusted."
+      }
+    }
+  },
+  {
+    "id": "net-tls-03",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "sni",
+      "privacy"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "SNI envía el hostname en claro",
+        "prompt": "¿Puede un observador ver qué sitio visitas por HTTPS?",
+        "answer": null,
+        "explanation": "Sin ECH, el ClientHello de TLS incluye el hostname SNI en claro, y DNS también puede revelarlo. ECH (Encrypted Client Hello) se está desplegando pero no es universal."
+      },
+      "en": {
+        "title": "SNI sends the hostname in clear",
+        "prompt": "Can an observer see which site you visit over HTTPS?",
+        "answer": null,
+        "explanation": "Without ECH, the TLS ClientHello includes the SNI hostname in plaintext, and DNS may also reveal it. ECH (Encrypted Client Hello) is rolling out but not universal."
+      }
+    }
+  },
+  {
+    "id": "net-tls-04",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "hsts",
+      "headers"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "HSTS",
+        "prompt": "¿Qué hace Strict-Transport-Security: max-age=31536000; includeSubDomains?",
+        "answer": "Indica al navegador que use HTTPS para ese host y subdominios durante un año, aunque un enlace use http.",
+        "explanation": "La primera visita aún depende de HTTPS. Las listas de preload incluyen la regla en el navegador; quitarla es lento."
+      },
+      "en": {
+        "title": "HSTS",
+        "prompt": "What does Strict-Transport-Security: max-age=31536000; includeSubDomains do?",
+        "answer": "Tells browsers to use HTTPS for that host and subdomains for one year, even if a link uses http.",
+        "explanation": "The first visit still depends on HTTPS. Preload lists ship the rule in browsers; removal is slow."
+      }
+    }
+  },
+  {
+    "id": "net-tls-05",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "openssl",
+      "certificates"
+    ],
+    "code": "openssl s_client -connect example.com:443 \\\n  -servername example.com </dev/null\nopenssl x509 -in cert.pem -noout \\\n  -subject -dates -ext subjectAltName",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Inspeccionar TLS con OpenSSL",
+        "prompt": null,
+        "answer": null,
+        "explanation": "s_client muestra el handshake y el certificado; -servername envía SNI. x509 extrae campos de un certificado. Para la cadena usa -showcerts."
+      },
+      "en": {
+        "title": "Inspect TLS with OpenSSL",
+        "prompt": null,
+        "answer": null,
+        "explanation": "s_client shows the handshake and certificate; -servername sends SNI. x509 extracts certificate fields. For the chain, use -showcerts."
+      }
+    }
+  },
+  {
+    "id": "net-tls-06",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "tls13",
+      "ciphers"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Lo que TLS 1.3 eliminó",
+        "prompt": "Nombra dos funciones antiguas que TLS 1.3 eliminó.",
+        "answer": "Intercambio RSA estático, cifrados CBC, compresión, renegociación y firmas SHA-1 ya no están (dos cualesquiera).",
+        "explanation": "Solo quedan cifrados AEAD (AES-GCM, ChaCha20-Poly1305), la confidencialidad hacia adelante es obligatoria y el handshake se cifra tras ServerHello."
+      },
+      "en": {
+        "title": "What TLS 1.3 removed",
+        "prompt": "Name two legacy features removed in TLS 1.3.",
+        "answer": "Static RSA key exchange, CBC-mode ciphers, compression, renegotiation and SHA-1 signatures are gone (any two).",
+        "explanation": "Only AEAD ciphers remain (AES-GCM, ChaCha20-Poly1305), forward secrecy is mandatory, and the handshake is encrypted after ServerHello."
+      }
+    }
+  },
+  {
+    "id": "net-tls-07",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "forward-secrecy",
+      "diffie-hellman"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Confidencialidad hacia adelante",
+        "prompt": "¿Por qué robar la clave privada del servidor no descifra sesiones TLS 1.3 pasadas?",
+        "answer": null,
+        "explanation": "Las claves Diffie-Hellman efímeras se generan por sesión y se descartan. La clave de largo plazo solo firma el handshake; el tráfico grabado no se puede descifrar después."
+      },
+      "en": {
+        "title": "Forward secrecy",
+        "prompt": "Why does stealing a server's private key not decrypt past TLS 1.3 sessions?",
+        "answer": null,
+        "explanation": "Ephemeral Diffie-Hellman keys are generated per session and discarded. The long-term key only signs the handshake; recorded traffic cannot be decrypted later."
+      }
+    }
+  },
+  {
+    "id": "net-tls-08",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "ports",
+      "implicit-tls"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Puertos TLS",
+        "prompt": "¿Qué puertos usan HTTPS, IMAPS y DoT?",
+        "answer": "443, 993 y 853.",
+        "explanation": "TLS implícito empieza cifrado; STARTTLS actualiza una conexión en claro (p. ej. 587, 143)."
+      },
+      "en": {
+        "title": "TLS ports",
+        "prompt": "Which ports do HTTPS, IMAPS and DoT use?",
+        "answer": "443, 993 and 853.",
+        "explanation": "Implicit TLS starts encrypted; STARTTLS upgrades a plaintext connection (e.g. 587, 143)."
+      }
+    }
+  },
+  {
+    "id": "net-tls-09",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "curl",
+      "testing"
+    ],
+    "code": "curl -vI https://example.com\ncurl --tlsv1.3 --tls-max 1.3 -I https://example.com",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Probar TLS con curl",
+        "prompt": null,
+        "answer": null,
+        "explanation": "-v muestra certificado y handshake; forzar la versión sirve para probar. -I hace una petición HEAD."
+      },
+      "en": {
+        "title": "Test TLS with curl",
+        "prompt": null,
+        "answer": null,
+        "explanation": "-v shows the certificate and handshake; forcing the version is useful for testing. -I makes a HEAD request."
+      }
+    }
+  },
+  {
+    "id": "net-tls-10",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "fact",
+    "difficulty": "advanced",
+    "tags": [
+      "revocation",
+      "ocsp"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "La revocación es complicada",
+        "prompt": "¿Por qué es difícil revocar certificados?",
+        "answer": null,
+        "explanation": "Las CRL son grandes y obsoletas, OCSP filtra navegación y añade latencia, y el stapling depende del servidor. Los navegadores usan listas agregadas/comprimidas y certificados de vida corta."
+      },
+      "en": {
+        "title": "Revocation is messy",
+        "prompt": "Why is certificate revocation hard?",
+        "answer": null,
+        "explanation": "CRLs are large and stale, OCSP leaks browsing and adds latency, and OCSP stapling depends on the server. Browsers use aggregated/compressed lists and short-lived certificates."
+      }
+    }
+  },
+  {
+    "id": "net-concepts-01",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "nat",
+      "ipv4"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "NAT",
+        "prompt": "¿Qué cambia NAT en un paquete IP?",
+        "answer": "Reescribe las IP de origen o destino (y a menudo puertos) al cruzar el router.",
+        "explanation": "Los routers domésticos usan PAT para compartir una IPv4 pública entre muchos dispositivos; la tabla de traducción sigue las conexiones. IPv6 restaura direccionamiento extremo a extremo."
+      },
+      "en": {
+        "title": "NAT",
+        "prompt": "What does NAT change in an IP packet?",
+        "answer": "It rewrites source or destination IP addresses (and often ports) as traffic crosses the router.",
+        "explanation": "Home routers use PAT to share one public IPv4 among many devices; the translation table tracks connections. IPv6 restores end-to-end addressing."
+      }
+    }
+  },
+  {
+    "id": "net-concepts-02",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "arp",
+      "layer2"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "ARP",
+        "prompt": "¿Cómo encuentra un host la MAC de una IPv4 en la misma LAN?",
+        "answer": "Difunde una petición ARP; el dueño responde con su MAC y el resultado se cachea.",
+        "explanation": "ARP no tiene autenticación, por eso existe ARP spoofing. IPv6 usa NDP."
+      },
+      "en": {
+        "title": "ARP",
+        "prompt": "How does a host find the MAC address for an IPv4 address on the same LAN?",
+        "answer": "It broadcasts an ARP request; the owner replies with its MAC, and the result is cached.",
+        "explanation": "ARP has no authentication, so ARP spoofing is possible. IPv6 uses NDP."
+      }
+    }
+  },
+  {
+    "id": "net-concepts-03",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "ttl",
+      "routing"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "TTL",
+        "prompt": "¿Qué ocurre cuando el TTL de un paquete IP llega a cero?",
+        "answer": "El router lo descarta y suele enviar ICMP Time Exceeded.",
+        "explanation": "TTL evita bucles; traceroute lo explota enviando paquetes con TTL creciente. IPv6 llama al campo Hop Limit."
+      },
+      "en": {
+        "title": "TTL",
+        "prompt": "What happens when an IP packet's TTL reaches zero?",
+        "answer": "The router drops it and usually sends an ICMP Time Exceeded message.",
+        "explanation": "TTL prevents loops; traceroute exploits it by sending packets with increasing TTL. IPv6 calls the field Hop Limit."
+      }
+    }
+  },
+  {
+    "id": "net-concepts-04",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "mtu",
+      "pmtud"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "MTU y fragmentación",
+        "prompt": "¿Para qué sirve el descubrimiento de MTU de ruta?",
+        "answer": null,
+        "explanation": "Encuentra el paquete mayor que cabe en todos los enlaces para que los routers no fragmenten. IPv4 puede fragmentar; IPv6 hace que los routers descarten y depende de ICMPv6 Packet Too Big."
+      },
+      "en": {
+        "title": "MTU and fragmentation",
+        "prompt": "What is path MTU discovery for?",
+        "answer": null,
+        "explanation": "It finds the largest packet that fits every link so routers do not fragment. IPv4 can fragment; IPv6 makes routers drop and relies on ICMPv6 Packet Too Big."
+      }
+    }
+  },
+  {
+    "id": "net-concepts-05",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "vlan",
+      "layer2"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "VLANs",
+        "prompt": "¿Separan las VLAN dominios de broadcast, dominios de colisión o ambos?",
+        "answer": "Dominios de broadcast. Cada VLAN es un dominio de broadcast de capa 2 separado; un router o switch de capa 3 mueve tráfico entre ellas.",
+        "explanation": "802.1Q etiqueta las tramas con un VLAN ID. Las VLAN no son una barrera de seguridad por sí solas si los puertos trunk están expuestos."
+      },
+      "en": {
+        "title": "VLANs",
+        "prompt": "Do VLANs separate broadcast domains, collision domains, or both?",
+        "answer": "Broadcast domains. Each VLAN is a separate layer-2 broadcast domain; a router or layer-3 switch moves traffic between them.",
+        "explanation": "802.1Q tags frames with a VLAN ID. VLANs are not a security boundary by themselves if trunk ports are exposed."
+      }
+    }
+  },
+  {
+    "id": "net-concepts-06",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "proxy",
+      "architecture"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Proxy directo frente a inverso",
+        "prompt": "¿Cuál es la diferencia entre un proxy directo y uno inverso?",
+        "answer": "Un proxy directo representa clientes ante servidores; uno inverso representa servidores ante clientes.",
+        "explanation": "Los directos filtran salida; los inversos balancean, terminan TLS, cachean y ocultan backends."
+      },
+      "en": {
+        "title": "Forward vs reverse proxy",
+        "prompt": "What is the difference between a forward and a reverse proxy?",
+        "answer": "A forward proxy represents clients to servers; a reverse proxy represents servers to clients.",
+        "explanation": "Forward proxies filter outbound traffic; reverse proxies load-balance, terminate TLS, cache and hide backends."
+      }
+    }
+  },
+  {
+    "id": "net-concepts-07",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "ttl",
+      "dns"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "TTL significa dos cosas",
+        "prompt": "¿Por qué el TTL de IP y el de DNS miden cosas distintas?",
+        "answer": null,
+        "explanation": "El TTL de IP es un contador de saltos (históricamente segundos) que evita bucles de routing; el de DNS es una vida de caché en segundos. No tienen relación pese al nombre."
+      },
+      "en": {
+        "title": "TTL means two things",
+        "prompt": "Why do IP TTL and DNS TTL measure different things?",
+        "answer": null,
+        "explanation": "IP TTL is a hop counter (seconds historically) that stops routing loops; DNS TTL is a cache lifetime in seconds. They are unrelated despite the name."
+      }
+    }
+  },
+  {
+    "id": "net-concepts-08",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "routing",
+      "longest-prefix"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Gana el prefijo más largo",
+        "prompt": "Un router tiene 10.0.0.0/8 y 10.1.0.0/16. ¿Por dónde sale 10.1.2.3?",
+        "answer": "Por 10.1.0.0/16, porque el prefijo coincidente más largo tiene prioridad.",
+        "explanation": "La distancia administrativa y la métrica solo desempatan entre prefijos iguales de distintas fuentes."
+      },
+      "en": {
+        "title": "Longest prefix wins",
+        "prompt": "A router has routes 10.0.0.0/8 and 10.1.0.0/16. Where does 10.1.2.3 go?",
+        "answer": "Via 10.1.0.0/16, because the longest matching prefix is preferred.",
+        "explanation": "Administrative distance and metric break ties only between equal prefixes from different sources."
+      }
+    }
+  },
+  {
+    "id": "net-concepts-09",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "iproute2",
+      "routing"
+    ],
+    "code": "ip addr show\nip route get 1.1.1.1\nip -6 route show",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Ver interfaces y rutas",
+        "prompt": null,
+        "answer": null,
+        "explanation": "iproute2 sustituye a ifconfig/route; route get muestra la fuente y el gateway elegidos. macOS usa ifconfig/netstat."
+      },
+      "en": {
+        "title": "Show interfaces and routes",
+        "prompt": null,
+        "answer": null,
+        "explanation": "iproute2 replaces ifconfig/route; route get shows the chosen source and gateway. macOS uses ifconfig/netstat."
+      }
+    }
+  },
+  {
+    "id": "net-concepts-10",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "fact",
+    "difficulty": "advanced",
+    "tags": [
+      "anycast",
+      "bgp"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Anycast es un truco de routing",
+        "prompt": "¿Cómo puede una sola IP servirse desde muchos lugares?",
+        "answer": null,
+        "explanation": "Anycast anuncia el mismo prefijo desde varios sitios; BGP envía cada cliente al más cercano topológicamente. Lo usan los servidores raíz, las CDN y 1.1.1.1. Un cambio de ruta puede mover una conexión."
+      },
+      "en": {
+        "title": "Anycast is a routing trick",
+        "prompt": "How can one IP address be served from many locations?",
+        "answer": null,
+        "explanation": "Anycast announces the same prefix from multiple sites; BGP sends each client to the topologically nearest. Root DNS, CDNs and 1.1.1.1 use it. A route change can move a connection."
+      }
+    }
+  }
+]

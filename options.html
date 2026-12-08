@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mental Refresh</title>
+  <link rel="icon" href="icons/icon-48.png">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <main class="options-shell">
+    <header class="options-head">
+      <h1 data-i18n="options_title"></h1>
+      <p data-i18n="options_subtitle"></p>
+    </header>
+
+    <div class="options-grid">
+      <section class="panel">
+        <h2 data-i18n="filters_label"></h2>
+
+        <div class="row">
+          <label for="language" data-i18n="language_label"></label>
+          <select id="language">
+            <option value="auto" data-i18n="language_auto"></option>
+            <option value="es" data-i18n="language_es"></option>
+            <option value="en" data-i18n="language_en"></option>
+          </select>
+        </div>
+        <p class="note" data-i18n="language_note"></p>
+
+        <div class="row">
+          <label for="theme" data-i18n="theme_label"></label>
+          <select id="theme">
+            <option value="auto" data-i18n="theme_auto"></option>
+            <option value="light" data-i18n="theme_light"></option>
+            <option value="dark" data-i18n="theme_dark"></option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 data-i18n="types_label"></h2>
+        <div class="filter-grid">
+          <label class="check">
+            <input type="checkbox" id="type-code">
+            <span data-i18n="badge_code"></span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="type-question">
+            <span data-i18n="badge_question"></span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="type-fact">
+            <span data-i18n="badge_fact"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 data-i18n="difficulty_label"></h2>
+        <div class="filter-grid">
+          <label class="check">
+            <input type="checkbox" id="diff-basic">
+            <span data-i18n="difficulty_basic"></span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="diff-intermediate">
+            <span data-i18n="difficulty_intermediate"></span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="diff-advanced">
+            <span data-i18n="difficulty_advanced"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 data-i18n="categories_label"></h2>
+        <div id="categoriesList"></div>
+      </section>
+
+      <section class="panel">
+        <h2 data-i18n="backup_label"></h2>
+        <p class="note" data-i18n="import_note"></p>
+        <div class="panel-actions">
+          <button id="exportBtn" class="btn" type="button" data-i18n="export_config"></button>
+          <button id="importBtn" class="btn" type="button" data-i18n="import_config"></button>
+          <input id="importFile" class="file-input" type="file" accept=".json,application/json">
+          <button id="resetBtn" class="btn" type="button" data-i18n="reset_settings"></button>
+        </div>
+        <p class="note" data-i18n="sync_note"></p>
+      </section>
+
+      <section class="panel">
+        <h2 data-i18n="about_label"></h2>
+        <div class="about">
+          <p data-i18n="about_text"></p>
+          <p><span data-i18n="version_label"></span> 1.0.0</p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="options-foot">
+      <span data-i18n="auto_save_note"></span>
+      <span id="saveStatus" role="status" aria-live="polite"></span>
+    </footer>
+  </main>
+
+  <script src="lib/i18n-content.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

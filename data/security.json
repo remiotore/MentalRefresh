@@ -1,0 +1,655 @@
+[
+  {
+    "id": "sec-crypto-01",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "passwords",
+      "scrypt",
+      "salt"
+    ],
+    "code": "import secrets\nimport hashlib\n\ndef hash_password(password: str) -> str:\n    salt = secrets.token_bytes(16)\n    key = hashlib.scrypt(password.encode(), salt=salt,\n                         n=2**14, r=8, p=1, dklen=32)\n    return f\"scrypt$16384$8$1${salt.hex()}${key.hex()}\"",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "Hash de contraseñas con scrypt",
+        "prompt": null,
+        "answer": null,
+        "explanation": "La sal aleatoria por contraseña evita tablas precalculadas y que dos usuarios con la misma clave compartan hash. scrypt es memory-hard, así que probar millones de candidatos en GPU sale caro. Guarda los parámetros junto al hash para poder subirlos después."
+      },
+      "en": {
+        "title": "Password hashing with scrypt",
+        "prompt": null,
+        "answer": null,
+        "explanation": "A random per-password salt defeats precomputed tables and stops two users with the same password from sharing a hash. scrypt is memory-hard, so testing millions of candidates on a GPU is expensive. Store the parameters next to the hash so you can raise them later."
+      }
+    }
+  },
+  {
+    "id": "sec-crypto-02",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "hashing",
+      "encryption"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Hash no es cifrado",
+        "prompt": "¿En qué se diferencian hashear y cifrar, y cuándo usarías cada uno?",
+        "answer": "Hashear es una función de un solo sentido: no se puede volver al original y sirve para integridad y contraseñas. Cifrar es reversible con la clave y sirve para confidencialidad.",
+        "explanation": "Un hash no oculta el contenido: cualquiera puede calcularlo, solo no puede invertirlo. Si necesitas recuperar el dato, es cifrado; si solo necesitas compararlo o detectar cambios, es hash."
+      },
+      "en": {
+        "title": "Hashing is not encryption",
+        "prompt": "How do hashing and encryption differ, and when would you use each?",
+        "answer": "Hashing is one-way: you cannot return to the original and it serves for integrity and passwords. Encryption is reversible with the key and serves for confidentiality.",
+        "explanation": "A hash does not hide content: anyone can compute it, they just cannot invert it. If you need the data back, it is encryption; if you only need to compare it or detect changes, it is a hash."
+      }
+    }
+  },
+  {
+    "id": "sec-crypto-03",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "hmac",
+      "integrity",
+      "timing"
+    ],
+    "code": "import hmac\nimport hashlib\n\ndef sign(secret: bytes, body: bytes) -> str:\n    return hmac.new(secret, body, hashlib.sha256).hexdigest()\n\ndef valid(secret: bytes, body: bytes, signature: str) -> bool:\n    expected = sign(secret, body)\n    return hmac.compare_digest(expected, signature)",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "HMAC y comparación en tiempo constante",
+        "prompt": null,
+        "answer": null,
+        "explanation": "HMAC mezcla una clave secreta, así que solo quien la tiene puede producir la firma y el ataque de extensión de longitud de SHA-256 no aplica. compare_digest compara sin cortocircuitar para no filtrar la firma correcta por tiempos."
+      },
+      "en": {
+        "title": "HMAC and constant-time comparison",
+        "prompt": null,
+        "answer": null,
+        "explanation": "HMAC mixes in a secret key, so only the key holder can produce the signature and SHA-256 length-extension attacks do not apply. compare_digest compares without short-circuiting, so it does not leak the correct signature through timing."
+      }
+    }
+  },
+  {
+    "id": "sec-crypto-04",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "salt",
+      "passwords"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Para qué sirve la sal",
+        "prompt": "¿Por qué cada contraseña necesita una sal aleatoria y por qué la sal no es secreta?",
+        "answer": "La sal única hace que el mismo password produzca hashes distintos, así que no sirven tablas precalculadas ni comparar usuarios entre sí. No es secreta: se guarda junto al hash.",
+        "explanation": "Su valor está en ser única e impredecible, no en ocultarse. Si quieres además un secreto global, eso es un pepper, que va en otro sitio y complica la rotación."
+      },
+      "en": {
+        "title": "What a salt is for",
+        "prompt": "Why does every password need a random salt, and why is the salt not secret?",
+        "answer": "A unique salt makes the same password produce different hashes, so precomputed tables fail and users cannot be compared against each other. It is not secret: it is stored next to the hash.",
+        "explanation": "Its value is being unique and unpredictable, not hidden. If you also want a global secret, that is a pepper, kept elsewhere and harder to rotate."
+      }
+    }
+  },
+  {
+    "id": "sec-crypto-05",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "aead",
+      "aes-gcm",
+      "webcrypto"
+    ],
+    "code": "const key = await crypto.subtle.generateKey(\n  { name: \"AES-GCM\", length: 256 }, false, [\"encrypt\", \"decrypt\"]);\nconst iv = crypto.getRandomValues(new Uint8Array(12));\nconst ct = await crypto.subtle.encrypt(\n  { name: \"AES-GCM\", iv }, key, new TextEncoder().encode(\"secret\"));\n// store iv with ct; never reuse an iv under the same key",
+    "language": "javascript",
+    "translations": {
+      "es": {
+        "title": "Cifrado autenticado con AES-GCM",
+        "prompt": null,
+        "answer": null,
+        "explanation": "GCM es AEAD: produce el texto cifrado y una etiqueta que detecta cualquier modificación. El IV debe ser aleatorio y único por mensaje; repetirlo con la misma clave rompe la confidencialidad y la autenticidad."
+      },
+      "en": {
+        "title": "Authenticated encryption with AES-GCM",
+        "prompt": null,
+        "answer": null,
+        "explanation": "GCM is AEAD: it outputs ciphertext plus a tag that detects any modification. The IV must be random and unique per message; reusing it under the same key breaks both confidentiality and authenticity."
+      }
+    }
+  },
+  {
+    "id": "sec-crypto-06",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "aead",
+      "integrity"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Cifrar no basta",
+        "prompt": "¿Qué añade AES-GCM frente a AES-CBC a secas?",
+        "answer": null,
+        "explanation": "Añade autenticación: la etiqueta verifica que nadie alteró el texto cifrado. CBC por sí solo es maleable y obliga a añadir un MAC aparte con cuidado (encrypt-then-MAC)."
+      },
+      "en": {
+        "title": "Encrypting is not enough",
+        "prompt": "What does AES-GCM add over plain AES-CBC?",
+        "answer": null,
+        "explanation": "It adds authentication: the tag verifies that nobody altered the ciphertext. CBC alone is malleable and forces you to bolt on a separate MAC carefully (encrypt-then-MAC)."
+      }
+    }
+  },
+  {
+    "id": "sec-crypto-07",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "integrity",
+      "checksums"
+    ],
+    "code": "curl -fsSLO https://example.com/app.tar.gz\ncurl -fsSLO https://example.com/app.tar.gz.sha256\nsha256sum -c app.tar.gz.sha256",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Verificar una descarga",
+        "prompt": null,
+        "answer": null,
+        "explanation": "sha256sum -c compara el archivo con el hash publicado y falla si no coincide. Eso detecta corrupción y espejos alterados, pero si el hash viene del mismo servidor comprometido no prueba autoría: para eso hace falta una firma."
+      },
+      "en": {
+        "title": "Verify a download",
+        "prompt": null,
+        "answer": null,
+        "explanation": "sha256sum -c compares the file against the published hash and fails on a mismatch. That catches corruption and tampered mirrors, but a hash served by the same compromised host does not prove authorship: that needs a signature."
+      }
+    }
+  },
+  {
+    "id": "sec-crypto-08",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "argon2",
+      "bcrypt",
+      "passwords"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Por qué no SHA-256 para contraseñas",
+        "prompt": "¿Qué algoritmo eliges para almacenar contraseñas y por qué SHA-256 no vale?",
+        "answer": "Argon2id, o bcrypt/scrypt si no está disponible. SHA-256 es rapidísimo y eso es justo lo que no quieres: permite probar miles de millones de candidatos por segundo.",
+        "explanation": "Un KDF de contraseñas gasta tiempo y memoria por intento de forma ajustable. Argon2id resiste GPU y ASIC; bcrypt y scrypt siguen siendo aceptables si se configura bien el coste."
+      },
+      "en": {
+        "title": "Why not SHA-256 for passwords",
+        "prompt": "Which algorithm do you use to store passwords, and why is SHA-256 unsuitable?",
+        "answer": "Argon2id, or bcrypt/scrypt when unavailable. SHA-256 is extremely fast, which is exactly the problem: it allows billions of guesses per second.",
+        "explanation": "A password KDF spends tunable time and memory per attempt. Argon2id resists GPUs and ASICs; bcrypt and scrypt are still acceptable when the cost is configured properly."
+      }
+    }
+  },
+  {
+    "id": "sec-web-01",
+    "category": "security",
+    "subcategory": "web",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "cookies",
+      "session",
+      "xss"
+    ],
+    "code": "app.use(session({\n  name: \"sid\",\n  secret: process.env.SESSION_SECRET,\n  resave: false,\n  saveUninitialized: false,\n  cookie: {\n    httpOnly: true,\n    secure: true,\n    sameSite: \"lax\",\n    maxAge: 60 * 60 * 1000\n  }\n}));",
+    "language": "javascript",
+    "translations": {
+      "es": {
+        "title": "Cookie de sesión endurecida",
+        "prompt": null,
+        "answer": null,
+        "explanation": "httpOnly impide que un XSS lea la cookie, secure la mantiene fuera de HTTP y SameSite=lax frena la mayoría de peticiones cruzadas. El secreto va en el entorno y se rota, nunca en el código."
+      },
+      "en": {
+        "title": "Hardened session cookie",
+        "prompt": null,
+        "answer": null,
+        "explanation": "httpOnly keeps an XSS from reading the cookie, secure keeps it off plain HTTP and SameSite=lax blocks most cross-site requests. The secret comes from the environment and gets rotated, never from source."
+      }
+    }
+  },
+  {
+    "id": "sec-web-02",
+    "category": "security",
+    "subcategory": "web",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "jwt",
+      "auth"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Un JWT no está cifrado",
+        "prompt": "Recibes un JWT. ¿Qué compruebas antes de confiar en sus claims?",
+        "answer": "La firma con la clave y el algoritmo esperado, rechazando \"none\" y la confusión HS256/RS256; después exp, nbf, iss y aud.",
+        "explanation": "El payload es solo base64, cualquiera lo lee y lo edita; lo que impide el fraude es la firma. Fijar el algoritmo evita que un atacante cambie la cabecera alg y valide con la clave pública como si fuera secreta."
+      },
+      "en": {
+        "title": "A JWT is not encrypted",
+        "prompt": "You receive a JWT. What do you check before trusting its claims?",
+        "answer": "The signature against the key and expected algorithm, rejecting \"none\" and HS256/RS256 confusion; then exp, nbf, iss and aud.",
+        "explanation": "The payload is just base64, anyone can read and edit it; the signature is what prevents forgery. Pinning the algorithm stops an attacker from swapping the alg header and validating with the public key as if it were a secret."
+      }
+    }
+  },
+  {
+    "id": "sec-web-03",
+    "category": "security",
+    "subcategory": "web",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "sqli",
+      "sql"
+    ],
+    "code": "import sqlite3\n\nconn = sqlite3.connect(\"app.db\")\nuser = input(\"user: \")\nrow = conn.execute(\n    \"SELECT id, email FROM users WHERE name = ?\", (user,)\n).fetchone()",
+    "language": "python",
+    "translations": {
+      "es": {
+        "title": "Consulta parametrizada",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El marcador ? hace que el driver envíe datos y SQL por separado, así que las comillas de la entrada nunca se interpretan como código. Concatenar con f-strings o % es lo que abre la inyección."
+      },
+      "en": {
+        "title": "Parameterized query",
+        "prompt": null,
+        "answer": null,
+        "explanation": "The ? placeholder makes the driver send data and SQL separately, so quotes in the input are never parsed as code. Concatenating with f-strings or % is what opens the injection."
+      }
+    }
+  },
+  {
+    "id": "sec-web-04",
+    "category": "security",
+    "subcategory": "web",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "xss",
+      "encoding"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Filtrar la entrada no evita XSS",
+        "prompt": "¿Basta con borrar \"<script>\" de lo que escribe el usuario?",
+        "answer": null,
+        "explanation": "XSS depende del contexto: HTML, atributo, JavaScript o URL necesitan codificaciones distintas. La defensa correcta es codificar al renderizar según el contexto, y usar CSP como capa extra."
+      },
+      "en": {
+        "title": "Input filtering does not stop XSS",
+        "prompt": "Is stripping \"<script>\" from user input enough?",
+        "answer": null,
+        "explanation": "XSS depends on context: HTML, attributes, JavaScript and URLs each need different encoding. The correct defence is context-aware encoding at render time, with CSP as an extra layer."
+      }
+    }
+  },
+  {
+    "id": "sec-web-05",
+    "category": "security",
+    "subcategory": "web",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "csp",
+      "headers"
+    ],
+    "code": "Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+    "language": "http",
+    "translations": {
+      "es": {
+        "title": "CSP con nonce por respuesta",
+        "prompt": null,
+        "answer": null,
+        "explanation": "El nonce aleatorio por respuesta autoriza solo tu script inline; con 'unsafe-inline' presente el nonce se ignora. object-src y base-uri cierran vectores clásicos y frame-ancestors sustituye a X-Frame-Options."
+      },
+      "en": {
+        "title": "CSP with a per-response nonce",
+        "prompt": null,
+        "answer": null,
+        "explanation": "A random nonce per response authorizes only your inline script; if 'unsafe-inline' is present the nonce is ignored. object-src and base-uri close classic vectors and frame-ancestors replaces X-Frame-Options."
+      }
+    }
+  },
+  {
+    "id": "sec-web-06",
+    "category": "security",
+    "subcategory": "web",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "csrf",
+      "cookies"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Defensas contra CSRF",
+        "prompt": "¿Cómo evitas que otro sitio dispare acciones autenticadas contra tu API?",
+        "answer": "Token CSRF ligado a la sesión enviado en un campo o cabecera, cookies SameSite, validar Origin/Referer y pedir reautenticación en operaciones sensibles.",
+        "explanation": "El navegador adjunta cookies automáticamente, por eso la petición cruzada parece legítima. Un token que el atacante no puede leer rompe esa ventaja; SameSite ayuda pero no cubre todos los navegadores ni todos los flujos."
+      },
+      "en": {
+        "title": "CSRF defences",
+        "prompt": "How do you stop another site from firing authenticated actions against your API?",
+        "answer": "A per-session CSRF token sent in a field or header, SameSite cookies, validating Origin/Referer, and re-authentication for sensitive operations.",
+        "explanation": "The browser attaches cookies automatically, so the cross-site request looks legitimate. A token the attacker cannot read removes that advantage; SameSite helps but does not cover every browser or flow."
+      }
+    }
+  },
+  {
+    "id": "sec-web-07",
+    "category": "security",
+    "subcategory": "web",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "headers",
+      "hsts"
+    ],
+    "code": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;\nadd_header X-Content-Type-Options \"nosniff\" always;\nadd_header Referrer-Policy \"strict-origin-when-cross-origin\" always;\nadd_header Content-Security-Policy \"default-src 'self'\" always;",
+    "language": "nginx",
+    "translations": {
+      "es": {
+        "title": "Cabeceras de seguridad en nginx",
+        "prompt": null,
+        "answer": null,
+        "explanation": "always hace que las cabeceras se envíen también en respuestas de error. Activa HSTS solo cuando HTTPS funciona en todo el dominio, porque el navegador dejará de intentar HTTP durante un año."
+      },
+      "en": {
+        "title": "Security headers in nginx",
+        "prompt": null,
+        "answer": null,
+        "explanation": "always makes the headers apply to error responses too. Enable HSTS only once HTTPS works across the whole domain, because browsers will stop trying HTTP for a year."
+      }
+    }
+  },
+  {
+    "id": "sec-web-08",
+    "category": "security",
+    "subcategory": "web",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "cors",
+      "browser"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "CORS no es autorización",
+        "prompt": "¿Por qué Access-Control-Allow-Origin: * falla con credenciales y qué implica eso?",
+        "answer": "Con credenciales el comodín está prohibido: el servidor debe devolver el origen exacto y añadir Vary: Origin. Aun así, CORS solo controla lecturas del navegador, no protege la API de otros clientes.",
+        "explanation": "CORS es una política del navegador para leer respuestas cruzadas. Reflejar cualquier origen sin validar es equivalente a permitirlo todo, y curl o un servidor pueden llamar a la API igual."
+      },
+      "en": {
+        "title": "CORS is not authorization",
+        "prompt": "Why does Access-Control-Allow-Origin: * fail with credentials, and what does that imply?",
+        "answer": "With credentials the wildcard is forbidden: the server must return the exact origin and add Vary: Origin. Even then, CORS only governs browser reads, it does not protect the API from other clients.",
+        "explanation": "CORS is a browser policy for reading cross-origin responses. Reflecting any origin without validation is the same as allowing everything, and curl or a server can still call the API."
+      }
+    }
+  },
+  {
+    "id": "sec-hardening-01",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "ssh",
+      "access"
+    ],
+    "code": "sudo sed -i \\\n  -e 's/^#\\?PermitRootLogin.*/PermitRootLogin no/' \\\n  -e 's/^#\\?PasswordAuthentication.*/PasswordAuthentication no/' \\\n  /etc/ssh/sshd_config\nsudo sshd -t && sudo systemctl reload ssh",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "SSH solo con claves",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Desactivar contraseñas y el login de root elimina las dos vías de fuerza bruta más usadas. sshd -t valida la configuración antes de recargar; deja otra sesión abierta por si algo falla."
+      },
+      "en": {
+        "title": "SSH with keys only",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Disabling passwords and root login removes the two most abused brute-force paths. sshd -t validates the config before reloading; keep another session open in case something breaks."
+      }
+    }
+  },
+  {
+    "id": "sec-hardening-02",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "ssh",
+      "keys"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Claves SSH frente a contraseñas",
+        "prompt": "¿Por qué una clave SSH es más segura que una contraseña y qué debes cuidar igualmente?",
+        "answer": "La clave privada no viaja al servidor y no se puede adivinar por fuerza bruta. Aun así hay que protegerla con passphrase, permisos 600 y rotarla si se filtra.",
+        "explanation": "Una contraseña puede probarse millones de veces por red; la clave exige poseer el archivo. Restringe también authorized_keys con from= y command= si solo necesita una tarea."
+      },
+      "en": {
+        "title": "SSH keys versus passwords",
+        "prompt": "Why is an SSH key safer than a password, and what still needs care?",
+        "answer": "The private key never travels to the server and cannot be guessed by brute force. Still protect it with a passphrase, 600 permissions, and rotate it if leaked.",
+        "explanation": "A password can be tried millions of times over the network; a key requires owning the file. Also restrict authorized_keys with from= and command= when it only needs one task."
+      }
+    }
+  },
+  {
+    "id": "sec-hardening-03",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "code",
+    "difficulty": "advanced",
+    "tags": [
+      "docker",
+      "least-privilege"
+    ],
+    "code": "services:\n  api:\n    image: app:1.4\n    user: \"10001:10001\"\n    read_only: true\n    cap_drop: [ALL]\n    security_opt: [no-new-privileges:true]\n    tmpfs: [/tmp]",
+    "language": "yaml",
+    "translations": {
+      "es": {
+        "title": "Contenedor con mínimo privilegio",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Usuario no root, sistema de archivos de solo lectura, capacidades eliminadas y sin escalada de privilegios reducen mucho lo que puede hacer un proceso comprometido. Monta solo los volúmenes que la app necesita escribir."
+      },
+      "en": {
+        "title": "Least-privilege container",
+        "prompt": null,
+        "answer": null,
+        "explanation": "A non-root user, read-only root filesystem, dropped capabilities and no privilege escalation greatly limit what a compromised process can do. Mount only the volumes the app must write to."
+      }
+    }
+  },
+  {
+    "id": "sec-hardening-04",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "secrets",
+      "git"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Los secretos no van en el repositorio",
+        "prompt": "¿Dónde guardas una clave de API?",
+        "answer": null,
+        "explanation": "En un gestor de secretos o inyectada en tiempo de ejecución, nunca en git, en la imagen ni en el frontend. Una clave commiteada queda en el historial aunque la borres, así que hay que rotarla."
+      },
+      "en": {
+        "title": "Secrets do not belong in the repo",
+        "prompt": "Where do you keep an API key?",
+        "answer": null,
+        "explanation": "In a secret manager or injected at runtime, never in git, the image or the frontend. A committed key stays in history even after deletion, so it must be rotated."
+      }
+    }
+  },
+  {
+    "id": "sec-hardening-05",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "permissions",
+      "filesystem"
+    ],
+    "code": "chmod 700 ~/.ssh\nchmod 600 ~/.ssh/id_ed25519 ~/.ssh/authorized_keys\nchmod 644 ~/.ssh/id_ed25519.pub\nfind / -xdev -type f -perm -o+w -not -path '/proc/*' 2>/dev/null",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Permisos que importan",
+        "prompt": null,
+        "answer": null,
+        "explanation": "SSH rechaza claves privadas legibles por otros. El find lista archivos escribibles por cualquiera, que permiten a un usuario local cambiar configuraciones o binarios; -xdev evita recorrer otros sistemas de archivos."
+      },
+      "en": {
+        "title": "Permissions that matter",
+        "prompt": null,
+        "answer": null,
+        "explanation": "SSH refuses private keys readable by others. The find lists files anyone can write, which lets a local user alter configs or binaries; -xdev avoids walking other filesystems."
+      }
+    }
+  },
+  {
+    "id": "sec-hardening-06",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "question",
+    "difficulty": "advanced",
+    "tags": [
+      "tls",
+      "ciphers"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Configuración TLS mínima",
+        "prompt": "¿Qué exiges a un servidor TLS hoy?",
+        "answer": "TLS 1.2 como mínimo y 1.3 preferido, solo suites AEAD, certificado válido y renovado automáticamente, y HSTS una vez comprobado HTTPS.",
+        "explanation": "SSLv3, TLS 1.0/1.1 y RC4/CBC antiguos están rotos o degradados. Deshabilitar versiones viejas reduce la superficie y simplifica el cumplimiento; prueba con s_client tras cada cambio."
+      },
+      "en": {
+        "title": "Minimum TLS configuration",
+        "prompt": "What do you require from a TLS server today?",
+        "answer": "TLS 1.2 minimum with 1.3 preferred, AEAD-only suites, a valid automatically renewed certificate, and HSTS once HTTPS is verified.",
+        "explanation": "SSLv3, TLS 1.0/1.1 and legacy RC4/CBC are broken or weak. Disabling old versions shrinks the attack surface and simplifies compliance; retest with s_client after every change."
+      }
+    }
+  },
+  {
+    "id": "sec-hardening-07",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "tls",
+      "openssl"
+    ],
+    "code": "openssl s_client -connect example.com:443 -servername example.com \\\n  </dev/null 2>/dev/null | grep -E 'Protocol|Cipher'\nopenssl s_client -connect example.com:443 -servername example.com \\\n  </dev/null 2>/dev/null | openssl x509 -noout -subject -dates",
+    "language": "bash",
+    "translations": {
+      "es": {
+        "title": "Inspeccionar un servidor TLS",
+        "prompt": null,
+        "answer": null,
+        "explanation": "servername envía SNI, imprescindible en hosts virtuales. Comprueba que el protocolo negociado sea TLS 1.2 o 1.3 y que las fechas del certificado no estén vencidas ni a punto de caducar."
+      },
+      "en": {
+        "title": "Inspect a TLS server",
+        "prompt": null,
+        "answer": null,
+        "explanation": "servername sends SNI, which virtual hosts require. Check that the negotiated protocol is TLS 1.2 or 1.3 and that the certificate dates are neither expired nor about to expire."
+      }
+    }
+  },
+  {
+    "id": "sec-hardening-08",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "least-privilege",
+      "sudo"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "es": {
+        "title": "Mínimo privilegio en la práctica",
+        "prompt": "Un servicio necesita leer un directorio y reiniciarse. ¿Cómo le das solo eso?",
+        "answer": "Cuenta dedicada sin shell, permisos de lectura sobre ese directorio y una regla sudo limitada al comando de reinicio; nada de ejecutarlo como root.",
+        "explanation": "El mínimo privilegio limita el daño de un fallo: si el proceso se compromete, no puede tocar el resto del sistema. Evita sudo amplio y revisa capabilities antes de recurrir a root."
+      },
+      "en": {
+        "title": "Least privilege in practice",
+        "prompt": "A service needs to read one directory and restart itself. How do you grant only that?",
+        "answer": "A dedicated account without a shell, read permission on that directory, and a sudo rule limited to the restart command; never run it as root.",
+        "explanation": "Least privilege limits the blast radius of a bug: if the process is compromised, it cannot touch the rest of the system. Avoid broad sudo rules and check capabilities before falling back to root."
+      }
+    }
+  }
+]
