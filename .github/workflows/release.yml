@@ -37,23 +37,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-  
+
       - name: Upload to Chrome Web Store
+        env:
+          CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
         run: |
-          npx --yes chrome-webstore-upload-cli@3 upload \
+          npx --yes chrome-webstore-upload-cli@4 upload \
             --source dist/chrome-extension.zip \
-            --extension-id "${{ secrets.CHROME_EXTENSION_ID }}" \
-            --client-id "${{ secrets.CHROME_CLIENT_ID }}" \
-            --client-secret "${{ secrets.CHROME_CLIENT_SECRET }}" \
-            --refresh-token "${{ secrets.CHROME_REFRESH_TOKEN }}"
-  
+            --extension-id "${{ secrets.CHROME_EXTENSION_ID }}"
+
       - name: Publish (submit for review)
+        env:
+          CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
         run: |
-          npx --yes chrome-webstore-upload-cli@3 publish \
+          npx --yes chrome-webstore-upload-cli@4 publish \
             --extension-id "${{ secrets.CHROME_EXTENSION_ID }}" \
-            --client-id "${{ secrets.CHROME_CLIENT_ID }}" \
-            --client-secret "${{ secrets.CHROME_CLIENT_SECRET }}" \
-            --refresh-token "${{ secrets.CHROME_REFRESH_TOKEN }}" \
             --target default
 
   publish-firefox:
@@ -76,6 +78,9 @@ jobs:
           unzip -q dist/firefox-extension.zip -d build/firefox
 
       - name: Sign and submit to AMO (listed)
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
         run: |
           npx --yes web-ext@8 sign \
             --source-dir build/firefox \
