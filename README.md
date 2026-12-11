@@ -90,7 +90,9 @@ Después:
 
 Los complementos temporales desaparecen al cerrar Firefox. Para una instalación
 permanente hay que firmar el paquete desde AMO o usar una build de desarrollo de
-Firefox. El `gecko.id` ya está definido en `manifest-firefox.json`.
+Firefox. El `gecko.id` ya está definido en ambos manifiestos,
+`manifest.json` (MV3) y `manifest-firefox.json` (MV2), así que AMO acepta
+cualquiera de los dos.
 
 > El código de la extensión es el mismo para ambos manifiestos. Solo cambia la
 > versión del manifiesto y la forma del CSP (`extension_pages` en MV3, cadena en
@@ -220,6 +222,7 @@ node --check newtab.js
 node --check options.js
 node --check lib/i18n-content.js
 node -e 'const fs=require("fs"); for (const f of fs.readdirSync("data")) JSON.parse(fs.readFileSync("data/"+f)); console.log("data OK")'
+node --test tests/storage.test.js
 ```
 
 7. Prueba en Chrome y, si tocas el manifiesto o el almacenamiento, también en

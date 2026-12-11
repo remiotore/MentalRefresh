@@ -128,17 +128,11 @@
 
       parent.addEventListener("change", function () {
         var current = state.settings.categories[cat.id];
-        current.enabled = parent.checked;
-        if (parent.checked) {
-          var anyOn = Object.keys(current.subcategories).some(function (subId) {
-            return current.subcategories[subId];
-          });
-          if (!anyOn) {
-            Object.keys(current.subcategories).forEach(function (subId) {
-              current.subcategories[subId] = true;
-            });
-          }
-        }
+        var enabled = parent.checked;
+        current.enabled = enabled;
+        Object.keys(current.subcategories).forEach(function (subId) {
+          current.subcategories[subId] = enabled;
+        });
         syncCategory(cat);
         persist();
       });
