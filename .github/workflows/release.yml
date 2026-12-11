@@ -88,5 +88,6 @@ jobs:
             --source-dir build/firefox \
             --artifacts-dir web-ext-artifacts \
             --channel listed \
+            --approval-timeout 0 \
             --api-key "${{ secrets.AMO_JWT_ISSUER }}" \
             --api-secret "${{ secrets.AMO_JWT_SECRET }}"
