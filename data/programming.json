@@ -3238,5 +3238,3897 @@
         "explanation": "Nested quantifiers create exponentially many ways to split the input; the engine tries them all. Prefer atomic groups or rewrite the pattern. Never run untrusted regex on a server."
       }
     }
+  },
+  {
+    "id": "programming-html-11",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "semantics"
+    ],
+    "code": "<article>\n  <header>\n    <h1>Article title</h1>\n  </header>\n  <p>Content goes here.</p>\n</article>",
+    "language": "html",
+    "translations": {
+      "en": {
+        "title": "Semantic article",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Semantic article"
+      },
+      "es": {
+        "title": "Artículo semántico",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Artículo semántico"
+      }
+    }
+  },
+  {
+    "id": "programming-html-12",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "accessibility"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "alt attribute",
+        "prompt": "What is the alt attribute on  for?",
+        "answer": "It provides a text description for assistive technologies and when the image fails to load.",
+        "explanation": "It provides a text description for assistive technologies and when the image fails to load."
+      },
+      "es": {
+        "title": "Atributo alt",
+        "prompt": "¿Para qué sirve el atributo alt en ?",
+        "answer": "Proporciona una descripción textual para tecnologías de asistencia y cuando la imagen no carga.",
+        "explanation": "Proporciona una descripción textual para tecnologías de asistencia y cuando la imagen no carga."
+      }
+    }
+  },
+  {
+    "id": "programming-html-13",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "void-elements"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Void HTML elements",
+        "prompt": "Which HTML elements are void (no closing tag)?",
+        "answer": null,
+        "explanation": "Elements like <br>, , <input>, <meta>, <hr> are void (self-closing slash optional in HTML5)."
+      },
+      "es": {
+        "title": "Elementos vacíos de HTML",
+        "prompt": "¿Qué elementos de HTML son vacíos (sin etiqueta de cierre)?",
+        "answer": null,
+        "explanation": "Elementos como <br>, , <input>, <meta>, <hr> son vacíos (la barra de autocierre es opcional en HTML5)."
+      }
+    }
+  },
+  {
+    "id": "programming-html-14",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "form"
+    ],
+    "code": "<form action=\"/submit\" method=\"post\">\n  <label>Name: <input type=\"text\" name=\"name\" required></label>\n  <button type=\"submit\">Send</button>\n</form>",
+    "language": "html",
+    "translations": {
+      "en": {
+        "title": "HTML form",
+        "prompt": null,
+        "answer": null,
+        "explanation": "HTML form"
+      },
+      "es": {
+        "title": "Formulario HTML",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Formulario HTML"
+      }
+    }
+  },
+  {
+    "id": "programming-html-15",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "doctype"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTML doctype",
+        "prompt": "What is the purpose of <!DOCTYPE html>?",
+        "answer": "It tells the browser to render the page in standards mode (HTML5).",
+        "explanation": "It tells the browser to render the page in standards mode (HTML5)."
+      },
+      "es": {
+        "title": "doctype de HTML",
+        "prompt": "¿Cuál es el propósito de <!DOCTYPE html>?",
+        "answer": "Indica al navegador que renderice la página en modo estandar (HTML5).",
+        "explanation": "Indica al navegador que renderice la página en modo estandar (HTML5)."
+      }
+    }
+  },
+  {
+    "id": "programming-html-16",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "head"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTML head",
+        "prompt": "What goes inside the HTML <head>?",
+        "answer": null,
+        "explanation": "Metadata not displayed directly: title, charset, viewport, stylesheets and scripts."
+      },
+      "es": {
+        "title": "Cabecera HTML",
+        "prompt": "¿Qué va dentro de la cabecera <head> de HTML?",
+        "answer": null,
+        "explanation": "Metadatos no mostrados directamente: título, codificación, viewport, hojas de estilo y scripts."
+      }
+    }
+  },
+  {
+    "id": "programming-html-17",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "table"
+    ],
+    "code": "<table>\n  <tr><th>Name</th><th>Role</th></tr>\n  <tr><td>Ada</td><td>Engineer</td></tr>\n</table>",
+    "language": "html",
+    "translations": {
+      "en": {
+        "title": "HTML table",
+        "prompt": null,
+        "answer": null,
+        "explanation": "HTML table"
+      },
+      "es": {
+        "title": "Tabla HTML",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Tabla HTML"
+      }
+    }
+  },
+  {
+    "id": "programming-html-18",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "semantics"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "section vs div",
+        "prompt": "What is the difference between <section> and <div>?",
+        "answer": "<section> groups thematically related content with a heading; <div> is a generic container with no semantic meaning.",
+        "explanation": "<section> groups thematically related content with a heading; <div> is a generic container with no semantic meaning."
+      },
+      "es": {
+        "title": "section vs div",
+        "prompt": "¿Cuál es la diferencia entre <section> y <div>?",
+        "answer": "<section> agrupa contenido relacionado temáticamente con un encabezado; <div> es un contenedor genérico sin significado semántico.",
+        "explanation": "<section> agrupa contenido relacionado temáticamente con un encabezado; <div> es un contenedor genérico sin significado semántico."
+      }
+    }
+  },
+  {
+    "id": "programming-html-19",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "comment"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTML comment",
+        "prompt": "What is the syntax of an HTML comment?",
+        "answer": null,
+        "explanation": "<!-- comment -->. It is not rendered by the browser."
+      },
+      "es": {
+        "title": "Comentario HTML",
+        "prompt": "¿Cuál es la sintaxis de un comentario HTML?",
+        "answer": null,
+        "explanation": "<!-- comentario -->. No es renderizado por el navegador."
+      }
+    }
+  },
+  {
+    "id": "programming-html-20",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "input"
+    ],
+    "code": "<input type=\"email\" name=\"email\" required>",
+    "language": "html",
+    "translations": {
+      "en": {
+        "title": "HTML input",
+        "prompt": null,
+        "answer": null,
+        "explanation": "HTML input"
+      },
+      "es": {
+        "title": "entrada HTML",
+        "prompt": null,
+        "answer": null,
+        "explanation": "entrada HTML"
+      }
+    }
+  },
+  {
+    "id": "programming-html-21",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "meta-viewport"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTML viewport meta",
+        "prompt": "What does the viewport meta tag do?",
+        "answer": "It controls layout on mobile browsers by setting width and initial scale.",
+        "explanation": "It controls layout on mobile browsers by setting width and initial scale."
+      },
+      "es": {
+        "title": "etiqueta meta viewport HTML",
+        "prompt": "¿Qué hace la etiqueta meta viewport?",
+        "answer": "Controla el diseño en navegadores móviles configurando ancho y escala inicial.",
+        "explanation": "Controla el diseño en navegadores móviles configurando ancho y escala inicial."
+      }
+    }
+  },
+  {
+    "id": "programming-html-22",
+    "category": "programming",
+    "subcategory": "html",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "html",
+      "title"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTML title",
+        "prompt": "What is the HTML <title> element?",
+        "answer": null,
+        "explanation": "It defines the document title shown in the browser tab."
+      },
+      "es": {
+        "title": "título HTML",
+        "prompt": "¿Qué es el elemento <title> de HTML?",
+        "answer": null,
+        "explanation": "Define el título del documento mostrado en la pestaña del navegador."
+      }
+    }
+  },
+  {
+    "id": "programming-css-11",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "flexbox"
+    ],
+    "code": ".container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 100vh;\n}",
+    "language": "css",
+    "translations": {
+      "en": {
+        "title": "Flexbox center",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Flexbox center"
+      },
+      "es": {
+        "title": "Centrado con Flexbox",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Centrado con Flexbox"
+      }
+    }
+  },
+  {
+    "id": "programming-css-12",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "box-model"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "box-sizing border-box",
+        "prompt": "What does box-sizing: border-box do?",
+        "answer": "It makes width and height include padding and border, so the element does not grow beyond the set size.",
+        "explanation": "It makes width and height include padding and border, so the element does not grow beyond the set size."
+      },
+      "es": {
+        "title": "box-sizing: border-box",
+        "prompt": "¿Qué hace box-sizing: border-box?",
+        "answer": "Hace que el ancho y el alto incluyan el relleno y el borde, así el elemento no crece más allá del tamaño definido.",
+        "explanation": "Hace que el ancho y el alto incluyan el relleno y el borde, así el elemento no crece más allá del tamaño definido."
+      }
+    }
+  },
+  {
+    "id": "programming-css-13",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "specificity"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CSS !important",
+        "prompt": "What does !important do in CSS?",
+        "answer": null,
+        "explanation": "It raises a declaration's priority above normal specificity rules; use sparingly."
+      },
+      "es": {
+        "title": "!important en CSS",
+        "prompt": "¿Qué hace !important en CSS?",
+        "answer": null,
+        "explanation": "Eleva la prioridad de una declaración por encima de las reglas de especificidad normales; úsalo con moderación."
+      }
+    }
+  },
+  {
+    "id": "programming-css-14",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "grid"
+    ],
+    "code": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}",
+    "language": "css",
+    "translations": {
+      "en": {
+        "title": "CSS Grid",
+        "prompt": null,
+        "answer": null,
+        "explanation": "CSS Grid"
+      },
+      "es": {
+        "title": "Rejilla CSS",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Rejilla CSS"
+      }
+    }
+  },
+  {
+    "id": "programming-css-15",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "cascade"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CSS cascade",
+        "prompt": "What is the CSS cascade?",
+        "answer": "The algorithm that determines which styles apply when multiple rules match an element.",
+        "explanation": "The algorithm that determines which styles apply when multiple rules match an element."
+      },
+      "es": {
+        "title": "Cascada CSS",
+        "prompt": "¿Qué es la cascada CSS?",
+        "answer": "El algoritmo que determina qué estilos se aplican cuando varias reglas coinciden con un elemento.",
+        "explanation": "El algoritmo que determina qué estilos se aplican cuando varias reglas coinciden con un elemento."
+      }
+    }
+  },
+  {
+    "id": "programming-css-16",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "inheritance"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CSS inheritance",
+        "prompt": "Which CSS properties are inherited by default?",
+        "answer": null,
+        "explanation": "Text-related properties like color, font-family and line-height inherit by default."
+      },
+      "es": {
+        "title": "Herencia CSS",
+        "prompt": "¿Qué propiedades CSS se heredan por defecto?",
+        "answer": null,
+        "explanation": "Las propiedades relacionadas con texto como color, font-family y line-height se heredan por defecto."
+      }
+    }
+  },
+  {
+    "id": "programming-css-17",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "variables"
+    ],
+    "code": ":root {\n  --brand: #2563eb;\n}\n.button { background: var(--brand); }",
+    "language": "css",
+    "translations": {
+      "en": {
+        "title": "CSS custom properties",
+        "prompt": null,
+        "answer": null,
+        "explanation": "CSS custom properties"
+      },
+      "es": {
+        "title": "Propiedades personalizadas CSS",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Propiedades personalizadas CSS"
+      }
+    }
+  },
+  {
+    "id": "programming-css-18",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "specificity"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CSS specificity",
+        "prompt": "How is CSS specificity calculated?",
+        "answer": "By counting ID selectors, class/attribute/pseudo-class selectors, and type/pseudo-element selectors, in that order.",
+        "explanation": "By counting ID selectors, class/attribute/pseudo-class selectors, and type/pseudo-element selectors, in that order."
+      },
+      "es": {
+        "title": "Especificidad CSS",
+        "prompt": "¿Cómo se calcula la especificidad CSS?",
+        "answer": "Contando selectores de ID, selectores de clase/atributo/pseudoclase y selectores de tipo/pseudoelemento, en ese orden.",
+        "explanation": "Contando selectores de ID, selectores de clase/atributo/pseudoclase y selectores de tipo/pseudoelemento, en ese orden."
+      }
+    }
+  },
+  {
+    "id": "programming-css-19",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "box-model"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CSS box model",
+        "prompt": "What are the four parts of the CSS box model?",
+        "answer": null,
+        "explanation": "Content, padding, border and margin, from inside out."
+      },
+      "es": {
+        "title": "Modelo de caja CSS",
+        "prompt": "¿Cuáles son las cuatro partes del modelo de caja CSS?",
+        "answer": null,
+        "explanation": "Contenido, relleno, borde y margen, de adentro hacia afuera."
+      }
+    }
+  },
+  {
+    "id": "programming-css-20",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "media-query"
+    ],
+    "code": "@media (max-width: 600px) {\n  .container { flex-direction: column; }\n}",
+    "language": "css",
+    "translations": {
+      "en": {
+        "title": "CSS media query",
+        "prompt": null,
+        "answer": null,
+        "explanation": "CSS media query"
+      },
+      "es": {
+        "title": "consulta de medios CSS",
+        "prompt": null,
+        "answer": null,
+        "explanation": "consulta de medios CSS"
+      }
+    }
+  },
+  {
+    "id": "programming-css-21",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "z-index"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CSS z-index",
+        "prompt": "What does CSS z-index control?",
+        "answer": "The stacking order of positioned elements along the z-axis.",
+        "explanation": "The stacking order of positioned elements along the z-axis."
+      },
+      "es": {
+        "title": "z-index CSS",
+        "prompt": "¿Qué controla z-index de CSS?",
+        "answer": "El orden de apilamiento de elementos posicionados a lo largo del eje z.",
+        "explanation": "El orden de apilamiento de elementos posicionados a lo largo del eje z."
+      }
+    }
+  },
+  {
+    "id": "programming-css-22",
+    "category": "programming",
+    "subcategory": "css",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "css",
+      "display-none"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CSS display none",
+        "prompt": "What does display: none do?",
+        "answer": null,
+        "explanation": "Removes the element from the layout entirely; it is not rendered."
+      },
+      "es": {
+        "title": "display none CSS",
+        "prompt": "¿Qué hace display: none?",
+        "answer": null,
+        "explanation": "Elimina el elemento del diseño por completo; no se renderiza."
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-11",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "async"
+    ],
+    "code": "async function fetchJson(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(res.statusText);\n  return res.json();\n}",
+    "language": "javascript",
+    "translations": {
+      "en": {
+        "title": "async fetch JSON",
+        "prompt": null,
+        "answer": null,
+        "explanation": "async fetch JSON"
+      },
+      "es": {
+        "title": "extraer JSON asíncrono",
+        "prompt": null,
+        "answer": null,
+        "explanation": "extraer JSON asíncrono"
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-12",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "operators"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "== vs ===",
+        "prompt": "What is the difference between == and === in JavaScript?",
+        "answer": "== performs type coercion before comparing; === compares value and type without coercion.",
+        "explanation": "== performs type coercion before comparing; === compares value and type without coercion."
+      },
+      "es": {
+        "title": "== vs ===",
+        "prompt": "¿Cuál es la diferencia entre == y === en JavaScript?",
+        "answer": "== realiza coerción de tipos antes de comparar; === compara valor y tipo sin coerción.",
+        "explanation": "== realiza coerción de tipos antes de comparar; === compara valor y tipo sin coerción."
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-13",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "types"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "typeof null",
+        "prompt": "What is typeof null in JavaScript?",
+        "answer": null,
+        "explanation": "typeof null returns 'object' — a long-standing bug never fixed for backward compatibility."
+      },
+      "es": {
+        "title": "typeof null",
+        "prompt": "¿Qué es typeof null en JavaScript?",
+        "answer": null,
+        "explanation": "typeof null devuelve 'object' — un error de larga data nunca corregido por compatibilidad."
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-14",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "array-map"
+    ],
+    "code": "const doubled = [1, 2, 3].map(x => x * 2); // [2, 4, 6]",
+    "language": "javascript",
+    "translations": {
+      "en": {
+        "title": "JavaScript array.map",
+        "prompt": null,
+        "answer": null,
+        "explanation": "JavaScript array.map"
+      },
+      "es": {
+        "title": "array.map de JavaScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "array.map de JavaScript"
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-15",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "let-const"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "let vs const",
+        "prompt": "What is the difference between let and const in JavaScript?",
+        "answer": "let allows reassignment; const does not (for primitives; objects can still be mutated).",
+        "explanation": "let allows reassignment; const does not (for primitives; objects can still be mutated)."
+      },
+      "es": {
+        "title": "let vs const",
+        "prompt": "¿Cuál es la diferencia entre let y const en JavaScript?",
+        "answer": "let permite reasignación; const no (para primitivos; los objetos aún se pueden mutar).",
+        "explanation": "let permite reasignación; const no (para primitivos; los objetos aún se pueden mutar)."
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-16",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "hoisting"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "JavaScript hoisting",
+        "prompt": "What is hoisting in JavaScript?",
+        "answer": null,
+        "explanation": "Declarations are moved to the top of their scope during compilation."
+      },
+      "es": {
+        "title": "Izaje de JavaScript",
+        "prompt": "¿Qué es el izaje en JavaScript?",
+        "answer": null,
+        "explanation": "Las declaraciones se mueven al inicio de su alcance durante la compilación."
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-17",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "filter"
+    ],
+    "code": "const evens = [1, 2, 3, 4].filter(x => x % 2 === 0); // [2, 4]",
+    "language": "javascript",
+    "translations": {
+      "en": {
+        "title": "JavaScript array.filter",
+        "prompt": null,
+        "answer": null,
+        "explanation": "JavaScript array.filter"
+      },
+      "es": {
+        "title": "array.filter de JavaScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "array.filter de JavaScript"
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-18",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "null-undefined"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "null vs undefined",
+        "prompt": "What is the difference between null and undefined in JavaScript?",
+        "answer": "null means intentionally absent; undefined means a variable was declared but not assigned.",
+        "explanation": "null means intentionally absent; undefined means a variable was declared but not assigned."
+      },
+      "es": {
+        "title": "null vs undefined",
+        "prompt": "¿Cuál es la diferencia entre null y undefined en JavaScript?",
+        "answer": "null significa ausente intencionalmente; undefined significa que una variable fue declarada pero no asignada.",
+        "explanation": "null significa ausente intencionalmente; undefined significa que una variable fue declarada pero no asignada."
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-19",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "event-loop"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "JavaScript event loop",
+        "prompt": "What does the JavaScript event loop do?",
+        "answer": null,
+        "explanation": "It continuously checks the task queue and runs callbacks when the call stack is empty."
+      },
+      "es": {
+        "title": "Bucle de eventos de JavaScript",
+        "prompt": "¿Qué hace el bucle de eventos de JavaScript?",
+        "answer": null,
+        "explanation": "Revisa continuamente la cola de tareas y ejecuta devoluciones de llamada cuando la pila de llamadas está vacía."
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-20",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "reduce"
+    ],
+    "code": "const sum = [1, 2, 3].reduce((a, b) => a + b, 0); // 6",
+    "language": "javascript",
+    "translations": {
+      "en": {
+        "title": "JavaScript array.reduce",
+        "prompt": null,
+        "answer": null,
+        "explanation": "JavaScript array.reduce"
+      },
+      "es": {
+        "title": "array.reduce de JavaScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "array.reduce de JavaScript"
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-21",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "arrow-function"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Arrow function",
+        "prompt": "What is an arrow function in JavaScript?",
+        "answer": "A concise syntax for writing functions that lexically binds `this`.",
+        "explanation": "A concise syntax for writing functions that lexically binds `this`."
+      },
+      "es": {
+        "title": "función flecha",
+        "prompt": "¿Qué es una función flecha en JavaScript?",
+        "answer": "Una sintaxis concisa para escribir funciones que vincula `this` léxicamente.",
+        "explanation": "Una sintaxis concisa para escribir funciones que vincula `this` léxicamente."
+      }
+    }
+  },
+  {
+    "id": "programming-javascript-22",
+    "category": "programming",
+    "subcategory": "javascript",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "strict-mode"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "JavaScript strict mode",
+        "prompt": "What does 'use strict' do?",
+        "answer": null,
+        "explanation": "It enables stricter parsing and error handling in JavaScript."
+      },
+      "es": {
+        "title": "modo estricto de JavaScript",
+        "prompt": "¿Qué hace 'use strict'?",
+        "answer": null,
+        "explanation": "Habilita un análisis y manejo de errores más estrictos en JavaScript."
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-11",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "typescript",
+      "types"
+    ],
+    "code": "interface User {\n  id: number;\n  name: string;\n  email?: string;\n}\nconst user: User = { id: 1, name: \"Ada\" };",
+    "language": "typescript",
+    "translations": {
+      "en": {
+        "title": "TypeScript interface",
+        "prompt": null,
+        "answer": null,
+        "explanation": "TypeScript interface"
+      },
+      "es": {
+        "title": "Interfaz de TypeScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Interfaz de TypeScript"
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-12",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "typescript",
+      "type",
+      "interface"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "type vs interface",
+        "prompt": "What is the difference between type and interface in TypeScript?",
+        "answer": "interface describes object shapes and can be extended/merged; type is an alias for any kind of type.",
+        "explanation": "interface describes object shapes and can be extended/merged; type is an alias for any kind of type."
+      },
+      "es": {
+        "title": "type vs interface",
+        "prompt": "¿Cuál es la diferencia entre type e interface en TypeScript?",
+        "answer": "interface describe formas de objetos y puede extenderse/fusionarse; type es un alias para cualquier tipo.",
+        "explanation": "interface describe formas de objetos y puede extenderse/fusionarse; type es un alias para cualquier tipo."
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-13",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "typescript",
+      "erasure"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TypeScript type erasure",
+        "prompt": "What happens to TypeScript types at runtime?",
+        "answer": null,
+        "explanation": "Types are erased during compilation; browsers run plain JavaScript."
+      },
+      "es": {
+        "title": "Borrado de tipos de TypeScript",
+        "prompt": "¿Qué sucede con los tipos de TypeScript en tiempo de ejecución?",
+        "answer": null,
+        "explanation": "Los tipos se borran durante la compilación; los navegadores ejecutan JavaScript simple."
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-14",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "typescript",
+      "union"
+    ],
+    "code": "type Status = \"idle\" | \"loading\" | \"success\" | \"error\";",
+    "language": "typescript",
+    "translations": {
+      "en": {
+        "title": "TypeScript union type",
+        "prompt": null,
+        "answer": null,
+        "explanation": "TypeScript union type"
+      },
+      "es": {
+        "title": "Tipo de unión de TypeScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Tipo de unión de TypeScript"
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-15",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "typescript",
+      "any-unknown"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "any vs unknown",
+        "prompt": "What is the difference between any and unknown in TypeScript?",
+        "answer": "any disables type checking; unknown requires narrowing before operations are performed.",
+        "explanation": "any disables type checking; unknown requires narrowing before operations are performed."
+      },
+      "es": {
+        "title": "any vs unknown",
+        "prompt": "¿Cuál es la diferencia entre any y unknown en TypeScript?",
+        "answer": "any desactiva la comprobación de tipos; unknown requiere reducción antes de realizar operaciones.",
+        "explanation": "any desactiva la comprobación de tipos; unknown requiere reducción antes de realizar operaciones."
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-16",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "typescript",
+      "enum"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TypeScript enum",
+        "prompt": "What is a TypeScript enum?",
+        "answer": null,
+        "explanation": "A set of named constants, either numeric or string-based."
+      },
+      "es": {
+        "title": "Enumeración de TypeScript",
+        "prompt": "¿Qué es una enumeración de TypeScript?",
+        "answer": null,
+        "explanation": "Un conjunto de constantes con nombre, numéricas o basadas en cadenas."
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-17",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "typescript",
+      "generic"
+    ],
+    "code": "function identity<T>(arg: T): T { return arg; }",
+    "language": "typescript",
+    "translations": {
+      "en": {
+        "title": "TypeScript generic",
+        "prompt": null,
+        "answer": null,
+        "explanation": "TypeScript generic"
+      },
+      "es": {
+        "title": "Genérico de TypeScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Genérico de TypeScript"
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-18",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "typescript",
+      "interface-extends"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "interface extends",
+        "prompt": "What does interface extends do in TypeScript?",
+        "answer": "It creates a new interface that inherits members from an existing one.",
+        "explanation": "It creates a new interface that inherits members from an existing one."
+      },
+      "es": {
+        "title": "interface extiende",
+        "prompt": "¿Qué hace interface extends en TypeScript?",
+        "answer": "Crea una nueva interfaz que hereda miembros de una existente.",
+        "explanation": "Crea una nueva interfaz que hereda miembros de una existente."
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-19",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "typescript",
+      "readonly"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TypeScript readonly",
+        "prompt": "What does readonly do in TypeScript?",
+        "answer": null,
+        "explanation": "It prevents a property from being reassigned after initialization."
+      },
+      "es": {
+        "title": "solo lectura de TypeScript",
+        "prompt": "¿Qué hace readonly en TypeScript?",
+        "answer": null,
+        "explanation": "Impide que una propiedad se reasigne después de la inicialización."
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-20",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "typescript",
+      "type-alias"
+    ],
+    "code": "type ID = string | number;",
+    "language": "typescript",
+    "translations": {
+      "en": {
+        "title": "TypeScript type alias",
+        "prompt": null,
+        "answer": null,
+        "explanation": "TypeScript type alias"
+      },
+      "es": {
+        "title": "alias de tipo de TypeScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "alias de tipo de TypeScript"
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-21",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "typescript",
+      "optional"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TypeScript optional property",
+        "prompt": "What is an optional property in TypeScript?",
+        "answer": "A property marked with `?` that may be undefined.",
+        "explanation": "A property marked with `?` that may be undefined."
+      },
+      "es": {
+        "title": "propiedad opcional de TypeScript",
+        "prompt": "¿Qué es una propiedad opcional en TypeScript?",
+        "answer": "Una propiedad marcada con `?` que puede ser indefinida.",
+        "explanation": "Una propiedad marcada con `?` que puede ser indefinida."
+      }
+    }
+  },
+  {
+    "id": "programming-typescript-22",
+    "category": "programming",
+    "subcategory": "typescript",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "typescript",
+      "namespace"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TypeScript namespace",
+        "prompt": "What is a TypeScript namespace?",
+        "answer": null,
+        "explanation": "A way to organize code into named scopes (legacy; prefer modules)."
+      },
+      "es": {
+        "title": "espacio de nombres de TypeScript",
+        "prompt": "¿Qué es un espacio de nombres de TypeScript?",
+        "answer": null,
+        "explanation": "Una forma de organizar el código en ámbitos con nombre (heredado; preferir módulos)."
+      }
+    }
+  },
+  {
+    "id": "programming-python-11",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "comprehension"
+    ],
+    "code": "squares = [x * x for x in range(1, 6) if x % 2]\nprint(squares)  # [1, 9, 25]",
+    "language": "python",
+    "translations": {
+      "en": {
+        "title": "Python list comprehension",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Python list comprehension"
+      },
+      "es": {
+        "title": "Comprensión de listas en Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Comprensión de listas en Python"
+      }
+    }
+  },
+  {
+    "id": "programming-python-12",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "arguments"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "*args and **kwargs",
+        "prompt": "What are *args and **kwargs in Python?",
+        "answer": "*args collects extra positional arguments into a tuple; **kwargs collects extra keyword arguments into a dict.",
+        "explanation": "*args collects extra positional arguments into a tuple; **kwargs collects extra keyword arguments into a dict."
+      },
+      "es": {
+        "title": "*args y **kwargs",
+        "prompt": "¿Qué son *args y **kwargs en Python?",
+        "answer": "*args recopila argumentos posicionales extra en una tupla; **kwargs recopila argumentos nombrados extra en un diccionario.",
+        "explanation": "*args recopila argumentos posicionales extra en una tupla; **kwargs recopila argumentos nombrados extra en un diccionario."
+      }
+    }
+  },
+  {
+    "id": "programming-python-13",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "indentation"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Python code blocks",
+        "prompt": "How does Python define code blocks?",
+        "answer": null,
+        "explanation": "Python uses indentation instead of braces; inconsistent indentation raises IndentationError."
+      },
+      "es": {
+        "title": "Bloques de código en Python",
+        "prompt": "¿Cómo define Python los bloques de código?",
+        "answer": null,
+        "explanation": "Python usa sangría en lugar de llaves; una sangría inconsistente provoca IndentationError."
+      }
+    }
+  },
+  {
+    "id": "programming-python-14",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "dict"
+    ],
+    "code": "person = {\"name\": \"Ada\", \"role\": \"engineer\"}\nprint(person[\"name\"])",
+    "language": "python",
+    "translations": {
+      "en": {
+        "title": "Python dictionary",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Python dictionary"
+      },
+      "es": {
+        "title": "Diccionario de Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Diccionario de Python"
+      }
+    }
+  },
+  {
+    "id": "programming-python-15",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "list-tuple"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "list vs tuple",
+        "prompt": "What is the difference between a list and a tuple in Python?",
+        "answer": "Lists are mutable and use []; tuples are immutable and use ().",
+        "explanation": "Lists are mutable and use []; tuples are immutable and use ()."
+      },
+      "es": {
+        "title": "lista vs tupla",
+        "prompt": "¿Cuál es la diferencia entre una lista y una tupla en Python?",
+        "answer": "Las listas son mutables y usan []; las tuplas son inmutables y usan ().",
+        "explanation": "Las listas son mutables y usan []; las tuplas son inmutables y usan ()."
+      }
+    }
+  },
+  {
+    "id": "programming-python-16",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "pip"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "pip",
+        "prompt": "What is pip in Python?",
+        "answer": null,
+        "explanation": "Python's package installer used to install and manage libraries from PyPI."
+      },
+      "es": {
+        "title": "pip",
+        "prompt": "¿Qué es pip en Python?",
+        "answer": null,
+        "explanation": "El instalador de paquetes de Python usado para instalar y gestionar librerías de PyPI."
+      }
+    }
+  },
+  {
+    "id": "programming-python-17",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "with"
+    ],
+    "code": "with open(\"readme.txt\") as f:\n    print(f.read())",
+    "language": "python",
+    "translations": {
+      "en": {
+        "title": "Python with open",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Python with open"
+      },
+      "es": {
+        "title": "abrir con with en Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "abrir con with en Python"
+      }
+    }
+  },
+  {
+    "id": "programming-python-18",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "append-extend"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "append vs extend",
+        "prompt": "What is the difference between list.append and list.extend?",
+        "answer": "append adds a single element; extend adds each element of an iterable.",
+        "explanation": "append adds a single element; extend adds each element of an iterable."
+      },
+      "es": {
+        "title": "append vs extend",
+        "prompt": "¿Cuál es la diferencia entre list.append y list.extend?",
+        "answer": "append agrega un solo elemento; extend agrega cada elemento de un iterable.",
+        "explanation": "append agrega un solo elemento; extend agrega cada elemento de un iterable."
+      }
+    }
+  },
+  {
+    "id": "programming-python-19",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "venv"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Python venv",
+        "prompt": "What is a Python virtual environment?",
+        "answer": null,
+        "explanation": "An isolated directory with its own Python interpreter and installed packages."
+      },
+      "es": {
+        "title": "entorno virtual de Python",
+        "prompt": "¿Qué es un entorno virtual de Python?",
+        "answer": null,
+        "explanation": "Un directorio aislado con su propio intérprete de Python y paquetes instalados."
+      }
+    }
+  },
+  {
+    "id": "programming-python-20",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "lambda"
+    ],
+    "code": "double = lambda x: x * 2\nprint(double(5))  # 10",
+    "language": "python",
+    "translations": {
+      "en": {
+        "title": "Python lambda",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Python lambda"
+      },
+      "es": {
+        "title": "lambda de Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "lambda de Python"
+      }
+    }
+  },
+  {
+    "id": "programming-python-21",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "is-equals"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "is vs ==",
+        "prompt": "What is the difference between is and == in Python?",
+        "answer": "is checks identity; == checks equality.",
+        "explanation": "is checks identity; == checks equality."
+      },
+      "es": {
+        "title": "is vs ==",
+        "prompt": "¿Cuál es la diferencia entre is y == en Python?",
+        "answer": "is comprueba identidad; == comprueba igualdad.",
+        "explanation": "is comprueba identidad; == comprueba igualdad."
+      }
+    }
+  },
+  {
+    "id": "programming-python-22",
+    "category": "programming",
+    "subcategory": "python",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "if-main"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "if __name__ == '__main__'",
+        "prompt": "What is if __name__ == '__main__' in Python?",
+        "answer": null,
+        "explanation": "It guards code that should only run when the script is executed directly."
+      },
+      "es": {
+        "title": "if __name__ == '__main__'",
+        "prompt": "¿Qué es if __name__ == '__main__' en Python?",
+        "answer": null,
+        "explanation": "Protege el código que solo debe ejecutarse cuando el script se ejecuta directamente."
+      }
+    }
+  },
+  {
+    "id": "programming-c-11",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "c",
+      "hello-world"
+    ],
+    "code": "#include <stdio.h>\nint main(void) {\n  printf(\"Hello, world\\n\");\n  return 0;\n}",
+    "language": "c",
+    "translations": {
+      "en": {
+        "title": "C hello world",
+        "prompt": null,
+        "answer": null,
+        "explanation": "C hello world"
+      },
+      "es": {
+        "title": "Hola mundo en C",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Hola mundo en C"
+      }
+    }
+  },
+  {
+    "id": "programming-c-12",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "c",
+      "memory"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Stack vs heap in C",
+        "prompt": "What is the difference between stack and heap memory in C?",
+        "answer": "The stack holds local variables automatically; the heap is manually managed with malloc/free.",
+        "explanation": "The stack holds local variables automatically; the heap is manually managed with malloc/free."
+      },
+      "es": {
+        "title": "Pila vs montículo en C",
+        "prompt": "¿Cuál es la diferencia entre la memoria de pila y montículo en C?",
+        "answer": "La pila guarda variables locales automáticamente; el montículo se gestiona manualmente con malloc/free.",
+        "explanation": "La pila guarda variables locales automáticamente; el montículo se gestiona manualmente con malloc/free."
+      }
+    }
+  },
+  {
+    "id": "programming-c-13",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "c",
+      "arrays"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "C array decay",
+        "prompt": "What happens when a C array is passed to a function?",
+        "answer": null,
+        "explanation": "It decays into a pointer to its first element, losing size information."
+      },
+      "es": {
+        "title": "Decaimiento de arreglos en C",
+        "prompt": "¿Qué pasa cuando se pasa un arreglo de C a una función?",
+        "answer": null,
+        "explanation": "Se descompone en un puntero a su primer elemento, perdiendo la información de tamaño."
+      }
+    }
+  },
+  {
+    "id": "programming-c-14",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "c",
+      "pointer"
+    ],
+    "code": "int x = 42;\nint *p = &x;\nprintf(\"%d\\n\", *p);",
+    "language": "c",
+    "translations": {
+      "en": {
+        "title": "C pointer",
+        "prompt": null,
+        "answer": null,
+        "explanation": "C pointer"
+      },
+      "es": {
+        "title": "Puntero en C",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Puntero en C"
+      }
+    }
+  },
+  {
+    "id": "programming-c-15",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "c",
+      "malloc-free"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "malloc vs free",
+        "prompt": "What do malloc and free do in C?",
+        "answer": "malloc allocates memory on the heap; free releases it.",
+        "explanation": "malloc allocates memory on the heap; free releases it."
+      },
+      "es": {
+        "title": "malloc vs free",
+        "prompt": "¿Qué hacen malloc y free en C?",
+        "answer": "malloc asigna memoria en el montículo; free la libera.",
+        "explanation": "malloc asigna memoria en el montículo; free la libera."
+      }
+    }
+  },
+  {
+    "id": "programming-c-16",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "c",
+      "null-terminated"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "C string null terminator",
+        "prompt": "What terminates a C string?",
+        "answer": null,
+        "explanation": "A null byte ('\\0') marks the end of a C string."
+      },
+      "es": {
+        "title": "Terminador nulo de cadena en C",
+        "prompt": "¿Qué termina una cadena en C?",
+        "answer": null,
+        "explanation": "Un byte nulo ('\\0') marca el final de una cadena en C."
+      }
+    }
+  },
+  {
+    "id": "programming-c-17",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "c",
+      "struct"
+    ],
+    "code": "struct Point { int x; int y; };\nstruct Point p = {1, 2};",
+    "language": "c",
+    "translations": {
+      "en": {
+        "title": "C struct",
+        "prompt": null,
+        "answer": null,
+        "explanation": "C struct"
+      },
+      "es": {
+        "title": "struct en C",
+        "prompt": null,
+        "answer": null,
+        "explanation": "struct en C"
+      }
+    }
+  },
+  {
+    "id": "programming-c-18",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "c",
+      "header"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "C header file",
+        "prompt": "What is a C header file used for?",
+        "answer": "To declare functions and types shared across multiple source files.",
+        "explanation": "To declare functions and types shared across multiple source files."
+      },
+      "es": {
+        "title": "archivo de cabecera en C",
+        "prompt": "¿Para qué se usa un archivo de cabecera en C?",
+        "answer": "Para declarar funciones y tipos compartidos entre varios archivos fuente.",
+        "explanation": "Para declarar funciones y tipos compartidos entre varios archivos fuente."
+      }
+    }
+  },
+  {
+    "id": "programming-c-19",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "c",
+      "sizeof"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "sizeof in C",
+        "prompt": "What does sizeof return in C?",
+        "answer": null,
+        "explanation": "The size in bytes of a type or variable at compile time."
+      },
+      "es": {
+        "title": "sizeof en C",
+        "prompt": "¿Qué devuelve sizeof en C?",
+        "answer": null,
+        "explanation": "El tamaño en bytes de un tipo o variable en tiempo de compilación."
+      }
+    }
+  },
+  {
+    "id": "programming-c-20",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "c",
+      "for-loop"
+    ],
+    "code": "for (int i = 0; i < 5; i++) {\n  printf(\"%d\\n\", i);\n}",
+    "language": "c",
+    "translations": {
+      "en": {
+        "title": "C for loop",
+        "prompt": null,
+        "answer": null,
+        "explanation": "C for loop"
+      },
+      "es": {
+        "title": "bucle for en C",
+        "prompt": null,
+        "answer": null,
+        "explanation": "bucle for en C"
+      }
+    }
+  },
+  {
+    "id": "programming-c-21",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "c",
+      "stdio"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "printf vs scanf",
+        "prompt": "What is the difference between printf and scanf in C?",
+        "answer": "printf writes formatted output; scanf reads formatted input.",
+        "explanation": "printf writes formatted output; scanf reads formatted input."
+      },
+      "es": {
+        "title": "printf vs scanf",
+        "prompt": "¿Cuál es la diferencia entre printf y scanf en C?",
+        "answer": "printf escribe salida formateada; scanf lee entrada formateada.",
+        "explanation": "printf escribe salida formateada; scanf lee entrada formateada."
+      }
+    }
+  },
+  {
+    "id": "programming-c-22",
+    "category": "programming",
+    "subcategory": "c",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "c",
+      "NULL"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "NULL in C",
+        "prompt": "What is NULL in C?",
+        "answer": null,
+        "explanation": "A macro representing a null pointer constant."
+      },
+      "es": {
+        "title": "NULL en C",
+        "prompt": "¿Qué es NULL en C?",
+        "answer": null,
+        "explanation": "Una macro que representa una constante de puntero nulo."
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-11",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "cpp",
+      "vector"
+    ],
+    "code": "#include <vector>\n#include <iostream>\nint main() {\n  std::vector<int> v = {1, 2, 3};\n  for (int x : v) std::cout << x << \" \";\n}",
+    "language": "cpp",
+    "translations": {
+      "en": {
+        "title": "C++ vector",
+        "prompt": null,
+        "answer": null,
+        "explanation": "C++ vector"
+      },
+      "es": {
+        "title": "vector de C++",
+        "prompt": null,
+        "answer": null,
+        "explanation": "vector de C++"
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-12",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "cpp",
+      "class",
+      "struct"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "class vs struct in C++",
+        "prompt": "What is the difference between class and struct in C++?",
+        "answer": "The only default difference is access: struct members are public by default, class members private.",
+        "explanation": "The only default difference is access: struct members are public by default, class members private."
+      },
+      "es": {
+        "title": "class vs struct en C++",
+        "prompt": "¿Cuál es la diferencia entre class y struct en C++?",
+        "answer": "La única diferencia predeterminada es el acceso: los miembros de struct son públicos por defecto, los de class privados.",
+        "explanation": "La única diferencia predeterminada es el acceso: los miembros de struct son públicos por defecto, los de class privados."
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-13",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "cpp",
+      "raii"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "RAII in C++",
+        "prompt": "What is RAII in C++?",
+        "answer": null,
+        "explanation": "Resource Acquisition Is Initialization ties resource lifetime to object lifetime; destructors release resources."
+      },
+      "es": {
+        "title": "RAII en C++",
+        "prompt": "¿Qué es RAII en C++?",
+        "answer": null,
+        "explanation": "Adquisición de Recursos es Inicialización vincula el tiempo de vida de un recurso al del objeto; los destructores liberan recursos."
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-14",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "cpp",
+      "class"
+    ],
+    "code": "class Counter {\npublic:\n  void increment() { ++n; }\nprivate:\n  int n = 0;\n};",
+    "language": "cpp",
+    "translations": {
+      "en": {
+        "title": "C++ class",
+        "prompt": null,
+        "answer": null,
+        "explanation": "C++ class"
+      },
+      "es": {
+        "title": "clase de C++",
+        "prompt": null,
+        "answer": null,
+        "explanation": "clase de C++"
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-15",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "cpp",
+      "new-delete"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "new vs delete",
+        "prompt": "What do new and delete do in C++?",
+        "answer": "new allocates and constructs an object on the heap; delete destroys and deallocates it.",
+        "explanation": "new allocates and constructs an object on the heap; delete destroys and deallocates it."
+      },
+      "es": {
+        "title": "new vs delete",
+        "prompt": "¿Qué hacen new y delete en C++?",
+        "answer": "new asigna y construye un objeto en el montículo; delete lo destruye y libera.",
+        "explanation": "new asigna y construye un objeto en el montículo; delete lo destruye y libera."
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-16",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "cpp",
+      "std-string"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "std::string",
+        "prompt": "What is std::string in C++?",
+        "answer": null,
+        "explanation": "A standard library class managing a dynamic, null-terminated sequence of characters."
+      },
+      "es": {
+        "title": "std::string",
+        "prompt": "¿Qué es std::string en C++?",
+        "answer": null,
+        "explanation": "Una clase de la biblioteca estándar que gestiona una secuencia dinámica de caracteres terminada en nulo."
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-17",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "cpp",
+      "reference"
+    ],
+    "code": "int x = 5;\nint &ref = x;\nref = 10;",
+    "language": "cpp",
+    "translations": {
+      "en": {
+        "title": "C++ reference",
+        "prompt": null,
+        "answer": null,
+        "explanation": "C++ reference"
+      },
+      "es": {
+        "title": "referencia de C++",
+        "prompt": null,
+        "answer": null,
+        "explanation": "referencia de C++"
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-18",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "cpp",
+      "vector-push_back"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "std::vector push_back",
+        "prompt": "What does std::vector::push_back do?",
+        "answer": "It appends an element to the end of the vector.",
+        "explanation": "It appends an element to the end of the vector."
+      },
+      "es": {
+        "title": "push_back de std::vector",
+        "prompt": "¿Qué hace std::vector::push_back?",
+        "answer": "Agrega un elemento al final del vector.",
+        "explanation": "Agrega un elemento al final del vector."
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-19",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "cpp",
+      "nullptr"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "nullptr in C++",
+        "prompt": "What is nullptr in C++?",
+        "answer": null,
+        "explanation": "A type-safe null pointer constant introduced in C++11."
+      },
+      "es": {
+        "title": "nullptr en C++",
+        "prompt": "¿Qué es nullptr en C++?",
+        "answer": null,
+        "explanation": "Una constante de puntero nulo segura en tipos introducida en C++11."
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-20",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "cpp",
+      "cout"
+    ],
+    "code": "#include <iostream>\nstd::cout << \"Hello\" << std::endl;",
+    "language": "cpp",
+    "translations": {
+      "en": {
+        "title": "C++ cout",
+        "prompt": null,
+        "answer": null,
+        "explanation": "C++ cout"
+      },
+      "es": {
+        "title": "cout de C++",
+        "prompt": null,
+        "answer": null,
+        "explanation": "cout de C++"
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-21",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "cpp",
+      "const"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "const in C++",
+        "prompt": "What does const do in C++?",
+        "answer": "It declares a variable or member as read-only.",
+        "explanation": "It declares a variable or member as read-only."
+      },
+      "es": {
+        "title": "const en C++",
+        "prompt": "¿Qué hace const en C++?",
+        "answer": "Declara una variable o miembro como de solo lectura.",
+        "explanation": "Declara una variable o miembro como de solo lectura."
+      }
+    }
+  },
+  {
+    "id": "programming-cpp-22",
+    "category": "programming",
+    "subcategory": "cpp",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "cpp",
+      "std-vector"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "std::vector",
+        "prompt": "What is std::vector in C++?",
+        "answer": null,
+        "explanation": "A dynamic array that manages its own storage."
+      },
+      "es": {
+        "title": "std::vector",
+        "prompt": "¿Qué es std::vector en C++?",
+        "answer": null,
+        "explanation": "Un arreglo dinámico que gestiona su propio almacenamiento."
+      }
+    }
+  },
+  {
+    "id": "programming-rust-11",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "rust",
+      "ownership"
+    ],
+    "code": "fn main() {\n  let s1 = String::from(\"hello\");\n  let s2 = s1; // ownership moved\n  println!(\"{}\", s2);\n}",
+    "language": "rust",
+    "translations": {
+      "en": {
+        "title": "Rust ownership",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Rust ownership"
+      },
+      "es": {
+        "title": "propiedad en Rust",
+        "prompt": null,
+        "answer": null,
+        "explanation": "propiedad en Rust"
+      }
+    }
+  },
+  {
+    "id": "programming-rust-12",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "rust",
+      "option",
+      "result"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Option vs Result",
+        "prompt": "What is the difference between Option and Result in Rust?",
+        "answer": "Option<T> represents presence/absence (Some/None); Result<T,E> represents success/failure (Ok/Err).",
+        "explanation": "Option<T> represents presence/absence (Some/None); Result<T,E> represents success/failure (Ok/Err)."
+      },
+      "es": {
+        "title": "Option vs Result",
+        "prompt": "¿Cuál es la diferencia entre Option y Result en Rust?",
+        "answer": "Option<T> representa presencia/ausencia (Some/None); Result<T,E> representa éxito/fracaso (Ok/Err).",
+        "explanation": "Option<T> representa presencia/ausencia (Some/None); Result<T,E> representa éxito/fracaso (Ok/Err)."
+      }
+    }
+  },
+  {
+    "id": "programming-rust-13",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "rust",
+      "borrow-checker"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Rust borrow checker",
+        "prompt": "What does Rust's borrow checker enforce?",
+        "answer": null,
+        "explanation": "Either one mutable reference or any number of immutable references at a time, preventing data races."
+      },
+      "es": {
+        "title": "Comprobador de préstamos de Rust",
+        "prompt": "¿Qué impone el comprobador de préstamos de Rust?",
+        "answer": null,
+        "explanation": "Una referencia mutable o cualquier cantidad de referencias inmutables a la vez, evitando carreras de datos."
+      }
+    }
+  },
+  {
+    "id": "programming-rust-14",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "rust",
+      "println"
+    ],
+    "code": "fn main() {\n  println!(\"Hello, {}!\", \"Rust\");\n}",
+    "language": "rust",
+    "translations": {
+      "en": {
+        "title": "Rust println",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Rust println"
+      },
+      "es": {
+        "title": "println de Rust",
+        "prompt": null,
+        "answer": null,
+        "explanation": "println de Rust"
+      }
+    }
+  },
+  {
+    "id": "programming-rust-15",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "rust",
+      "mutable"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "mut in Rust",
+        "prompt": "What does mut do in Rust?",
+        "answer": "It marks a variable as mutable, allowing its value to be changed.",
+        "explanation": "It marks a variable as mutable, allowing its value to be changed."
+      },
+      "es": {
+        "title": "mut en Rust",
+        "prompt": "¿Qué hace mut en Rust?",
+        "answer": "Marca una variable como mutable, permitiendo cambiar su valor.",
+        "explanation": "Marca una variable como mutable, permitiendo cambiar su valor."
+      }
+    }
+  },
+  {
+    "id": "programming-rust-16",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "rust",
+      "cargo"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Cargo",
+        "prompt": "What is Cargo in Rust?",
+        "answer": null,
+        "explanation": "Rust's build system and package manager."
+      },
+      "es": {
+        "title": "Cargo",
+        "prompt": "¿Qué es Cargo en Rust?",
+        "answer": null,
+        "explanation": "El sistema de compilación y gestor de paquetes de Rust."
+      }
+    }
+  },
+  {
+    "id": "programming-rust-17",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "rust",
+      "struct"
+    ],
+    "code": "struct User {\n  name: String,\n  active: bool,\n}",
+    "language": "rust",
+    "translations": {
+      "en": {
+        "title": "Rust struct",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Rust struct"
+      },
+      "es": {
+        "title": "struct de Rust",
+        "prompt": null,
+        "answer": null,
+        "explanation": "struct de Rust"
+      }
+    }
+  },
+  {
+    "id": "programming-rust-18",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "rust",
+      "match"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Rust match",
+        "prompt": "What does match do in Rust?",
+        "answer": "Pattern matching that compares a value against patterns and runs the matching arm.",
+        "explanation": "Pattern matching that compares a value against patterns and runs the matching arm."
+      },
+      "es": {
+        "title": "match de Rust",
+        "prompt": "¿Qué hace match en Rust?",
+        "answer": "Coincidencia de patrones que compara un valor contra patrones y ejecuta la rama coincidente.",
+        "explanation": "Coincidencia de patrones que compara un valor contra patrones y ejecuta la rama coincidente."
+      }
+    }
+  },
+  {
+    "id": "programming-rust-19",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "rust",
+      "lifetime"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Rust lifetimes",
+        "prompt": "What are lifetimes in Rust?",
+        "answer": null,
+        "explanation": "Annotations that tell the borrow checker how long references are valid."
+      },
+      "es": {
+        "title": "tiempos de vida de Rust",
+        "prompt": "¿Qué son los tiempos de vida en Rust?",
+        "answer": null,
+        "explanation": "Anotaciones que le dicen al comprobador de préstamos cuánto tiempo son válidas las referencias."
+      }
+    }
+  },
+  {
+    "id": "programming-rust-20",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "rust",
+      "vec"
+    ],
+    "code": "let mut v = Vec::new();\nv.push(1);\nv.push(2);",
+    "language": "rust",
+    "translations": {
+      "en": {
+        "title": "Rust Vec",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Rust Vec"
+      },
+      "es": {
+        "title": "Vec de Rust",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Vec de Rust"
+      }
+    }
+  },
+  {
+    "id": "programming-rust-21",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "rust",
+      "enum"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Rust enum",
+        "prompt": "What is an enum in Rust?",
+        "answer": "A type that can be one of several variants.",
+        "explanation": "A type that can be one of several variants."
+      },
+      "es": {
+        "title": "enumeración de Rust",
+        "prompt": "¿Qué es una enumeración en Rust?",
+        "answer": "Un tipo que puede ser una de varias variantes.",
+        "explanation": "Un tipo que puede ser una de varias variantes."
+      }
+    }
+  },
+  {
+    "id": "programming-rust-22",
+    "category": "programming",
+    "subcategory": "rust",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "rust",
+      "match-exhaustive"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Rust match exhaustiveness",
+        "prompt": "What does match exhaustiveness mean in Rust?",
+        "answer": null,
+        "explanation": "Every possible value must be covered by a match arm."
+      },
+      "es": {
+        "title": "exhaustividad de match en Rust",
+        "prompt": "¿Qué significa exhaustividad de match en Rust?",
+        "answer": null,
+        "explanation": "Cada valor posible debe estar cubierto por una rama de match."
+      }
+    }
+  },
+  {
+    "id": "programming-go-11",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "go",
+      "goroutine"
+    ],
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n  ch := make(chan int)\n  go func() { ch <- 42 }()\n  fmt.Println(<-ch)\n}",
+    "language": "go",
+    "translations": {
+      "en": {
+        "title": "Go goroutine",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Go goroutine"
+      },
+      "es": {
+        "title": "rutina de Go",
+        "prompt": null,
+        "answer": null,
+        "explanation": "rutina de Go"
+      }
+    }
+  },
+  {
+    "id": "programming-go-12",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "go",
+      "defer"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Go defer",
+        "prompt": "What does defer do in Go?",
+        "answer": "defer schedules a function call to run after the surrounding function returns.",
+        "explanation": "defer schedules a function call to run after the surrounding function returns."
+      },
+      "es": {
+        "title": "defer de Go",
+        "prompt": "¿Qué hace defer en Go?",
+        "answer": "defer programa una llamada a función para que se ejecute después de que la función contenedora retorne.",
+        "explanation": "defer programa una llamada a función para que se ejecute después de que la función contenedora retorne."
+      }
+    }
+  },
+  {
+    "id": "programming-go-13",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "go",
+      "interfaces"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Go implicit interfaces",
+        "prompt": "How are Go interfaces satisfied?",
+        "answer": null,
+        "explanation": "A type satisfies an interface implicitly by implementing its methods."
+      },
+      "es": {
+        "title": "Interfaces implícitas de Go",
+        "prompt": "¿Cómo se satisfacen las interfaces en Go?",
+        "answer": null,
+        "explanation": "Un tipo satisface una interfaz implícitamente al implementar sus métodos."
+      }
+    }
+  },
+  {
+    "id": "programming-go-14",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "go",
+      "fmt"
+    ],
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n  fmt.Println(\"Hello, Go\")\n}",
+    "language": "go",
+    "translations": {
+      "en": {
+        "title": "Go fmt Println",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Go fmt Println"
+      },
+      "es": {
+        "title": "fmt.Println de Go",
+        "prompt": null,
+        "answer": null,
+        "explanation": "fmt.Println de Go"
+      }
+    }
+  },
+  {
+    "id": "programming-go-15",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "go",
+      "slice"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Go slice",
+        "prompt": "What is a slice in Go?",
+        "answer": "A dynamically-sized, flexible view into the elements of an array.",
+        "explanation": "A dynamically-sized, flexible view into the elements of an array."
+      },
+      "es": {
+        "title": "rebanada de Go",
+        "prompt": "¿Qué es una rebanada (slice) en Go?",
+        "answer": "Una vista de tamaño dinámico y flexible sobre los elementos de un arreglo.",
+        "explanation": "Una vista de tamaño dinámico y flexible sobre los elementos de un arreglo."
+      }
+    }
+  },
+  {
+    "id": "programming-go-16",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "go",
+      "goroutine"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Go goroutine cost",
+        "prompt": "How lightweight are Go goroutines?",
+        "answer": null,
+        "explanation": "Goroutines are lightweight threads managed by the Go runtime, starting with a small stack."
+      },
+      "es": {
+        "title": "costo de rutina de Go",
+        "prompt": "¿Qué tan livianas son las rutinas de Go?",
+        "answer": null,
+        "explanation": "Las rutinas son hilos ligeros gestionados por el entorno de ejecución de Go, con una pila pequeña al iniciar."
+      }
+    }
+  },
+  {
+    "id": "programming-go-17",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "go",
+      "map"
+    ],
+    "code": "m := map[string]int{\"a\": 1, \"b\": 2}\nfmt.Println(m[\"a\"])",
+    "language": "go",
+    "translations": {
+      "en": {
+        "title": "Go map",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Go map"
+      },
+      "es": {
+        "title": "mapa de Go",
+        "prompt": null,
+        "answer": null,
+        "explanation": "mapa de Go"
+      }
+    }
+  },
+  {
+    "id": "programming-go-18",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "go",
+      "channel"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Go channel",
+        "prompt": "What is a channel in Go?",
+        "answer": "A conduit for safely sending and receiving values between goroutines.",
+        "explanation": "A conduit for safely sending and receiving values between goroutines."
+      },
+      "es": {
+        "title": "canal de Go",
+        "prompt": "¿Qué es un canal en Go?",
+        "answer": "Un conducto para enviar y recibir valores de forma segura entre rutinas.",
+        "explanation": "Un conducto para enviar y recibir valores de forma segura entre rutinas."
+      }
+    }
+  },
+  {
+    "id": "programming-go-19",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "go",
+      "interface-empty"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Go empty interface",
+        "prompt": "What is the empty interface in Go?",
+        "answer": null,
+        "explanation": "interface{} can hold a value of any type."
+      },
+      "es": {
+        "title": "interfaz vacía de Go",
+        "prompt": "¿Qué es la interfaz vacía en Go?",
+        "answer": null,
+        "explanation": "interface{} puede contener un valor de cualquier tipo."
+      }
+    }
+  },
+  {
+    "id": "programming-go-20",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "go",
+      "struct"
+    ],
+    "code": "type User struct {\n  Name string\n  Age  int\n}",
+    "language": "go",
+    "translations": {
+      "en": {
+        "title": "Go struct",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Go struct"
+      },
+      "es": {
+        "title": "struct de Go",
+        "prompt": null,
+        "answer": null,
+        "explanation": "struct de Go"
+      }
+    }
+  },
+  {
+    "id": "programming-go-21",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "go",
+      "struct-method"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Go struct method",
+        "prompt": "What is a method in Go?",
+        "answer": "A function with a special receiver argument associated with a type.",
+        "explanation": "A function with a special receiver argument associated with a type."
+      },
+      "es": {
+        "title": "método de struct de Go",
+        "prompt": "¿Qué es un método en Go?",
+        "answer": "Una función con un argumento receptor especial asociado a un tipo.",
+        "explanation": "Una función con un argumento receptor especial asociado a un tipo."
+      }
+    }
+  },
+  {
+    "id": "programming-go-22",
+    "category": "programming",
+    "subcategory": "go",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "go",
+      "interface-satisfied"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Go interface satisfaction",
+        "prompt": "Can a Go type satisfy multiple interfaces?",
+        "answer": null,
+        "explanation": "Yes, a type can satisfy any interface whose methods it implements."
+      },
+      "es": {
+        "title": "satisfacción de interfaz de Go",
+        "prompt": "¿Puede un tipo de Go satisfacer múltiples interfaces?",
+        "answer": null,
+        "explanation": "Sí, un tipo puede satisfacer cualquier interfaz cuyos métodos implemente."
+      }
+    }
+  },
+  {
+    "id": "programming-bash-11",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "loop"
+    ],
+    "code": "#!/usr/bin/env bash\nfor f in *.log; do\n  [ -e \"$f\" ] || continue\n  mv \"$f\" \"${f%.log}.bak\"\ndone",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "bash loop rename",
+        "prompt": null,
+        "answer": null,
+        "explanation": "bash loop rename"
+      },
+      "es": {
+        "title": "bucle bash renombrar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "bucle bash renombrar"
+      }
+    }
+  },
+  {
+    "id": "programming-bash-12",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "parameters"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "$@ vs $*",
+        "prompt": "What is the difference between $@ and $* in bash?",
+        "answer": "\"$@\" expands each positional parameter as a separate quoted word; \"$*\" joins them into one word.",
+        "explanation": "\"$@\" expands each positional parameter as a separate quoted word; \"$*\" joins them into one word."
+      },
+      "es": {
+        "title": "$@ vs $*",
+        "prompt": "¿Cuál es la diferencia entre $@ y $* en bash?",
+        "answer": "\"$@\" expande cada parámetro posicional como una palabra citada separada; \"$*\" los une en una sola palabra.",
+        "explanation": "\"$@\" expande cada parámetro posicional como una palabra citada separada; \"$*\" los une en una sola palabra."
+      }
+    }
+  },
+  {
+    "id": "programming-bash-13",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "shebang"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Bash shebang",
+        "prompt": "What does #!/usr/bin/env bash do?",
+        "answer": null,
+        "explanation": "It is the shebang telling the OS which interpreter to run the script with."
+      },
+      "es": {
+        "title": "Shebang de bash",
+        "prompt": "¿Qué hace #!/usr/bin/env bash?",
+        "answer": null,
+        "explanation": "Es el shebang que le dice al sistema operativo qué intérprete usar para ejecutar el script."
+      }
+    }
+  },
+  {
+    "id": "programming-bash-14",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "if"
+    ],
+    "code": "if [ -f config.yml ]; then\n  echo \"found\"\nfi",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "bash if file exists",
+        "prompt": null,
+        "answer": null,
+        "explanation": "bash if file exists"
+      },
+      "es": {
+        "title": "si existe archivo en bash",
+        "prompt": null,
+        "answer": null,
+        "explanation": "si existe archivo en bash"
+      }
+    }
+  },
+  {
+    "id": "programming-bash-15",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "exit-code"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "bash exit code",
+        "prompt": "How do you check the exit code of the last command in bash?",
+        "answer": "echo $? prints the exit code of the most recent command.",
+        "explanation": "echo $? prints the exit code of the most recent command."
+      },
+      "es": {
+        "title": "código de salida de bash",
+        "prompt": "¿Cómo se verifica el código de salida del último comando en bash?",
+        "answer": "echo $? imprime el código de salida del comando más reciente.",
+        "explanation": "echo $? imprime el código de salida del comando más reciente."
+      }
+    }
+  },
+  {
+    "id": "programming-bash-16",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "set-e"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "set -e in bash",
+        "prompt": "What does set -e do in bash?",
+        "answer": null,
+        "explanation": "Causes the shell to exit immediately if any command returns a non-zero status."
+      },
+      "es": {
+        "title": "set -e en bash",
+        "prompt": "¿Qué hace set -e en bash?",
+        "answer": null,
+        "explanation": "Hace que la shell salga inmediatamente si cualquier comando devuelve un estado distinto de cero."
+      }
+    }
+  },
+  {
+    "id": "programming-bash-17",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "read"
+    ],
+    "code": "read -rp \"Name: \" name\necho \"Hello, $name\"",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "bash read input",
+        "prompt": null,
+        "answer": null,
+        "explanation": "bash read input"
+      },
+      "es": {
+        "title": "leer entrada en bash",
+        "prompt": null,
+        "answer": null,
+        "explanation": "leer entrada en bash"
+      }
+    }
+  },
+  {
+    "id": "programming-bash-18",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "quote"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Quote variables in bash",
+        "prompt": "Why quote \"$var\" in bash?",
+        "answer": "To prevent word splitting and globbing of the variable's value.",
+        "explanation": "To prevent word splitting and globbing of the variable's value."
+      },
+      "es": {
+        "title": "Citar variables en bash",
+        "prompt": "¿Por qué citar \"$var\" en bash?",
+        "answer": "Para evitar la división de palabras y la expansión de comodines del valor de la variable.",
+        "explanation": "Para evitar la división de palabras y la expansión de comodines del valor de la variable."
+      }
+    }
+  },
+  {
+    "id": "programming-bash-19",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "env"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "bash env",
+        "prompt": "How do you list environment variables in bash?",
+        "answer": null,
+        "explanation": "Use `env` or `printenv` to list environment variables."
+      },
+      "es": {
+        "title": "entorno de bash",
+        "prompt": "¿Cómo se listan las variables de entorno en bash?",
+        "answer": null,
+        "explanation": "Usa `env` o `printenv` para listar variables de entorno."
+      }
+    }
+  },
+  {
+    "id": "programming-bash-20",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "case"
+    ],
+    "code": "case \"$1\" in\n  start) echo \"starting\" ;;\n  stop) echo \"stopping\" ;;\nesac",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "bash case",
+        "prompt": null,
+        "answer": null,
+        "explanation": "bash case"
+      },
+      "es": {
+        "title": "case en bash",
+        "prompt": null,
+        "answer": null,
+        "explanation": "case en bash"
+      }
+    }
+  },
+  {
+    "id": "programming-bash-21",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "source"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "source vs execute",
+        "prompt": "What is the difference between source and executing a script?",
+        "answer": "source runs the script in the current shell; executing runs it in a subshell.",
+        "explanation": "source runs the script in the current shell; executing runs it in a subshell."
+      },
+      "es": {
+        "title": "source vs ejecutar",
+        "prompt": "¿Cuál es la diferencia entre source y ejecutar un script?",
+        "answer": "source ejecuta el script en la shell actual; ejecutar lo ejecuta en una subshell.",
+        "explanation": "source ejecuta el script en la shell actual; ejecutar lo ejecuta en una subshell."
+      }
+    }
+  },
+  {
+    "id": "programming-bash-22",
+    "category": "programming",
+    "subcategory": "bash",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "dirname"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "bash dirname",
+        "prompt": "What does dirname do?",
+        "answer": null,
+        "explanation": "It prints the directory portion of a path."
+      },
+      "es": {
+        "title": "dirname de bash",
+        "prompt": "¿Qué hace dirname?",
+        "answer": null,
+        "explanation": "Imprime la porción de directorio de una ruta."
+      }
+    }
+  },
+  {
+    "id": "programming-sql-11",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "ddl"
+    ],
+    "code": "CREATE TABLE users (\n  id INTEGER PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE,\n  created_at TEXT DEFAULT CURRENT_TIMESTAMP\n);\nINSERT INTO users (email) VALUES ('ada@example.com');\nSELECT * FROM users;",
+    "language": "sql",
+    "translations": {
+      "en": {
+        "title": "SQL CREATE TABLE",
+        "prompt": null,
+        "answer": null,
+        "explanation": "SQL CREATE TABLE"
+      },
+      "es": {
+        "title": "Crear tabla SQL",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Crear tabla SQL"
+      }
+    }
+  },
+  {
+    "id": "programming-sql-12",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "where",
+      "having"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "WHERE vs HAVING",
+        "prompt": "What is the difference between WHERE and HAVING in SQL?",
+        "answer": "WHERE filters rows before grouping; HAVING filters groups after GROUP BY.",
+        "explanation": "WHERE filters rows before grouping; HAVING filters groups after GROUP BY."
+      },
+      "es": {
+        "title": "WHERE vs HAVING",
+        "prompt": "¿Cuál es la diferencia entre WHERE y HAVING en SQL?",
+        "answer": "WHERE filtra filas antes de agrupar; HAVING filtra grupos después de GROUP BY.",
+        "explanation": "WHERE filtra filas antes de agrupar; HAVING filtra grupos después de GROUP BY."
+      }
+    }
+  },
+  {
+    "id": "programming-sql-13",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "primary-key"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SQL PRIMARY KEY",
+        "prompt": "What does a PRIMARY KEY guarantee?",
+        "answer": null,
+        "explanation": "It uniquely identifies each row and implies NOT NULL."
+      },
+      "es": {
+        "title": "CLAVE PRIMARIA de SQL",
+        "prompt": "¿Qué garantiza una CLAVE PRIMARIA?",
+        "answer": null,
+        "explanation": "Identifica de forma única cada fila e implica NOT NULL."
+      }
+    }
+  },
+  {
+    "id": "programming-sql-14",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "select-where"
+    ],
+    "code": "SELECT name, email FROM users WHERE active = 1 ORDER BY name;",
+    "language": "sql",
+    "translations": {
+      "en": {
+        "title": "SQL SELECT WHERE",
+        "prompt": null,
+        "answer": null,
+        "explanation": "SQL SELECT WHERE"
+      },
+      "es": {
+        "title": "SELECT WHERE SQL",
+        "prompt": null,
+        "answer": null,
+        "explanation": "SELECT WHERE SQL"
+      }
+    }
+  },
+  {
+    "id": "programming-sql-15",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "inner-join"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SQL INNER JOIN",
+        "prompt": "What does an SQL INNER JOIN do?",
+        "answer": "Returns rows that have matching values in both tables.",
+        "explanation": "Returns rows that have matching values in both tables."
+      },
+      "es": {
+        "title": "INNER JOIN de SQL",
+        "prompt": "¿Qué hace un INNER JOIN de SQL?",
+        "answer": "Devuelve filas que tienen valores coincidentes en ambas tablas.",
+        "explanation": "Devuelve filas que tienen valores coincidentes en ambas tablas."
+      }
+    }
+  },
+  {
+    "id": "programming-sql-16",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "foreign-key"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SQL FOREIGN KEY",
+        "prompt": "What does a FOREIGN KEY do?",
+        "answer": null,
+        "explanation": "It links a column in one table to the primary key of another table, enforcing referential integrity."
+      },
+      "es": {
+        "title": "CLAVE FORÁNEA de SQL",
+        "prompt": "¿Qué hace una CLAVE FORÁNEA?",
+        "answer": null,
+        "explanation": "Vincula una columna de una tabla a la clave primaria de otra, imponiendo integridad referencial."
+      }
+    }
+  },
+  {
+    "id": "programming-sql-17",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "count"
+    ],
+    "code": "SELECT COUNT(*) AS total FROM users;",
+    "language": "sql",
+    "translations": {
+      "en": {
+        "title": "SQL COUNT",
+        "prompt": null,
+        "answer": null,
+        "explanation": "SQL COUNT"
+      },
+      "es": {
+        "title": "CONTAR en SQL",
+        "prompt": null,
+        "answer": null,
+        "explanation": "CONTAR en SQL"
+      }
+    }
+  },
+  {
+    "id": "programming-sql-18",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "left-join"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SQL LEFT JOIN",
+        "prompt": "What does an SQL LEFT JOIN return?",
+        "answer": "All rows from the left table plus matching rows from the right table (NULL if none).",
+        "explanation": "All rows from the left table plus matching rows from the right table (NULL if none)."
+      },
+      "es": {
+        "title": "LEFT JOIN de SQL",
+        "prompt": "¿Qué devuelve un LEFT JOIN de SQL?",
+        "answer": "Todas las filas de la tabla izquierda más las filas coincidentes de la derecha (NULL si no hay ninguna).",
+        "explanation": "Todas las filas de la tabla izquierda más las filas coincidentes de la derecha (NULL si no hay ninguna)."
+      }
+    }
+  },
+  {
+    "id": "programming-sql-19",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "index"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SQL index",
+        "prompt": "What does a SQL index do?",
+        "answer": null,
+        "explanation": "It speeds up data retrieval at the cost of slower writes and extra storage."
+      },
+      "es": {
+        "title": "índice de SQL",
+        "prompt": "¿Qué hace un índice en SQL?",
+        "answer": null,
+        "explanation": "Acelera la recuperación de datos a costa de escrituras más lentas y almacenamiento adicional."
+      }
+    }
+  },
+  {
+    "id": "programming-sql-20",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "insert"
+    ],
+    "code": "INSERT INTO users (email) VALUES ('ada@example.com');",
+    "language": "sql",
+    "translations": {
+      "en": {
+        "title": "SQL INSERT",
+        "prompt": null,
+        "answer": null,
+        "explanation": "SQL INSERT"
+      },
+      "es": {
+        "title": "INSERT SQL",
+        "prompt": null,
+        "answer": null,
+        "explanation": "INSERT SQL"
+      }
+    }
+  },
+  {
+    "id": "programming-sql-21",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "delete-truncate"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "DELETE vs TRUNCATE",
+        "prompt": "What is the difference between DELETE and TRUNCATE in SQL?",
+        "answer": "DELETE removes rows one at a time and can be rolled back; TRUNCATE removes all rows quickly.",
+        "explanation": "DELETE removes rows one at a time and can be rolled back; TRUNCATE removes all rows quickly."
+      },
+      "es": {
+        "title": "DELETE vs TRUNCATE",
+        "prompt": "¿Cuál es la diferencia entre DELETE y TRUNCATE en SQL?",
+        "answer": "DELETE elimina filas una por una y se puede revertir; TRUNCATE elimina todas las filas rápidamente.",
+        "explanation": "DELETE elimina filas una por una y se puede revertir; TRUNCATE elimina todas las filas rápidamente."
+      }
+    }
+  },
+  {
+    "id": "programming-sql-22",
+    "category": "programming",
+    "subcategory": "sql",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "sql",
+      "view"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SQL view",
+        "prompt": "What is a SQL view?",
+        "answer": null,
+        "explanation": "A stored query that can be referenced like a table."
+      },
+      "es": {
+        "title": "vista de SQL",
+        "prompt": "¿Qué es una vista en SQL?",
+        "answer": null,
+        "explanation": "Una consulta almacenada a la que se puede referir como una tabla."
+      }
+    }
+  },
+  {
+    "id": "programming-regex-11",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "regex"
+    ],
+    "code": "const emailRe = /^[\\w.-]+@[\\w.-]+\\.\\w+$/;\nconsole.log(emailRe.test(\"ada@example.com\")); // true",
+    "language": "javascript",
+    "translations": {
+      "en": {
+        "title": "JavaScript regex test",
+        "prompt": null,
+        "answer": null,
+        "explanation": "JavaScript regex test"
+      },
+      "es": {
+        "title": "probar regex en JavaScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "probar regex en JavaScript"
+      }
+    }
+  },
+  {
+    "id": "programming-regex-12",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "regex",
+      "dot"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Regex dot",
+        "prompt": "What does the dot . match in a regular expression?",
+        "answer": "It matches any single character except line terminators by default.",
+        "explanation": "It matches any single character except line terminators by default."
+      },
+      "es": {
+        "title": "Punto en regex",
+        "prompt": "¿Qué coincide con el punto . en una expresión regular?",
+        "answer": "Coincide con cualquier carácter excepto terminadores de línea por defecto.",
+        "explanation": "Coincide con cualquier carácter excepto terminadores de línea por defecto."
+      }
+    }
+  },
+  {
+    "id": "programming-regex-13",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "regex",
+      "quantifier"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Regex star",
+        "prompt": "What does the quantifier * mean in regex?",
+        "answer": null,
+        "explanation": "It matches zero or more of the preceding token and is greedy by default."
+      },
+      "es": {
+        "title": "Asterisco en regex",
+        "prompt": "¿Qué significa el cuantificador * en regex?",
+        "answer": null,
+        "explanation": "Coincide con cero o más del token precedente y es codicioso por defecto."
+      }
+    }
+  },
+  {
+    "id": "programming-regex-14",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "regex-match"
+    ],
+    "code": "const m = \"2024-01-15\".match(/\\d{4}-\\d{2}-\\d{2}/);\nconsole.log(m[0]);",
+    "language": "javascript",
+    "translations": {
+      "en": {
+        "title": "JavaScript match",
+        "prompt": null,
+        "answer": null,
+        "explanation": "JavaScript match"
+      },
+      "es": {
+        "title": "coincidir regex en JavaScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "coincidir regex en JavaScript"
+      }
+    }
+  },
+  {
+    "id": "programming-regex-15",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "regex",
+      "character-class"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Regex character class",
+        "prompt": "What does [0-9] match in regex?",
+        "answer": "Any single digit character.",
+        "explanation": "Any single digit character."
+      },
+      "es": {
+        "title": "Clase de caracteres en regex",
+        "prompt": "¿Qué coincide con [0-9] en regex?",
+        "answer": "Cualquier carácter de un solo dígito.",
+        "explanation": "Cualquier carácter de un solo dígito."
+      }
+    }
+  },
+  {
+    "id": "programming-regex-16",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "regex",
+      "anchor"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Regex anchors",
+        "prompt": "What do ^ and $ anchors do in regex?",
+        "answer": null,
+        "explanation": "^ matches the start and $ matches the end of the string/line."
+      },
+      "es": {
+        "title": "Anclas en regex",
+        "prompt": "¿Qué hacen las anclas ^ y $ en regex?",
+        "answer": null,
+        "explanation": "^ coincide con el inicio y $ con el final de la cadena/línea."
+      }
+    }
+  },
+  {
+    "id": "programming-regex-17",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "regex-replace"
+    ],
+    "code": "const clean = \"a b  c\".replace(/\\s+/g, \" \"); // \"a b c\"",
+    "language": "javascript",
+    "translations": {
+      "en": {
+        "title": "JavaScript replace regex",
+        "prompt": null,
+        "answer": null,
+        "explanation": "JavaScript replace regex"
+      },
+      "es": {
+        "title": "reemplazar con regex en JavaScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "reemplazar con regex en JavaScript"
+      }
+    }
+  },
+  {
+    "id": "programming-regex-18",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "regex",
+      "greedy"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Regex greedy",
+        "prompt": "What does greedy mean in regex?",
+        "answer": "A quantifier matches as much as possible while still allowing the overall match.",
+        "explanation": "A quantifier matches as much as possible while still allowing the overall match."
+      },
+      "es": {
+        "title": "codicioso en regex",
+        "prompt": "¿Qué significa codicioso en regex?",
+        "answer": "Un cuantificador coincide con lo máximo posible permitiendo aún la coincidencia general.",
+        "explanation": "Un cuantificador coincide con lo máximo posible permitiendo aún la coincidencia general."
+      }
+    }
+  },
+  {
+    "id": "programming-regex-19",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "regex",
+      "escape"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Escaping in regex",
+        "prompt": "How do you match a literal dot in regex?",
+        "answer": null,
+        "explanation": "Escape it with a backslash: \\.."
+      },
+      "es": {
+        "title": "Escape en regex",
+        "prompt": "¿Cómo se coincide con un punto literal en regex?",
+        "answer": null,
+        "explanation": "Escápalo con una barra invertida: \\.."
+      }
+    }
+  },
+  {
+    "id": "programming-regex-20",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "regex-global"
+    ],
+    "code": "const re = /a/g;\n\"banana\".match(re); // [\"a\", \"a\", \"a\"]",
+    "language": "javascript",
+    "translations": {
+      "en": {
+        "title": "JavaScript global regex",
+        "prompt": null,
+        "answer": null,
+        "explanation": "JavaScript global regex"
+      },
+      "es": {
+        "title": "regex global en JavaScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "regex global en JavaScript"
+      }
+    }
+  },
+  {
+    "id": "programming-regex-21",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "regex",
+      "group"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Regex group",
+        "prompt": "What is a capturing group in regex?",
+        "answer": "Parentheses that group part of a pattern and capture the matched text.",
+        "explanation": "Parentheses that group part of a pattern and capture the matched text."
+      },
+      "es": {
+        "title": "grupo en regex",
+        "prompt": "¿Qué es un grupo de captura en regex?",
+        "answer": "Paréntesis que agrupan parte de un patrón y capturan el texto coincidente.",
+        "explanation": "Paréntesis que agrupan parte de un patrón y capturan el texto coincidente."
+      }
+    }
+  },
+  {
+    "id": "programming-regex-22",
+    "category": "programming",
+    "subcategory": "regex",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "regex",
+      "non-capturing"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Regex non-capturing group",
+        "prompt": "What is a non-capturing group in regex?",
+        "answer": null,
+        "explanation": "(?:...) groups without capturing the match."
+      },
+      "es": {
+        "title": "grupo no capturante en regex",
+        "prompt": "¿Qué es un grupo no capturante en regex?",
+        "answer": null,
+        "explanation": "(?:...) agrupa sin capturar la coincidencia."
+      }
+    }
   }
 ]

@@ -651,5 +651,978 @@
         "explanation": "Least privilege limits the blast radius of a bug: if the process is compromised, it cannot touch the rest of the system. Avoid broad sudo rules and check capabilities before falling back to root."
       }
     }
+  },
+  {
+    "id": "security-crypto-09",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "crypto"
+    ],
+    "code": "openssl rand -base64 32",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "openssl rand",
+        "prompt": null,
+        "answer": null,
+        "explanation": "openssl rand"
+      },
+      "es": {
+        "title": "openssl rand",
+        "prompt": null,
+        "answer": null,
+        "explanation": "openssl rand"
+      }
+    }
+  },
+  {
+    "id": "security-crypto-10",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "crypto",
+      "symmetric",
+      "asymmetric"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Symmetric vs asymmetric encryption",
+        "prompt": "What is the difference between symmetric and asymmetric encryption?",
+        "answer": "Symmetric uses one shared key for both operations; asymmetric uses a public key to encrypt and a private key to decrypt.",
+        "explanation": "Symmetric uses one shared key for both operations; asymmetric uses a public key to encrypt and a private key to decrypt."
+      },
+      "es": {
+        "title": "Cifrado simétrico vs asimétrico",
+        "prompt": "¿Cuál es la diferencia entre cifrado simétrico y asimétrico?",
+        "answer": "Simétrico usa una clave compartida para ambas operaciones; asimétrico usa una clave pública para cifrar y una privada para descifrar.",
+        "explanation": "Simétrico usa una clave compartida para ambas operaciones; asimétrico usa una clave pública para cifrar y una privada para descifrar."
+      }
+    }
+  },
+  {
+    "id": "security-crypto-11",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "aes",
+      "block-size"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "AES block size",
+        "prompt": "What is AES's block size?",
+        "answer": null,
+        "explanation": "AES always operates on 128-bit blocks, regardless of key size."
+      },
+      "es": {
+        "title": "Tamaño de bloque de AES",
+        "prompt": "¿Cuál es el tamaño de bloque de AES?",
+        "answer": null,
+        "explanation": "AES siempre opera en bloques de 128 bits, sin importar el tamaño de la clave."
+      }
+    }
+  },
+  {
+    "id": "security-crypto-12",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "sha256"
+    ],
+    "code": "sha256sum file.txt",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "sha256sum",
+        "prompt": null,
+        "answer": null,
+        "explanation": "sha256sum"
+      },
+      "es": {
+        "title": "sha256sum",
+        "prompt": null,
+        "answer": null,
+        "explanation": "sha256sum"
+      }
+    }
+  },
+  {
+    "id": "security-crypto-13",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "crypto",
+      "hash"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Cryptographic hash",
+        "prompt": "What is a cryptographic hash function?",
+        "answer": "A one-way function that maps data to a fixed-size digest, used for integrity.",
+        "explanation": "A one-way function that maps data to a fixed-size digest, used for integrity."
+      },
+      "es": {
+        "title": "Hash criptográfico",
+        "prompt": "¿Qué es una función hash criptográfica?",
+        "answer": "Una función unidireccional que asigna datos a un resumen de tamaño fijo, usada para integridad.",
+        "explanation": "Una función unidireccional que asigna datos a un resumen de tamaño fijo, usada para integridad."
+      }
+    }
+  },
+  {
+    "id": "security-crypto-14",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "crypto",
+      "salt"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Password salt",
+        "prompt": "What is a password salt?",
+        "answer": null,
+        "explanation": "Random data added to a password before hashing to prevent rainbow table attacks."
+      },
+      "es": {
+        "title": "Sal de contraseña",
+        "prompt": "¿Qué es una sal de contraseña?",
+        "answer": null,
+        "explanation": "Datos aleatorios añadidos a una contraseña antes de hacer hash para prevenir ataques de tabla arcoíris."
+      }
+    }
+  },
+  {
+    "id": "security-crypto-15",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "base64"
+    ],
+    "code": "echo -n \"secret\" | base64",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "base64 encode",
+        "prompt": null,
+        "answer": null,
+        "explanation": "base64 encode"
+      },
+      "es": {
+        "title": "codificar base64",
+        "prompt": null,
+        "answer": null,
+        "explanation": "codificar base64"
+      }
+    }
+  },
+  {
+    "id": "security-crypto-16",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "crypto",
+      "aes"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "AES",
+        "prompt": "What does AES stand for and what is it used for?",
+        "answer": "Advanced Encryption Standard, a widely used symmetric block cipher.",
+        "explanation": "Advanced Encryption Standard, a widely used symmetric block cipher."
+      },
+      "es": {
+        "title": "AES",
+        "prompt": "¿Qué significa AES y para qué se usa?",
+        "answer": "Estándar de Cifrado Avanzado, un cifrador por bloque simétrico ampliamente utilizado.",
+        "explanation": "Estándar de Cifrado Avanzado, un cifrador por bloque simétrico ampliamente utilizado."
+      }
+    }
+  },
+  {
+    "id": "security-crypto-17",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "crypto",
+      "hmac"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HMAC",
+        "prompt": "What is HMAC used for?",
+        "answer": null,
+        "explanation": "To verify both the integrity and authenticity of a message using a shared secret key."
+      },
+      "es": {
+        "title": "HMAC",
+        "prompt": "¿Para qué se usa HMAC?",
+        "answer": null,
+        "explanation": "Para verificar tanto la integridad como la autenticidad de un mensaje usando una clave secreta compartida."
+      }
+    }
+  },
+  {
+    "id": "security-crypto-18",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "openssl-enc"
+    ],
+    "code": "openssl enc -aes-256-cbc -salt -in plain.txt -out enc.bin",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "openssl encrypt",
+        "prompt": null,
+        "answer": null,
+        "explanation": "openssl encrypt"
+      },
+      "es": {
+        "title": "openssl cifrar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "openssl cifrar"
+      }
+    }
+  },
+  {
+    "id": "security-crypto-19",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "crypto",
+      "hash-sha256"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SHA-256",
+        "prompt": "What is SHA-256?",
+        "answer": "A cryptographic hash function producing a 256-bit digest.",
+        "explanation": "A cryptographic hash function producing a 256-bit digest."
+      },
+      "es": {
+        "title": "SHA-256",
+        "prompt": "¿Qué es SHA-256?",
+        "answer": "Una función hash criptográfica que produce un resumen de 256 bits.",
+        "explanation": "Una función hash criptográfica que produce un resumen de 256 bits."
+      }
+    }
+  },
+  {
+    "id": "security-crypto-20",
+    "category": "security",
+    "subcategory": "crypto",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "crypto",
+      "rsa"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "RSA",
+        "prompt": "What is RSA used for?",
+        "answer": null,
+        "explanation": "An asymmetric algorithm for encryption and digital signatures."
+      },
+      "es": {
+        "title": "RSA",
+        "prompt": "¿Para qué se usa RSA?",
+        "answer": null,
+        "explanation": "Un algoritmo asimétrico para cifrado y firmas digitales."
+      }
+    }
+  },
+  {
+    "id": "security-web-09",
+    "category": "security",
+    "subcategory": "web",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "sql"
+    ],
+    "code": "const { Pool } = require(\"pg\");\nconst pool = new Pool();\nconst user = await pool.query(\"SELECT * FROM users WHERE id = $1\", [userId]);",
+    "language": "javascript",
+    "translations": {
+      "en": {
+        "title": "Parameterized query",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Parameterized query"
+      },
+      "es": {
+        "title": "Consulta parametrizada",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Consulta parametrizada"
+      }
+    }
+  },
+  {
+    "id": "security-web-10",
+    "category": "security",
+    "subcategory": "web",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "xss",
+      "web"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Cross-site scripting (XSS)",
+        "prompt": "What is cross-site scripting (XSS)?",
+        "answer": "An attack where malicious scripts are injected into a page and executed in victims' browsers via unescaped input.",
+        "explanation": "An attack where malicious scripts are injected into a page and executed in victims' browsers via unescaped input."
+      },
+      "es": {
+        "title": "Secuencias de comandos en sitios cruzados (XSS)",
+        "prompt": "¿Qué es la inyección de código en sitios cruzados (XSS)?",
+        "answer": "Un ataque donde se inyectan scripts maliciosos en una página y se ejecutan en los navegadores de las víctimas mediante entrada sin escapar.",
+        "explanation": "Un ataque donde se inyectan scripts maliciosos en una página y se ejecutan en los navegadores de las víctimas mediante entrada sin escapar."
+      }
+    }
+  },
+  {
+    "id": "security-web-11",
+    "category": "security",
+    "subcategory": "web",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "csrf",
+      "token"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CSRF token",
+        "prompt": "What is a CSRF token used for?",
+        "answer": null,
+        "explanation": "A secret value sent with state-changing requests to prove the request comes from the legitimate site."
+      },
+      "es": {
+        "title": "Token CSRF",
+        "prompt": "¿Para qué se usa un token CSRF?",
+        "answer": null,
+        "explanation": "Un valor secreto enviado con solicitudes que cambian el estado para demostrar que proviene del sitio legítimo."
+      }
+    }
+  },
+  {
+    "id": "security-web-12",
+    "category": "security",
+    "subcategory": "web",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "curl"
+    ],
+    "code": "curl -X POST https://api.example.com/login -H \"Content-Type: application/json\" -d '{\"user\":\"ada\"}'",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "curl POST JSON",
+        "prompt": null,
+        "answer": null,
+        "explanation": "curl POST JSON"
+      },
+      "es": {
+        "title": "curl POST JSON",
+        "prompt": null,
+        "answer": null,
+        "explanation": "curl POST JSON"
+      }
+    }
+  },
+  {
+    "id": "security-web-13",
+    "category": "security",
+    "subcategory": "web",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "web",
+      "https"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTTPS vs HTTP",
+        "prompt": "What is the difference between HTTP and HTTPS?",
+        "answer": "HTTPS is HTTP over TLS, encrypting traffic between client and server.",
+        "explanation": "HTTPS is HTTP over TLS, encrypting traffic between client and server."
+      },
+      "es": {
+        "title": "HTTPS vs HTTP",
+        "prompt": "¿Cuál es la diferencia entre HTTP y HTTPS?",
+        "answer": "HTTPS es HTTP sobre TLS, cifrando el tráfico entre cliente y servidor.",
+        "explanation": "HTTPS es HTTP sobre TLS, cifrando el tráfico entre cliente y servidor."
+      }
+    }
+  },
+  {
+    "id": "security-web-14",
+    "category": "security",
+    "subcategory": "web",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "web",
+      "csp"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Content Security Policy",
+        "prompt": "What is a Content Security Policy (CSP)?",
+        "answer": null,
+        "explanation": "An HTTP header that restricts which resources a page may load, reducing XSS risk."
+      },
+      "es": {
+        "title": "Política de Seguridad de Contenido",
+        "prompt": "¿Qué es una Política de Seguridad de Contenido (CSP)?",
+        "answer": null,
+        "explanation": "Un encabezado HTTP que restringe qué recursos puede cargar una página, reduciendo el riesgo de XSS."
+      }
+    }
+  },
+  {
+    "id": "security-web-15",
+    "category": "security",
+    "subcategory": "web",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "javascript",
+      "xss-escape"
+    ],
+    "code": "const esc = (s) => s.replace(/[&<>\"]/g, c => ({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",\"\\\"\":\"&quot;\"}[c]));",
+    "language": "javascript",
+    "translations": {
+      "en": {
+        "title": "Escape HTML in JavaScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Escape HTML in JavaScript"
+      },
+      "es": {
+        "title": "escapar HTML en JavaScript",
+        "prompt": null,
+        "answer": null,
+        "explanation": "escapar HTML en JavaScript"
+      }
+    }
+  },
+  {
+    "id": "security-web-16",
+    "category": "security",
+    "subcategory": "web",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "web",
+      "same-origin"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Same-origin policy",
+        "prompt": "What is the same-origin policy?",
+        "answer": "A browser security mechanism that restricts how documents from one origin interact with resources from another.",
+        "explanation": "A browser security mechanism that restricts how documents from one origin interact with resources from another."
+      },
+      "es": {
+        "title": "Política de mismo origen",
+        "prompt": "¿Qué es la política de mismo origen?",
+        "answer": "Un mecanismo de seguridad del navegador que restringe cómo los documentos de un origen interactúan con recursos de otro.",
+        "explanation": "Un mecanismo de seguridad del navegador que restringe cómo los documentos de un origen interactúan con recursos de otro."
+      }
+    }
+  },
+  {
+    "id": "security-web-17",
+    "category": "security",
+    "subcategory": "web",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "web",
+      "cookie-flags"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Cookie flags",
+        "prompt": "What do HttpOnly and Secure cookie flags do?",
+        "answer": null,
+        "explanation": "HttpOnly blocks JS access; Secure sends the cookie only over HTTPS."
+      },
+      "es": {
+        "title": "Banderas de cookie",
+        "prompt": "¿Qué hacen las banderas HttpOnly y Secure de las cookies?",
+        "answer": null,
+        "explanation": "HttpOnly bloquea el acceso de JS; Secure envía la cookie solo sobre HTTPS."
+      }
+    }
+  },
+  {
+    "id": "security-web-18",
+    "category": "security",
+    "subcategory": "web",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "curl-headers"
+    ],
+    "code": "curl -I https://example.com",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "curl headers",
+        "prompt": null,
+        "answer": null,
+        "explanation": "curl headers"
+      },
+      "es": {
+        "title": "cabeceras con curl",
+        "prompt": null,
+        "answer": null,
+        "explanation": "cabeceras con curl"
+      }
+    }
+  },
+  {
+    "id": "security-web-19",
+    "category": "security",
+    "subcategory": "web",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "web",
+      "cors"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CORS",
+        "prompt": "What is CORS?",
+        "answer": "Cross-Origin Resource Sharing: a mechanism allowing restricted cross-origin requests.",
+        "explanation": "Cross-Origin Resource Sharing: a mechanism allowing restricted cross-origin requests."
+      },
+      "es": {
+        "title": "CORS",
+        "prompt": "¿Qué es CORS?",
+        "answer": "Compartición de Recursos de Origen Cruzado: un mecanismo que permite solicitudes de origen cruzado restringidas.",
+        "explanation": "Compartición de Recursos de Origen Cruzado: un mecanismo que permite solicitudes de origen cruzado restringidas."
+      }
+    }
+  },
+  {
+    "id": "security-web-20",
+    "category": "security",
+    "subcategory": "web",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "web",
+      "sql-injection"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SQL injection",
+        "prompt": "What is SQL injection?",
+        "answer": null,
+        "explanation": "An attack where untrusted input is executed as SQL commands."
+      },
+      "es": {
+        "title": "inyección SQL",
+        "prompt": "¿Qué es la inyección SQL?",
+        "answer": null,
+        "explanation": "Un ataque donde la entrada no confiable se ejecuta como comandos SQL."
+      }
+    }
+  },
+  {
+    "id": "security-hardening-09",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "firewall"
+    ],
+    "code": "sudo ufw allow 22/tcp\nsudo ufw allow 80/tcp\nsudo ufw enable",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "ufw rules",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ufw rules"
+      },
+      "es": {
+        "title": "reglas ufw",
+        "prompt": null,
+        "answer": null,
+        "explanation": "reglas ufw"
+      }
+    }
+  },
+  {
+    "id": "security-hardening-10",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "security",
+      "least-privilege"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Principle of least privilege",
+        "prompt": "What is the principle of least privilege?",
+        "answer": "Grant users, services and processes only the minimum permissions they need.",
+        "explanation": "Grant users, services and processes only the minimum permissions they need."
+      },
+      "es": {
+        "title": "Principio de mínimo privilegio",
+        "prompt": "¿Qué es el principio de mínimo privilegio?",
+        "answer": "Concede a usuarios, servicios y procesos solo los permisos mínimos que necesitan.",
+        "explanation": "Concede a usuarios, servicios y procesos solo los permisos mínimos que necesitan."
+      }
+    }
+  },
+  {
+    "id": "security-hardening-11",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "security",
+      "patching"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Keep software updated",
+        "prompt": "Why keep software updated on a server?",
+        "answer": null,
+        "explanation": "Updates fix known vulnerabilities; unpatched software is the easiest target for attackers."
+      },
+      "es": {
+        "title": "Mantén el software actualizado",
+        "prompt": "¿Por qué mantener el software actualizado en un servidor?",
+        "answer": null,
+        "explanation": "Las actualizaciones corrigen vulnerabilidades conocidas; el software sin parches es el objetivo más fácil para los atacantes."
+      }
+    }
+  },
+  {
+    "id": "security-hardening-12",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "ssh-config"
+    ],
+    "code": "PasswordAuthentication no\nPermitRootLogin no",
+    "language": "ini",
+    "translations": {
+      "en": {
+        "title": "sshd_config disable password",
+        "prompt": null,
+        "answer": null,
+        "explanation": "sshd_config disable password"
+      },
+      "es": {
+        "title": "sshd_config desactivar contraseña",
+        "prompt": null,
+        "answer": null,
+        "explanation": "sshd_config desactivar contraseña"
+      }
+    }
+  },
+  {
+    "id": "security-hardening-13",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "security",
+      "2fa"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Two-factor authentication",
+        "prompt": "What is two-factor authentication (2FA)?",
+        "answer": "A login requiring two different forms of verification (e.g., password + code).",
+        "explanation": "A login requiring two different forms of verification (e.g., password + code)."
+      },
+      "es": {
+        "title": "Autenticación de dos factores",
+        "prompt": "¿Qué es la autenticación de dos factores (2FA)?",
+        "answer": "Un inicio de sesión que requiere dos formas diferentes de verificación (p. ej., contraseña + código).",
+        "explanation": "Un inicio de sesión que requiere dos formas diferentes de verificación (p. ej., contraseña + código)."
+      }
+    }
+  },
+  {
+    "id": "security-hardening-14",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "security",
+      "firewall"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Firewall",
+        "prompt": "What does a firewall do?",
+        "answer": null,
+        "explanation": "It filters incoming and outgoing network traffic based on rules."
+      },
+      "es": {
+        "title": "Cortafuegos",
+        "prompt": "¿Qué hace un cortafuegos?",
+        "answer": null,
+        "explanation": "Filtra el tráfico de red entrante y saliente según reglas."
+      }
+    }
+  },
+  {
+    "id": "security-hardening-15",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "fail2ban"
+    ],
+    "code": "[sshd]\nenabled = true\nport = ssh\nfilter = sshd\nlogpath = /var/log/auth.log",
+    "language": "ini",
+    "translations": {
+      "en": {
+        "title": "fail2ban jail",
+        "prompt": null,
+        "answer": null,
+        "explanation": "fail2ban jail"
+      },
+      "es": {
+        "title": "jaula fail2ban",
+        "prompt": null,
+        "answer": null,
+        "explanation": "jaula fail2ban"
+      }
+    }
+  },
+  {
+    "id": "security-hardening-16",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "security",
+      "ssh-key"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SSH key vs password",
+        "prompt": "Why prefer SSH key authentication over passwords?",
+        "answer": "Keys resist brute-force and phishing attacks better than passwords.",
+        "explanation": "Keys resist brute-force and phishing attacks better than passwords."
+      },
+      "es": {
+        "title": "clave SSH vs contraseña",
+        "prompt": "¿Por qué preferir la autenticación con clave SSH sobre contraseñas?",
+        "answer": "Las claves resisten mejor los ataques de fuerza bruta y phishing que las contraseñas.",
+        "explanation": "Las claves resisten mejor los ataques de fuerza bruta y phishing que las contraseñas."
+      }
+    }
+  },
+  {
+    "id": "security-hardening-17",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "security",
+      "waf"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "WAF",
+        "prompt": "What is a Web Application Firewall (WAF)?",
+        "answer": null,
+        "explanation": "A filter that monitors and blocks malicious HTTP traffic to web applications."
+      },
+      "es": {
+        "title": "WAF",
+        "prompt": "¿Qué es un Cortafuegos de Aplicaciones Web (WAF)?",
+        "answer": null,
+        "explanation": "Un filtro que monitorea y bloquea tráfico HTTP malicioso hacia aplicaciones web."
+      }
+    }
+  },
+  {
+    "id": "security-hardening-18",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "chmod-600-key"
+    ],
+    "code": "chmod 600 ~/.ssh/id_ed25519",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "chmod SSH key",
+        "prompt": null,
+        "answer": null,
+        "explanation": "chmod SSH key"
+      },
+      "es": {
+        "title": "chmod clave SSH",
+        "prompt": null,
+        "answer": null,
+        "explanation": "chmod clave SSH"
+      }
+    }
+  },
+  {
+    "id": "security-hardening-19",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "security",
+      "fail2ban"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Fail2Ban",
+        "prompt": "What is Fail2Ban?",
+        "answer": "An intrusion prevention framework that bans IPs after repeated failed attempts.",
+        "explanation": "An intrusion prevention framework that bans IPs after repeated failed attempts."
+      },
+      "es": {
+        "title": "Fail2Ban",
+        "prompt": "¿Qué es Fail2Ban?",
+        "answer": "Un marco de prevención de intrusiones que bloquea IPs después de intentos fallidos repetidos.",
+        "explanation": "Un marco de prevención de intrusiones que bloquea IPs después de intentos fallidos repetidos."
+      }
+    }
+  },
+  {
+    "id": "security-hardening-20",
+    "category": "security",
+    "subcategory": "hardening",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "security",
+      "ssh-port"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SSH non-default port",
+        "prompt": "Why change the default SSH port?",
+        "answer": null,
+        "explanation": "Reduces noise from automated scanners targeting port 22."
+      },
+      "es": {
+        "title": "puerto SSH no predeterminado",
+        "prompt": "¿Por qué cambiar el puerto SSH predeterminado?",
+        "answer": null,
+        "explanation": "Reduce el ruido de escáneres automáticos que apuntan al puerto 22."
+      }
+    }
   }
 ]

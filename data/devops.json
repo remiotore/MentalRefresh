@@ -1510,5 +1510,2280 @@
         "explanation": "The next terraform plan shows that difference as drift and proposes reverting it. Terraform does not fix it until you apply, so review the plan before approving."
       }
     }
+  },
+  {
+    "id": "devops-docker-09",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "dockerfile",
+      "multistage"
+    ],
+    "code": "FROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\nFROM node:20-alpine\nWORKDIR /app\nCOPY --from=builder /app/dist ./dist\nCOPY --from=builder /app/node_modules ./node_modules\nUSER node\nCMD [\"node\", \"dist/server.js\"]",
+    "language": "dockerfile",
+    "translations": {
+      "en": {
+        "title": "Multi-stage Dockerfile",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Build in one stage, copy only artifacts in the final stage to keep the image small and avoid shipping build tools."
+      },
+      "es": {
+        "title": "Dockerfile multietapa",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Compila en una etapa y copia solo los artefactos en la etapa final para mantener la imagen pequeña y no enviar herramientas de compilación."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-10",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "dockerfile",
+      "entrypoint"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CMD vs ENTRYPOINT",
+        "prompt": "What is the difference between CMD and ENTRYPOINT in a Dockerfile?",
+        "answer": "CMD provides defaults overridable by docker run args; ENTRYPOINT sets the executable appended with args.",
+        "explanation": "Use ENTRYPOINT for the main process and CMD for default flags."
+      },
+      "es": {
+        "title": "CMD vs ENTRYPOINT",
+        "prompt": "¿Cuál es la diferencia entre CMD y ENTRYPOINT en un Dockerfile?",
+        "answer": "CMD proporciona valores predeterminados sobrescritos por argumentos de docker run; ENTRYPOINT define el ejecutable al que se le añaden argumentos.",
+        "explanation": "Usa ENTRYPOINT para el proceso principal y CMD para sus flags predeterminados."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-11",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "dockerignore",
+      "context"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": ".dockerignore purpose",
+        "prompt": "What is .dockerignore for?",
+        "answer": null,
+        "explanation": "It excludes files from the build context so they are not sent to the Docker daemon, keeping images smaller."
+      },
+      "es": {
+        "title": "Propósito de .dockerignore",
+        "prompt": "¿Para qué sirve .dockerignore?",
+        "answer": null,
+        "explanation": "Excluye archivos del contexto de compilación para que no se envíen al demonio de Docker, manteniendo imágenes más pequeñas."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-12",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "docker",
+      "compose"
+    ],
+    "code": "version: \"3.8\"\nservices:\n  web:\n    image: nginx:alpine\n    ports:\n      - \"80:80\"\n    volumes:\n      - ./html:/usr/share/nginx/html:ro",
+    "language": "yaml",
+    "translations": {
+      "en": {
+        "title": "docker-compose.yml",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Define services, networks and volumes in one file; `docker compose up` starts everything."
+      },
+      "es": {
+        "title": "docker-compose.yml",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Define servicios, redes y volúmenes en un archivo; `docker compose up` inicia todo."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-13",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "docker",
+      "volumes"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Docker volume vs bind mount",
+        "prompt": "What is the difference between a Docker volume and a bind mount?",
+        "answer": "A volume is managed by Docker and stored in Docker's data directory; a bind mount maps any host path.",
+        "explanation": "Prefer volumes for portability; bind mounts for development live-reload."
+      },
+      "es": {
+        "title": "Volumen de Docker vs montaje vinculado",
+        "prompt": "¿Cuál es la diferencia entre un volumen de Docker y un montaje vinculado?",
+        "answer": "Un volumen lo gestiona Docker y se almacena en el directorio de datos de Docker; un montaje vinculado asigna cualquier ruta del host.",
+        "explanation": "Prefiere volúmenes para portabilidad; montajes vinculados para recarga en vivo en desarrollo."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-14",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "docker",
+      "layers"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Docker layer caching",
+        "prompt": "What happens when a Dockerfile instruction changes?",
+        "answer": null,
+        "explanation": "Docker reuses cached layers up to the first changed instruction and rebuilds every layer after it."
+      },
+      "es": {
+        "title": "Caché de capas de Docker",
+        "prompt": "¿Qué pasa cuando cambia una instrucción del Dockerfile?",
+        "answer": null,
+        "explanation": "Docker reutiliza capas cacheadas hasta la primera instrucción modificada y reconstruye todas las capas posteriores."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-15",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "docker",
+      "security"
+    ],
+    "code": "FROM node:20-alpine\nWORKDIR /app\nRUN addgroup -S app && adduser -S app -G app\nCOPY --chown=app:app . .\nUSER app\nCMD [\"node\", \"server.js\"]",
+    "language": "dockerfile",
+    "translations": {
+      "en": {
+        "title": "Dockerfile non-root",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Run containers as a non-root user to limit damage if the container is compromised."
+      },
+      "es": {
+        "title": "Dockerfile sin root",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Ejecuta contenedores como usuario no root para limitar el daño si el contenedor se ve comprometido."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-16",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "docker",
+      "image"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Docker image layers",
+        "prompt": "What is a Docker image layer?",
+        "answer": "A read-only filesystem snapshot created by each Dockerfile instruction; layers are cached and shared.",
+        "explanation": "A read-only filesystem snapshot created by each Dockerfile instruction; layers are cached and shared."
+      },
+      "es": {
+        "title": "Capas de imagen de Docker",
+        "prompt": "¿Qué es una capa de imagen de Docker?",
+        "answer": "Una instantánea de sistema de archivos de solo lectura creada por cada instrucción del Dockerfile; las capas se cachean y comparten.",
+        "explanation": "Una instantánea de sistema de archivos de solo lectura creada por cada instrucción del Dockerfile; las capas se cachean y comparten."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-17",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "docker",
+      "registry"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Docker Hub",
+        "prompt": "What is Docker Hub?",
+        "answer": null,
+        "explanation": "A public registry for Docker images where you can push and pull public and private repositories."
+      },
+      "es": {
+        "title": "Docker Hub",
+        "prompt": "¿Qué es Docker Hub?",
+        "answer": null,
+        "explanation": "Un registro público de imágenes de Docker donde puedes subir y extraer repositorios públicos y privados."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-18",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "docker",
+      "ps"
+    ],
+    "code": "docker ps\ndocker ps -a",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "docker ps",
+        "prompt": null,
+        "answer": null,
+        "explanation": "List running containers."
+      },
+      "es": {
+        "title": "docker ps",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Listar contenedores en ejecución."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-19",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "docker",
+      "rm"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "docker rm vs docker rmi",
+        "prompt": "What is the difference between docker rm and docker rmi?",
+        "answer": "docker rm removes a stopped container; docker rmi removes an image.",
+        "explanation": "You must stop and remove containers before removing their images."
+      },
+      "es": {
+        "title": "docker rm vs docker rmi",
+        "prompt": "¿Cuál es la diferencia entre docker rm y docker rmi?",
+        "answer": "docker rm elimina un contenedor detenido; docker rmi elimina una imagen.",
+        "explanation": "Debes detener y eliminar los contenedores antes de eliminar sus imágenes."
+      }
+    }
+  },
+  {
+    "id": "devops-docker-20",
+    "category": "devops",
+    "subcategory": "docker",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "docker",
+      "buildkit"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Docker BuildKit",
+        "prompt": "What is Docker BuildKit?",
+        "answer": null,
+        "explanation": "A modern Docker image builder with better caching, concurrency and output."
+      },
+      "es": {
+        "title": "Docker BuildKit",
+        "prompt": "¿Qué es Docker BuildKit?",
+        "answer": null,
+        "explanation": "Un constructor de imágenes de Docker moderno con mejor caché, concurrencia y salida."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-09",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "kubernetes",
+      "deployment"
+    ],
+    "code": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: api\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: api\n  template:\n    metadata:\n      labels:\n        app: api\n    spec:\n      containers:\n      - name: api\n        image: myapp:1.2.0\n        ports:\n        - containerPort: 8080",
+    "language": "yaml",
+    "translations": {
+      "en": {
+        "title": "Kubernetes Deployment",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Kubernetes Deployment"
+      },
+      "es": {
+        "title": "Despliegue de Kubernetes",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Despliegue de Kubernetes"
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-10",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "kubernetes",
+      "pod"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Pod vs Deployment",
+        "prompt": "What is the difference between a Kubernetes Pod and a Deployment?",
+        "answer": "A Pod is the smallest deployable unit; a Deployment manages ReplicaSets and declarative updates/rollouts.",
+        "explanation": "A Pod is the smallest deployable unit; a Deployment manages ReplicaSets and declarative updates/rollouts."
+      },
+      "es": {
+        "title": "Pod vs Deployment",
+        "prompt": "¿Cuál es la diferencia entre un Pod y un Deployment de Kubernetes?",
+        "answer": "Un Pod es la unidad desplegable más pequeña; un Deployment gestiona ReplicaSets y actualizaciones/despliegues declarativos.",
+        "explanation": "Un Pod es la unidad desplegable más pequeña; un Deployment gestiona ReplicaSets y actualizaciones/despliegues declarativos."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-11",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "kubernetes",
+      "namespace"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Kubernetes namespace",
+        "prompt": "What is a Kubernetes namespace used for?",
+        "answer": null,
+        "explanation": "Namespaces divide a cluster into virtual clusters for resource isolation and access control."
+      },
+      "es": {
+        "title": "Espacio de nombres de Kubernetes",
+        "prompt": "¿Para qué se usa un espacio de nombres de Kubernetes?",
+        "answer": null,
+        "explanation": "Los espacios de nombres dividen un clúster en clústeres virtuales para aislamiento de recursos y control de acceso."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-12",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "kubectl",
+      "bash"
+    ],
+    "code": "kubectl get pods -n production -o wide",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "kubectl get pods",
+        "prompt": null,
+        "answer": null,
+        "explanation": "List pods in a namespace."
+      },
+      "es": {
+        "title": "kubectl get pods",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Listar pods en un espacio de nombres."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-13",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "kubernetes",
+      "service"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Kubernetes Service",
+        "prompt": "What does a Kubernetes Service do?",
+        "answer": "It exposes a stable network endpoint for a set of Pods, load-balancing traffic across them.",
+        "explanation": "It exposes a stable network endpoint for a set of Pods, load-balancing traffic across them."
+      },
+      "es": {
+        "title": "Servicio de Kubernetes",
+        "prompt": "¿Qué hace un Servicio de Kubernetes?",
+        "answer": "Expone un punto final de red estable para un conjunto de Pods, balanceando el tráfico entre ellos.",
+        "explanation": "Expone un punto final de red estable para un conjunto de Pods, balanceando el tráfico entre ellos."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-14",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "kubernetes",
+      "configmap"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "ConfigMap",
+        "prompt": "What is a Kubernetes ConfigMap?",
+        "answer": null,
+        "explanation": "A ConfigMap stores non-sensitive configuration data as key-value pairs for consumption by Pods."
+      },
+      "es": {
+        "title": "ConfigMap",
+        "prompt": "¿Qué es un ConfigMap de Kubernetes?",
+        "answer": null,
+        "explanation": "Un ConfigMap almacena datos de configuración no sensibles como pares clave-valor para consumo por los Pods."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-15",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "kubernetes",
+      "service"
+    ],
+    "code": "apiVersion: v1\nkind: Service\nmetadata:\n  name: api\nspec:\n  selector:\n    app: api\n  ports:\n  - port: 80\n    targetPort: 8080",
+    "language": "yaml",
+    "translations": {
+      "en": {
+        "title": "Kubernetes Service YAML",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Kubernetes Service YAML"
+      },
+      "es": {
+        "title": "Servicio de Kubernetes YAML",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Servicio de Kubernetes YAML"
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-16",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "kubernetes",
+      "ingress"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Kubernetes Ingress",
+        "prompt": "What is a Kubernetes Ingress?",
+        "answer": "An API object that manages external access to Services, typically HTTP, with routing and TLS termination.",
+        "explanation": "An API object that manages external access to Services, typically HTTP, with routing and TLS termination."
+      },
+      "es": {
+        "title": "Ingreso de Kubernetes",
+        "prompt": "¿Qué es un Ingress de Kubernetes?",
+        "answer": "Un objeto de API que gestiona el acceso externo a Servicios, típicamente HTTP, con enrutamiento y terminación TLS.",
+        "explanation": "Un objeto de API que gestiona el acceso externo a Servicios, típicamente HTTP, con enrutamiento y terminación TLS."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-17",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "kubernetes",
+      "helm"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Helm",
+        "prompt": "What is Helm in Kubernetes?",
+        "answer": null,
+        "explanation": "Helm is the package manager for Kubernetes, used to install, upgrade and manage applications via charts."
+      },
+      "es": {
+        "title": "Helm",
+        "prompt": "¿Qué es Helm en Kubernetes?",
+        "answer": null,
+        "explanation": "Helm es el gestor de paquetes para Kubernetes, usado para instalar, actualizar y gestionar aplicaciones mediante gráficos (charts)."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-18",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "kubectl",
+      "apply"
+    ],
+    "code": "kubectl apply -f deployment.yaml",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "kubectl apply",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Apply a manifest file."
+      },
+      "es": {
+        "title": "kubectl apply",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Aplicar un archivo de manifiesto."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-19",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "kubernetes",
+      "replicaSet"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "ReplicaSet",
+        "prompt": "What is a Kubernetes ReplicaSet?",
+        "answer": "A ReplicaSet maintains a stable set of replica Pods running at any given time.",
+        "explanation": "A ReplicaSet maintains a stable set of replica Pods running at any given time."
+      },
+      "es": {
+        "title": "Conjunto de réplicas",
+        "prompt": "¿Qué es un ReplicaSet de Kubernetes?",
+        "answer": "Un ReplicaSet mantiene un conjunto estable de réplicas de Pod en ejecución en todo momento.",
+        "explanation": "Un ReplicaSet mantiene un conjunto estable de réplicas de Pod en ejecución en todo momento."
+      }
+    }
+  },
+  {
+    "id": "devops-kubernetes-20",
+    "category": "devops",
+    "subcategory": "kubernetes",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "kubernetes",
+      "kubectl"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "kubectl",
+        "prompt": "What is kubectl?",
+        "answer": null,
+        "explanation": "The command-line tool for interacting with Kubernetes clusters."
+      },
+      "es": {
+        "title": "kubectl",
+        "prompt": "¿Qué es kubectl?",
+        "answer": null,
+        "explanation": "La herramienta de línea de comandos para interactuar con clústeres de Kubernetes."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-09",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "aws",
+      "s3"
+    ],
+    "code": "aws s3 cp ./build s3://my-bucket/static/ --recursive --cache-control \"max-age=86400\"",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "AWS S3 cp",
+        "prompt": null,
+        "answer": null,
+        "explanation": "AWS S3 cp"
+      },
+      "es": {
+        "title": "AWS S3 cp",
+        "prompt": null,
+        "answer": null,
+        "explanation": "AWS S3 cp"
+      }
+    }
+  },
+  {
+    "id": "devops-aws-10",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "aws",
+      "s3"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "S3 bucket vs object",
+        "prompt": "In S3, what is the difference between a bucket and an object?",
+        "answer": "A bucket is a container for objects; an object is a file stored in a bucket, identified by its key.",
+        "explanation": "A bucket is a container for objects; an object is a file stored in a bucket, identified by its key."
+      },
+      "es": {
+        "title": "Cubo vs objeto de S3",
+        "prompt": "En S3, ¿cuál es la diferencia entre un cubo y un objeto?",
+        "answer": "Un cubo es un contenedor de objetos; un objeto es un archivo almacenado en un cubo, identificado por su clave.",
+        "explanation": "Un cubo es un contenedor de objetos; un objeto es un archivo almacenado en un cubo, identificado por su clave."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-11",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "aws",
+      "iam"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "IAM least privilege",
+        "prompt": "What does least privilege mean in IAM?",
+        "answer": null,
+        "explanation": "Grant only the permissions required for a task, scoped to specific resources and actions."
+      },
+      "es": {
+        "title": "Menor privilegio en IAM",
+        "prompt": "¿Qué significa el menor privilegio en IAM?",
+        "answer": null,
+        "explanation": "Concede solo los permisos necesarios para una tarea, con alcance a recursos y acciones específicos."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-12",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "aws",
+      "iam"
+    ],
+    "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:GetObject\"],\n      \"Resource\": \"arn:aws:s3:::my-bucket/*\"\n    }\n  ]\n}",
+    "language": "json",
+    "translations": {
+      "en": {
+        "title": "IAM policy JSON",
+        "prompt": null,
+        "answer": null,
+        "explanation": "IAM policy JSON"
+      },
+      "es": {
+        "title": "Política de IAM JSON",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Política de IAM JSON"
+      }
+    }
+  },
+  {
+    "id": "devops-aws-13",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "aws",
+      "ec2"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "EC2 vs Lambda",
+        "prompt": "What is the difference between EC2 and Lambda?",
+        "answer": "EC2 provides virtual servers you manage; Lambda runs code without provisioning servers (serverless).",
+        "explanation": "EC2 provides virtual servers you manage; Lambda runs code without provisioning servers (serverless)."
+      },
+      "es": {
+        "title": "EC2 vs Lambda",
+        "prompt": "¿Cuál es la diferencia entre EC2 y Lambda?",
+        "answer": "EC2 proporciona servidores virtuales que gestionas; Lambda ejecuta código sin aprovisionar servidores (sin servidor).",
+        "explanation": "EC2 proporciona servidores virtuales que gestionas; Lambda ejecuta código sin aprovisionar servidores (sin servidor)."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-14",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "aws",
+      "region",
+      "az"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "AWS Region vs AZ",
+        "prompt": "What is the difference between an AWS Region and an Availability Zone?",
+        "answer": null,
+        "explanation": "A Region is a geographic area; an Availability Zone is one or more isolated data centers within a Region."
+      },
+      "es": {
+        "title": "Región de AWS vs Zona de Disponibilidad",
+        "prompt": "¿Cuál es la diferencia entre una Región de AWS y una Zona de Disponibilidad?",
+        "answer": null,
+        "explanation": "Una Región es un área geográfica; una Zona de Disponibilidad es uno o más centros de datos aislados dentro de una Región."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-15",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "aws",
+      "cli"
+    ],
+    "code": "aws ec2 describe-instances --filters \"Name=instance-state-name,Values=running\" --query \"Reservations[].Instances[].InstanceId\"",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "aws ec2 describe-instances",
+        "prompt": null,
+        "answer": null,
+        "explanation": "aws ec2 describe-instances"
+      },
+      "es": {
+        "title": "aws ec2 describe-instances",
+        "prompt": null,
+        "answer": null,
+        "explanation": "aws ec2 describe-instances"
+      }
+    }
+  },
+  {
+    "id": "devops-aws-16",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "aws",
+      "vpc"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "AWS VPC",
+        "prompt": "What is an AWS VPC?",
+        "answer": "A virtual network dedicated to your AWS account where you launch AWS resources in a logically isolated section.",
+        "explanation": "A virtual network dedicated to your AWS account where you launch AWS resources in a logically isolated section."
+      },
+      "es": {
+        "title": "VPC de AWS",
+        "prompt": "¿Qué es una VPC de AWS?",
+        "answer": "Una red virtual dedicada a tu cuenta de AWS donde lanzas recursos de AWS en una sección lógicamente aislada.",
+        "explanation": "Una red virtual dedicada a tu cuenta de AWS donde lanzas recursos de AWS en una sección lógicamente aislada."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-17",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "aws",
+      "s3",
+      "public"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "S3 public access block",
+        "prompt": "What does S3 Block Public Access do?",
+        "answer": null,
+        "explanation": "It overrides bucket policies and object permissions to prevent public access to S3 buckets and objects."
+      },
+      "es": {
+        "title": "Bloqueo de acceso público de S3",
+        "prompt": "¿Qué hace el bloqueo de acceso público de S3?",
+        "answer": null,
+        "explanation": "Anula las políticas de cubo y los permisos de objetos para impedir el acceso público a cubos y objetos de S3."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-18",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "aws",
+      "lambda"
+    ],
+    "code": "def handler(event, context):\n    return {\"statusCode\": 200, \"body\": \"Hello\"}",
+    "language": "python",
+    "translations": {
+      "en": {
+        "title": "AWS Lambda Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "AWS Lambda Python"
+      },
+      "es": {
+        "title": "AWS Lambda Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "AWS Lambda Python"
+      }
+    }
+  },
+  {
+    "id": "devops-aws-19",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "aws",
+      "iam-role"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "AWS IAM role",
+        "prompt": "What is an AWS IAM role?",
+        "answer": "An IAM identity with permission policies that can be assumed by trusted entities.",
+        "explanation": "An IAM identity with permission policies that can be assumed by trusted entities."
+      },
+      "es": {
+        "title": "Rol de IAM de AWS",
+        "prompt": "¿Qué es un rol de IAM de AWS?",
+        "answer": "Una identidad de IAM con políticas de permisos que puede ser asumida por entidades de confianza.",
+        "explanation": "Una identidad de IAM con políticas de permisos que puede ser asumida por entidades de confianza."
+      }
+    }
+  },
+  {
+    "id": "devops-aws-20",
+    "category": "devops",
+    "subcategory": "aws",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "aws",
+      "cloudformation"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "AWS CloudFormation",
+        "prompt": "What is AWS CloudFormation?",
+        "answer": null,
+        "explanation": "A service that models and provisions AWS resources using templates."
+      },
+      "es": {
+        "title": "AWS CloudFormation",
+        "prompt": "¿Qué es AWS CloudFormation?",
+        "answer": null,
+        "explanation": "Un servicio que modela y aprovisiona recursos de AWS usando plantillas."
+      }
+    }
+  },
+  {
+    "id": "devops-git-09",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "git",
+      "commit"
+    ],
+    "code": "git add -A\ngit commit -m \"fix: correct cache headers\"\ngit push origin main",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "git commit workflow",
+        "prompt": null,
+        "answer": null,
+        "explanation": "git commit workflow"
+      },
+      "es": {
+        "title": "Flujo de git commit",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Flujo de git commit"
+      }
+    }
+  },
+  {
+    "id": "devops-git-10",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "git",
+      "merge",
+      "rebase"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "git merge vs git rebase",
+        "prompt": "What is the difference between git merge and git rebase?",
+        "answer": "merge preserves history and creates a merge commit; rebase rewrites commits onto another base for a linear history.",
+        "explanation": "merge preserves history and creates a merge commit; rebase rewrites commits onto another base for a linear history."
+      },
+      "es": {
+        "title": "git merge vs git rebase",
+        "prompt": "¿Cuál es la diferencia entre git merge y git rebase?",
+        "answer": "merge preserva el historial y crea un commit de fusión; rebase reescribe commits sobre otra base para un historial lineal.",
+        "explanation": "merge preserva el historial y crea un commit de fusión; rebase reescribe commits sobre otra base para un historial lineal."
+      }
+    }
+  },
+  {
+    "id": "devops-git-11",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "git",
+      "stash"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "git stash",
+        "prompt": "What does git stash do?",
+        "answer": null,
+        "explanation": "It temporarily saves uncommitted changes so you can switch branches or pull, then reapply them."
+      },
+      "es": {
+        "title": "git stash",
+        "prompt": "¿Qué hace git stash?",
+        "answer": null,
+        "explanation": "Guarda temporalmente los cambios sin confirmar para cambiar de rama o hacer pull, y luego los reaplica."
+      }
+    }
+  },
+  {
+    "id": "devops-git-12",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "git",
+      "branch"
+    ],
+    "code": "git branch feature/login\ngit checkout feature/login",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "git branch and checkout",
+        "prompt": null,
+        "answer": null,
+        "explanation": "git branch and checkout"
+      },
+      "es": {
+        "title": "Rama y checkout de git",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Rama y checkout de git"
+      }
+    }
+  },
+  {
+    "id": "devops-git-13",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "git",
+      "reset",
+      "revert"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "git reset vs git revert",
+        "prompt": "What is the difference between git reset and git revert?",
+        "answer": "reset moves the branch pointer and can rewrite history; revert creates a new commit that undoes changes safely.",
+        "explanation": "reset moves the branch pointer and can rewrite history; revert creates a new commit that undoes changes safely."
+      },
+      "es": {
+        "title": "git reset vs git revert",
+        "prompt": "¿Cuál es la diferencia entre git reset y git revert?",
+        "answer": "reset mueve el puntero de la rama y puede reescribir el historial; revert crea un nuevo commit que deshace cambios de forma segura.",
+        "explanation": "reset mueve el puntero de la rama y puede reescribir el historial; revert crea un nuevo commit que deshace cambios de forma segura."
+      }
+    }
+  },
+  {
+    "id": "devops-git-14",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "git",
+      "log"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "git log --oneline",
+        "prompt": "What does git log --oneline show?",
+        "answer": null,
+        "explanation": "A compact history: one line per commit with the abbreviated hash and subject."
+      },
+      "es": {
+        "title": "git log --oneline",
+        "prompt": "¿Qué muestra git log --oneline?",
+        "answer": null,
+        "explanation": "Un historial compacto: una línea por commit con el hash abreviado y el asunto."
+      }
+    }
+  },
+  {
+    "id": "devops-git-15",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "git",
+      "rebase"
+    ],
+    "code": "git rebase -i HEAD~5",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "git rebase interactive",
+        "prompt": null,
+        "answer": null,
+        "explanation": "git rebase interactive"
+      },
+      "es": {
+        "title": "Rebase interactivo de git",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Rebase interactivo de git"
+      }
+    }
+  },
+  {
+    "id": "devops-git-16",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "git",
+      "remote"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "git remote add",
+        "prompt": "How do you add a remote in git?",
+        "answer": "git remote add origin <url> adds a remote named origin pointing to the repository URL.",
+        "explanation": "git remote add origin <url> adds a remote named origin pointing to the repository URL."
+      },
+      "es": {
+        "title": "git remote add",
+        "prompt": "¿Cómo se agrega un remoto en git?",
+        "answer": "git remote add origin <url> agrega un remoto llamado origin apuntando a la URL del repositorio.",
+        "explanation": "git remote add origin <url> agrega un remoto llamado origin apuntando a la URL del repositorio."
+      }
+    }
+  },
+  {
+    "id": "devops-git-17",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "git",
+      "ignore"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": ".gitignore",
+        "prompt": "What is a .gitignore file used for?",
+        "answer": null,
+        "explanation": "It lists files and directories that git should ignore and not track."
+      },
+      "es": {
+        "title": "¿Qué es .gitignore?",
+        "prompt": "¿Para qué se usa un archivo .gitignore?",
+        "answer": null,
+        "explanation": "Enumera archivos y directorios que git debe ignorar y no rastrear."
+      }
+    }
+  },
+  {
+    "id": "devops-git-18",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "git",
+      "clone"
+    ],
+    "code": "git clone https://github.com/user/repo.git",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "git clone",
+        "prompt": null,
+        "answer": null,
+        "explanation": "git clone"
+      },
+      "es": {
+        "title": "git clonar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "git clonar"
+      }
+    }
+  },
+  {
+    "id": "devops-git-19",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "git",
+      "diff"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "git diff",
+        "prompt": "What does git diff show?",
+        "answer": "It shows uncommitted changes in the working tree.",
+        "explanation": "It shows uncommitted changes in the working tree."
+      },
+      "es": {
+        "title": "git diff",
+        "prompt": "¿Qué muestra git diff?",
+        "answer": "Muestra cambios sin confirmar en el árbol de trabajo.",
+        "explanation": "Muestra cambios sin confirmar en el árbol de trabajo."
+      }
+    }
+  },
+  {
+    "id": "devops-git-20",
+    "category": "devops",
+    "subcategory": "git",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "git",
+      "fetch"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "git fetch vs git pull",
+        "prompt": "What is the difference between git fetch and git pull?",
+        "answer": null,
+        "explanation": "fetch downloads remote changes without merging; pull fetches and merges into the current branch."
+      },
+      "es": {
+        "title": "git fetch vs git pull",
+        "prompt": "¿Cuál es la diferencia entre git fetch y git pull?",
+        "answer": null,
+        "explanation": "fetch descarga cambios remotos sin fusionar; pull descarga y fusiona en la rama actual."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-09",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "github-actions",
+      "ci"
+    ],
+    "code": "name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci\n      - run: npm test",
+    "language": "yaml",
+    "translations": {
+      "en": {
+        "title": "GitHub Actions CI",
+        "prompt": null,
+        "answer": null,
+        "explanation": "GitHub Actions CI"
+      },
+      "es": {
+        "title": "CI de GitHub Actions",
+        "prompt": null,
+        "answer": null,
+        "explanation": "CI de GitHub Actions"
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-10",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "ci",
+      "cd"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CI vs CD",
+        "prompt": "What is the difference between CI and CD?",
+        "answer": "CI continuously integrates and tests code changes; CD automates releasing those changes to staging/production.",
+        "explanation": "CI continuously integrates and tests code changes; CD automates releasing those changes to staging/production."
+      },
+      "es": {
+        "title": "CI vs CD",
+        "prompt": "¿Cuál es la diferencia entre CI y CD?",
+        "answer": "CI integra y prueba continuamente cambios de código; CD automatiza liberar esos cambios a preproducción/producción.",
+        "explanation": "CI integra y prueba continuamente cambios de código; CD automatiza liberar esos cambios a preproducción/producción."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-11",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "ci",
+      "artifact"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CI artifact",
+        "prompt": "What is a CI artifact?",
+        "answer": null,
+        "explanation": "A file or bundle produced by a job (build output, test report) stored for later jobs or download."
+      },
+      "es": {
+        "title": "Artefacto de CI",
+        "prompt": "¿Qué es un artefacto de CI?",
+        "answer": null,
+        "explanation": "Un archivo o paquete producido por un trabajo (salida de compilación, informe de pruebas) almacenado para trabajos posteriores o descarga."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-12",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "gitlab-ci",
+      "yaml"
+    ],
+    "code": "stages:\n  - build\n  - test\n  - deploy\nbuild_job:\n  stage: build\n  script:\n    - echo \"building\"",
+    "language": "yaml",
+    "translations": {
+      "en": {
+        "title": "GitLab CI stages",
+        "prompt": null,
+        "answer": null,
+        "explanation": "GitLab CI stages"
+      },
+      "es": {
+        "title": "Etapas de GitLab CI",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Etapas de GitLab CI"
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-13",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "ci",
+      "pipeline"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CI pipeline",
+        "prompt": "What is a CI pipeline?",
+        "answer": "An automated sequence of stages (build, test, deploy) that runs on every code change.",
+        "explanation": "An automated sequence of stages (build, test, deploy) that runs on every code change."
+      },
+      "es": {
+        "title": "Canalización de CI",
+        "prompt": "¿Qué es una canalización de CI?",
+        "answer": "Una secuencia automatizada de etapas (compilar, probar, desplegar) que se ejecuta en cada cambio de código.",
+        "explanation": "Una secuencia automatizada de etapas (compilar, probar, desplegar) que se ejecuta en cada cambio de código."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-14",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "ci",
+      "runner"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CI runner",
+        "prompt": "What is a CI runner?",
+        "answer": null,
+        "explanation": "A machine that executes CI jobs defined in a pipeline configuration."
+      },
+      "es": {
+        "title": "Ejecutor de CI",
+        "prompt": "¿Qué es un ejecutor de CI?",
+        "answer": null,
+        "explanation": "Una máquina que ejecuta trabajos de CI definidos en la configuración de la canalización."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-15",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "ci"
+    ],
+    "code": "npm ci\nnpm test\nnpm run lint",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "Run tests locally",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Run tests locally"
+      },
+      "es": {
+        "title": "Ejecutar pruebas localmente",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Ejecutar pruebas localmente"
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-16",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "question",
+    "difficulty": "intermediate",
+    "tags": [
+      "ci",
+      "caching"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CI caching",
+        "prompt": "What is CI caching and why use it?",
+        "answer": "Caching stores dependencies between runs to speed up pipelines by avoiding repeated downloads.",
+        "explanation": "Caching stores dependencies between runs to speed up pipelines by avoiding repeated downloads."
+      },
+      "es": {
+        "title": "Caché de CI",
+        "prompt": "¿Qué es el caché de CI y por qué usarlo?",
+        "answer": "El caché almacena dependencias entre ejecuciones para acelerar las canalizaciones evitando descargas repetidas.",
+        "explanation": "El caché almacena dependencias entre ejecuciones para acelerar las canalizaciones evitando descargas repetidas."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-17",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "ci",
+      "secrets"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CI secrets",
+        "prompt": "Where should secrets be stored in CI?",
+        "answer": null,
+        "explanation": "In CI provider secret settings or a secret manager, never hardcoded in the pipeline file."
+      },
+      "es": {
+        "title": "Secretos de CI",
+        "prompt": "¿Dónde deben almacenarse los secretos en CI?",
+        "answer": null,
+        "explanation": "En la configuración de secretos del proveedor de CI o en un gestor de secretos, nunca codificados en el archivo de canalización."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-18",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "jenkins",
+      "file"
+    ],
+    "code": "pipeline {\n  agent any\n  stages {\n    stage('Build') { steps { echo 'building' } }\n    stage('Test') { steps { echo 'testing' } }\n  }\n}",
+    "language": "groovy",
+    "translations": {
+      "en": {
+        "title": "Jenkinsfile",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Jenkinsfile"
+      },
+      "es": {
+        "title": "Jenkinsfile",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Jenkinsfile"
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-19",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "ci",
+      "cd"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Continuous delivery vs deployment",
+        "prompt": "What is the difference between continuous delivery and continuous deployment?",
+        "answer": "Continuous delivery automates release to staging; continuous deployment automatically releases to production.",
+        "explanation": "Continuous delivery automates release to staging; continuous deployment automatically releases to production."
+      },
+      "es": {
+        "title": "Entrega continua vs despliegue continuo",
+        "prompt": "¿Cuál es la diferencia entre entrega continua y despliegue continuo?",
+        "answer": "Entrega continua automatiza el lanzamiento a preproducción; despliegue continuo libera automáticamente a producción.",
+        "explanation": "Entrega continua automatiza el lanzamiento a preproducción; despliegue continuo libera automáticamente a producción."
+      }
+    }
+  },
+  {
+    "id": "devops-cicd-20",
+    "category": "devops",
+    "subcategory": "cicd",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "ci",
+      "build"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CI build",
+        "prompt": "What is a CI build?",
+        "answer": null,
+        "explanation": "The process of compiling source code and running tests on every change."
+      },
+      "es": {
+        "title": "Compilación de CI",
+        "prompt": "¿Qué es una compilación de CI?",
+        "answer": null,
+        "explanation": "El proceso de compilar código fuente y ejecutar pruebas en cada cambio."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-09",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "systemd",
+      "service"
+    ],
+    "code": "[Unit]\nDescription=My API\nAfter=network.target\n\n[Service]\nType=simple\nExecStart=/usr/local/bin/myapi\nRestart=on-failure\nUser=myapi\n\n[Install]\nWantedBy=multi-user.target",
+    "language": "ini",
+    "translations": {
+      "en": {
+        "title": "systemd unit file",
+        "prompt": null,
+        "answer": null,
+        "explanation": "systemd unit file"
+      },
+      "es": {
+        "title": "Archivo de unidad de systemd",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Archivo de unidad de systemd"
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-10",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "systemd",
+      "service"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "systemctl vs service",
+        "prompt": "What is the difference between systemctl and service?",
+        "answer": "systemctl manages systemd units; service is a compatibility wrapper for init.d and systemd scripts.",
+        "explanation": "systemctl manages systemd units; service is a compatibility wrapper for init.d and systemd scripts."
+      },
+      "es": {
+        "title": "systemctl vs service",
+        "prompt": "¿Cuál es la diferencia entre systemctl y service?",
+        "answer": "systemctl gestiona unidades de systemd; service es un envoltorio de compatibilidad para scripts init.d y systemd.",
+        "explanation": "systemctl gestiona unidades de systemd; service es un envoltorio de compatibilidad para scripts init.d y systemd."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-11",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "users"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "/etc/passwd",
+        "prompt": "What is stored in /etc/passwd?",
+        "answer": null,
+        "explanation": "Local user accounts with username, UID, GID, home directory and shell (passwords usually in /etc/shadow)."
+      },
+      "es": {
+        "title": "/etc/passwd",
+        "prompt": "¿Qué almacena /etc/passwd?",
+        "answer": null,
+        "explanation": "Cuentas de usuario locales con nombre, UID, GID, directorio de inicio y shell (contraseñas normalmente en /etc/shadow)."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-12",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "systemctl"
+    ],
+    "code": "systemctl status nginx\nsystemctl enable --now nginx",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "systemctl status",
+        "prompt": null,
+        "answer": null,
+        "explanation": "systemctl status"
+      },
+      "es": {
+        "title": "systemctl status",
+        "prompt": null,
+        "answer": null,
+        "explanation": "systemctl status"
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-13",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "ssh"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SSH port",
+        "prompt": "What is the default SSH port?",
+        "answer": "TCP port 22.",
+        "explanation": "TCP port 22."
+      },
+      "es": {
+        "title": "Puerto SSH",
+        "prompt": "¿Cuál es el puerto predeterminado de SSH?",
+        "answer": "El puerto TCP 22.",
+        "explanation": "El puerto TCP 22."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-14",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "ssh",
+      "security"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SSH key-based auth",
+        "prompt": "Why prefer SSH key-based auth over passwords?",
+        "answer": null,
+        "explanation": "Keys are resistant to brute-force and phishing; disable password auth in sshd_config."
+      },
+      "es": {
+        "title": "Autenticación basada en claves SSH",
+        "prompt": "¿Por qué preferir la autenticación basada en claves SSH sobre contraseñas?",
+        "answer": null,
+        "explanation": "Las claves son resistentes a fuerza bruta y phishing; desactiva la autenticación por contraseña en sshd_config."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-15",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "ssh"
+    ],
+    "code": "ssh-keygen -t ed25519 -C \"you@example.com\"",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "ssh-keygen",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ssh-keygen"
+      },
+      "es": {
+        "title": "ssh-keygen",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ssh-keygen"
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-16",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "cron"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "crontab",
+        "prompt": "What does crontab do?",
+        "answer": "It schedules commands to run automatically at fixed times or intervals.",
+        "explanation": "It schedules commands to run automatically at fixed times or intervals."
+      },
+      "es": {
+        "title": "crontab",
+        "prompt": "¿Qué hace crontab?",
+        "answer": "Programa comandos para que se ejecuten automáticamente a horas o intervalos fijos.",
+        "explanation": "Programa comandos para que se ejecuten automáticamente a horas o intervalos fijos."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-17",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "cron"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "/etc/crontab",
+        "prompt": "Where is the system crontab located?",
+        "answer": null,
+        "explanation": "In /etc/crontab and /etc/cron.d/* for system-wide scheduled jobs."
+      },
+      "es": {
+        "title": "/etc/crontab",
+        "prompt": "¿Dónde se encuentra el crontab del sistema?",
+        "answer": null,
+        "explanation": "En /etc/crontab y /etc/cron.d/* para trabajos programados a nivel del sistema."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-18",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "uptime"
+    ],
+    "code": "uptime",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "uptime",
+        "prompt": null,
+        "answer": null,
+        "explanation": "uptime"
+      },
+      "es": {
+        "title": "tiempo de actividad",
+        "prompt": null,
+        "answer": null,
+        "explanation": "tiempo de actividad"
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-19",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "load-average"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Linux load average",
+        "prompt": "What is Linux load average?",
+        "answer": "The average number of processes waiting for CPU over 1, 5 and 15 minutes.",
+        "explanation": "The average number of processes waiting for CPU over 1, 5 and 15 minutes."
+      },
+      "es": {
+        "title": "Carga promedio de Linux",
+        "prompt": "¿Qué es la carga promedio de Linux?",
+        "answer": "El número promedio de procesos esperando CPU en 1, 5 y 15 minutos.",
+        "explanation": "El número promedio de procesos esperando CPU en 1, 5 y 15 minutos."
+      }
+    }
+  },
+  {
+    "id": "devops-linux-server-20",
+    "category": "devops",
+    "subcategory": "linux-server",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "root"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "root user",
+        "prompt": "Who is the root user on Linux?",
+        "answer": null,
+        "explanation": "The superuser with full system access, UID 0."
+      },
+      "es": {
+        "title": "usuario root",
+        "prompt": "¿Quién es el usuario root en Linux?",
+        "answer": null,
+        "explanation": "El superusuario con acceso total al sistema, UID 0."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-09",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "terraform",
+      "iac"
+    ],
+    "code": "terraform {\n  required_providers {\n    aws = { source = \"hashicorp/aws\" }\n  }\n}\n\nresource \"aws_instance\" \"web\" {\n  ami           = \"ami-0c101f26f147fa7fd\"\n  instance_type = \"t3.micro\"\n  tags = { Name = \"web\" }\n}",
+    "language": "hcl",
+    "translations": {
+      "en": {
+        "title": "Terraform AWS instance",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Terraform AWS instance"
+      },
+      "es": {
+        "title": "Instancia de AWS en Terraform",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Instancia de AWS en Terraform"
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-10",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "terraform",
+      "plan",
+      "apply"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "terraform plan vs apply",
+        "prompt": "What is the difference between terraform plan and terraform apply?",
+        "answer": "plan shows what would change without making changes; apply executes those changes.",
+        "explanation": "plan shows what would change without making changes; apply executes those changes."
+      },
+      "es": {
+        "title": "terraform plan vs apply",
+        "prompt": "¿Cuál es la diferencia entre terraform plan y terraform apply?",
+        "answer": "plan muestra qué cambiaría sin hacer cambios; apply ejecuta esos cambios.",
+        "explanation": "plan muestra qué cambiaría sin hacer cambios; apply ejecuta esos cambios."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-11",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "terraform",
+      "state"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Terraform state",
+        "prompt": "What is the Terraform state file?",
+        "answer": null,
+        "explanation": "terraform.tfstate records the mapping between configuration and real resources."
+      },
+      "es": {
+        "title": "Estado de Terraform",
+        "prompt": "¿Qué es el archivo de estado de Terraform?",
+        "answer": null,
+        "explanation": "terraform.tfstate registra la correspondencia entre configuración y recursos reales."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-12",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "terraform",
+      "variables"
+    ],
+    "code": "variable \"instance_count\" {\n  description = \"Number of instances\"\n  type        = number\n  default     = 2\n}",
+    "language": "hcl",
+    "translations": {
+      "en": {
+        "title": "Terraform variable",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Terraform variable"
+      },
+      "es": {
+        "title": "Variable de Terraform",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Variable de Terraform"
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-13",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "terraform",
+      "provider"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Terraform provider",
+        "prompt": "What is a Terraform provider?",
+        "answer": "A plugin that Terraform uses to interact with an API, such as AWS, Azure or Google Cloud.",
+        "explanation": "A plugin that Terraform uses to interact with an API, such as AWS, Azure or Google Cloud."
+      },
+      "es": {
+        "title": "Proveedor de Terraform",
+        "prompt": "¿Qué es un proveedor de Terraform?",
+        "answer": "Un complemento que Terraform usa para interactuar con una API, como AWS, Azure o Google Cloud.",
+        "explanation": "Un complemento que Terraform usa para interactuar con una API, como AWS, Azure o Google Cloud."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-14",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "terraform",
+      "modules"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Terraform module",
+        "prompt": "What is a Terraform module?",
+        "answer": null,
+        "explanation": "A container for multiple resources that are used together, promoting reuse and organization."
+      },
+      "es": {
+        "title": "Módulo de Terraform",
+        "prompt": "¿Qué es un módulo de Terraform?",
+        "answer": null,
+        "explanation": "Un contenedor para múltiples recursos que se usan juntos, promoviendo reutilización y organización."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-15",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "terraform",
+      "output"
+    ],
+    "code": "output \"instance_ip\" {\n  value = aws_instance.web.public_ip\n}",
+    "language": "hcl",
+    "translations": {
+      "en": {
+        "title": "Terraform output",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Terraform output"
+      },
+      "es": {
+        "title": "Salida de Terraform",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Salida de Terraform"
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-16",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "terraform",
+      "state",
+      "locking"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Terraform state locking",
+        "prompt": "What is Terraform state locking?",
+        "answer": "It prevents concurrent runs from corrupting the state file by acquiring a lock during apply.",
+        "explanation": "It prevents concurrent runs from corrupting the state file by acquiring a lock during apply."
+      },
+      "es": {
+        "title": "Bloqueo de estado de Terraform",
+        "prompt": "¿Qué es el bloqueo de estado de Terraform?",
+        "answer": "Impide que ejecuciones concurrentes corrompan el archivo de estado adquiriendo un bloqueo durante apply.",
+        "explanation": "Impide que ejecuciones concurrentes corrompan el archivo de estado adquiriendo un bloqueo durante apply."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-17",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "terraform",
+      "remote-state"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Terraform remote state",
+        "prompt": "Why use remote state in Terraform?",
+        "answer": null,
+        "explanation": "So teams share a single state stored in a backend (S3, GCS, etc.) instead of local files."
+      },
+      "es": {
+        "title": "Estado remoto de Terraform",
+        "prompt": "¿Por qué usar estado remoto en Terraform?",
+        "answer": null,
+        "explanation": "Para que los equipos compartan un solo estado almacenado en un backend (S3, GCS, etc.) en lugar de archivos locales."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-18",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "terraform",
+      "init"
+    ],
+    "code": "terraform init",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "terraform init",
+        "prompt": null,
+        "answer": null,
+        "explanation": "terraform init"
+      },
+      "es": {
+        "title": "terraform init",
+        "prompt": null,
+        "answer": null,
+        "explanation": "terraform init"
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-19",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "terraform",
+      "workspace"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Terraform workspace",
+        "prompt": "What is a Terraform workspace?",
+        "answer": "A named state environment that allows managing multiple instances of the same configuration.",
+        "explanation": "A named state environment that allows managing multiple instances of the same configuration."
+      },
+      "es": {
+        "title": "Espacio de trabajo de Terraform",
+        "prompt": "¿Qué es un espacio de trabajo de Terraform?",
+        "answer": "Un entorno de estado con nombre que permite gestionar múltiples instancias de la misma configuración.",
+        "explanation": "Un entorno de estado con nombre que permite gestionar múltiples instancias de la misma configuración."
+      }
+    }
+  },
+  {
+    "id": "devops-terraform-20",
+    "category": "devops",
+    "subcategory": "terraform",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "terraform",
+      "fmt"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "terraform fmt",
+        "prompt": "What does terraform fmt do?",
+        "answer": null,
+        "explanation": "It canonicalizes the formatting of Terraform configuration files."
+      },
+      "es": {
+        "title": "terraform fmt",
+        "prompt": "¿Qué hace terraform fmt?",
+        "answer": null,
+        "explanation": "Canonicaliza el formato de los archivos de configuración de Terraform."
+      }
+    }
   }
 ]

@@ -1618,5 +1618,1949 @@
         "explanation": "Anycast announces the same prefix from multiple sites; BGP sends each client to the topologically nearest. Root DNS, CDNs and 1.1.1.1 use it. A route change can move a connection."
       }
     }
+  },
+  {
+    "id": "networking-subnetting-11",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "python",
+      "ipaddress"
+    ],
+    "code": "import ipaddress\nnet = ipaddress.ip_network(\"10.0.0.0/22\", strict=False)\nprint(net.netmask)\nprint(net.num_addresses)\nprint(list(net.hosts())[0])\nprint(net.broadcast_address)",
+    "language": "python",
+    "translations": {
+      "en": {
+        "title": "Python ipaddress subnet",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Python ipaddress subnet"
+      },
+      "es": {
+        "title": "Subred con Python ipaddress",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Subred con Python ipaddress"
+      }
+    }
+  },
+  {
+    "id": "networking-subnetting-12",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "cidr",
+      "hosts"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Usable hosts in a /24",
+        "prompt": "How many usable IPv4 host addresses does a /24 provide?",
+        "answer": "254. 256 total addresses minus network and broadcast.",
+        "explanation": "254. 256 total addresses minus network and broadcast."
+      },
+      "es": {
+        "title": "Hosts utilizables en una /24",
+        "prompt": "¿Cuántas direcciones IPv4 de host utilizables ofrece una /24?",
+        "answer": "254. 256 direcciones totales menos red y difusión.",
+        "explanation": "254. 256 direcciones totales menos red y difusión."
+      }
+    }
+  },
+  {
+    "id": "networking-subnetting-13",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "broadcast",
+      "ipv4"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "IPv4 broadcast address",
+        "prompt": "What is the broadcast address in an IPv4 subnet?",
+        "answer": null,
+        "explanation": "The last address in the subnet (all host bits set), used to reach all hosts."
+      },
+      "es": {
+        "title": "Dirección de difusión IPv4",
+        "prompt": "¿Cuál es la dirección de difusión en una subred IPv4?",
+        "answer": null,
+        "explanation": "La última dirección de la subred (todos los bits de host en 1), usada para alcanzar a todos los hosts."
+      }
+    }
+  },
+  {
+    "id": "networking-subnetting-14",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "ipcalc"
+    ],
+    "code": "ipcalc 192.168.1.0/24",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "ipcalc subnet",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ipcalc subnet"
+      },
+      "es": {
+        "title": "Subred con ipcalc",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Subred con ipcalc"
+      }
+    }
+  },
+  {
+    "id": "networking-subnetting-15",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "cidr",
+      "netmask"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "/26 netmask",
+        "prompt": "What is the netmask of a /26?",
+        "answer": "255.255.255.192.",
+        "explanation": "255.255.255.192."
+      },
+      "es": {
+        "title": "Máscara de red /26",
+        "prompt": "¿Cuál es la máscara de red de una /26?",
+        "answer": "255.255.255.192.",
+        "explanation": "255.255.255.192."
+      }
+    }
+  },
+  {
+    "id": "networking-subnetting-16",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "private-ranges",
+      "ipv4"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "RFC 1918 private ranges",
+        "prompt": "Which IPv4 ranges are reserved for private networks?",
+        "answer": null,
+        "explanation": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16."
+      },
+      "es": {
+        "title": "Rangos privados RFC 1918",
+        "prompt": "¿Qué rangos IPv4 están reservados para redes privadas?",
+        "answer": null,
+        "explanation": "10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16."
+      }
+    }
+  },
+  {
+    "id": "networking-subnetting-17",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "python",
+      "ipaddress"
+    ],
+    "code": "import ipaddress\nfor h in ipaddress.ip_network(\"192.168.1.0/30\").hosts():\n    print(h)",
+    "language": "python",
+    "translations": {
+      "en": {
+        "title": "Python list hosts",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Python list hosts"
+      },
+      "es": {
+        "title": "Listar hosts con Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Listar hosts con Python"
+      }
+    }
+  },
+  {
+    "id": "networking-subnetting-18",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "subnet",
+      "mask"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Default Class C mask",
+        "prompt": "What is the default subnet mask for a Class C network?",
+        "answer": "255.255.255.0 (/24).",
+        "explanation": "255.255.255.0 (/24)."
+      },
+      "es": {
+        "title": "Máscara predeterminada clase C",
+        "prompt": "¿Cuál es la máscara de subred predeterminada para una red clase C?",
+        "answer": "255.255.255.0 (/24).",
+        "explanation": "255.255.255.0 (/24)."
+      }
+    }
+  },
+  {
+    "id": "networking-subnetting-19",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "cidr",
+      "supernet"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "CIDR supernetting",
+        "prompt": "What is CIDR supernetting?",
+        "answer": null,
+        "explanation": "Combining multiple contiguous networks into a single larger routing prefix."
+      },
+      "es": {
+        "title": "Supernetting CIDR",
+        "prompt": "¿Qué es el supernetting CIDR?",
+        "answer": null,
+        "explanation": "Combinar varias redes contiguas en un único prefijo de enrutamiento más grande."
+      }
+    }
+  },
+  {
+    "id": "networking-subnetting-20",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "cidr"
+    ],
+    "code": "ipcalc 10.0.0.0/24",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "ipcalc range",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ipcalc range"
+      },
+      "es": {
+        "title": "rango ipcalc",
+        "prompt": null,
+        "answer": null,
+        "explanation": "rango ipcalc"
+      }
+    }
+  },
+  {
+    "id": "networking-subnetting-21",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "cidr",
+      "vlsml"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "VLSM",
+        "prompt": "What is VLSM?",
+        "answer": "Variable Length Subnet Masking allows subnets of different sizes within the same network.",
+        "explanation": "Variable Length Subnet Masking allows subnets of different sizes within the same network."
+      },
+      "es": {
+        "title": "VLSM",
+        "prompt": "¿Qué es VLSM?",
+        "answer": "El enmascaramiento de subred de longitud variable permite subredes de diferentes tamaños dentro de la misma red.",
+        "explanation": "El enmascaramiento de subred de longitud variable permite subredes de diferentes tamaños dentro de la misma red."
+      }
+    }
+  },
+  {
+    "id": "networking-subnetting-22",
+    "category": "networking",
+    "subcategory": "subnetting",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "subnet",
+      "broadcast"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Subnet broadcast",
+        "prompt": "What is a subnet broadcast address?",
+        "answer": null,
+        "explanation": "The address with all host bits set to 1, used to send to all hosts in the subnet."
+      },
+      "es": {
+        "title": "Difusión de subred",
+        "prompt": "¿Qué es una dirección de difusión de subred?",
+        "answer": null,
+        "explanation": "La dirección con todos los bits de host en 1, usada para enviar a todos los hosts de la subred."
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-11",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "tcp"
+    ],
+    "code": "#!/usr/bin/env bash\nhost=\"example.com\"\nport=443\ntimeout 3 bash -c \"echo > /dev/tcp/$host/$port\" 2>/dev/null && echo open || echo closed",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "Check TCP port with bash",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Check TCP port with bash"
+      },
+      "es": {
+        "title": "Verificar puerto TCP con bash",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Verificar puerto TCP con bash"
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-12",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "dns",
+      "port"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "DNS port",
+        "prompt": "Which port does DNS normally use?",
+        "answer": "Port 53, over UDP (and TCP for zone transfers and large responses).",
+        "explanation": "Port 53, over UDP (and TCP for zone transfers and large responses)."
+      },
+      "es": {
+        "title": "Puerto de DNS",
+        "prompt": "¿Qué puerto usa normalmente DNS?",
+        "answer": "El puerto 53, sobre UDP (y TCP para transferencias de zona y respuestas grandes).",
+        "explanation": "El puerto 53, sobre UDP (y TCP para transferencias de zona y respuestas grandes)."
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-13",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "ports",
+      "iana"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Well-known ports",
+        "prompt": "Which port range is reserved for well-known services?",
+        "answer": null,
+        "explanation": "Ports 0–1023 are well-known ports and typically require root privileges to bind."
+      },
+      "es": {
+        "title": "Puertos bien conocidos",
+        "prompt": "¿Qué rango de puertos está reservado para servicios bien conocidos?",
+        "answer": null,
+        "explanation": "Los puertos 0–1023 son puertos bien conocidos y normalmente requieren privilegios de root para vincularse."
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-14",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "netstat"
+    ],
+    "code": "netstat -tlnp",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "netstat listen",
+        "prompt": null,
+        "answer": null,
+        "explanation": "netstat listen"
+      },
+      "es": {
+        "title": "netstat escuchar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "netstat escuchar"
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-15",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "http",
+      "port"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTTP default port",
+        "prompt": "What is the default port for HTTP?",
+        "answer": "TCP port 80.",
+        "explanation": "TCP port 80."
+      },
+      "es": {
+        "title": "Puerto predeterminado de HTTP",
+        "prompt": "¿Cuál es el puerto predeterminado para HTTP?",
+        "answer": "El puerto TCP 80.",
+        "explanation": "El puerto TCP 80."
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-16",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "ports",
+      "ephemeral"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Ephemeral ports",
+        "prompt": "What are ephemeral ports?",
+        "answer": null,
+        "explanation": "Short-lived ports assigned by the OS to client-side connections, usually in range 32768–60999."
+      },
+      "es": {
+        "title": "Puertos efímeros",
+        "prompt": "¿Qué son los puertos efímeros?",
+        "answer": null,
+        "explanation": "Puertos de corta duración asignados por el sistema operativo a conexiones del lado del cliente, usualmente en el rango 32768–60999."
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-17",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "ss"
+    ],
+    "code": "ss -tlnp",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "ss listen",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ss listen"
+      },
+      "es": {
+        "title": "ss escuchar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ss escuchar"
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-18",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "https",
+      "port"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTTPS default port",
+        "prompt": "What is the default port for HTTPS?",
+        "answer": "TCP port 443.",
+        "explanation": "TCP port 443."
+      },
+      "es": {
+        "title": "Puerto predeterminado de HTTPS",
+        "prompt": "¿Cuál es el puerto predeterminado para HTTPS?",
+        "answer": "El puerto TCP 443.",
+        "explanation": "El puerto TCP 443."
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-19",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "ports",
+      "registered"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Registered ports",
+        "prompt": "What is the registered port range?",
+        "answer": null,
+        "explanation": "Ports 1024–49151 are registered ports assigned by IANA to specific services."
+      },
+      "es": {
+        "title": "Puertos registrados",
+        "prompt": "¿Cuál es el rango de puertos registrados?",
+        "answer": null,
+        "explanation": "Los puertos 1024–49151 son puertos registrados asignados por IANA a servicios específicos."
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-20",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "lsof"
+    ],
+    "code": "lsof -i :8080",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "lsof listen",
+        "prompt": null,
+        "answer": null,
+        "explanation": "lsof listen"
+      },
+      "es": {
+        "title": "lsof escuchar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "lsof escuchar"
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-21",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "ports",
+      "ftp"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "FTP ports",
+        "prompt": "What ports does FTP use?",
+        "answer": "FTP uses port 21 for control and port 20 for data.",
+        "explanation": "FTP uses port 21 for control and port 20 for data."
+      },
+      "es": {
+        "title": "Puertos FTP",
+        "prompt": "¿Qué puertos usa FTP?",
+        "answer": "FTP usa el puerto 21 para control y el puerto 20 para datos.",
+        "explanation": "FTP usa el puerto 21 para control y el puerto 20 para datos."
+      }
+    }
+  },
+  {
+    "id": "networking-ports-protocols-22",
+    "category": "networking",
+    "subcategory": "ports-protocols",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "ports",
+      "smtp"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SMTP port",
+        "prompt": "What port does SMTP use?",
+        "answer": null,
+        "explanation": "SMTP uses port 25 (and 587 for submission)."
+      },
+      "es": {
+        "title": "Puerto SMTP",
+        "prompt": "¿Qué puerto usa SMTP?",
+        "answer": null,
+        "explanation": "SMTP usa el puerto 25 (y 587 para envío)."
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-11",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "python",
+      "tcp"
+    ],
+    "code": "import socket\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\ns.connect((\"127.0.0.1\", 8080))\ns.sendall(b\"ping\\n\")\nprint(s.recv(1024))\ns.close()",
+    "language": "python",
+    "translations": {
+      "en": {
+        "title": "Python TCP client",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Python TCP client"
+      },
+      "es": {
+        "title": "Cliente TCP en Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Cliente TCP en Python"
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-12",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "tcp",
+      "udp"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TCP vs UDP",
+        "prompt": "What is the main difference between TCP and UDP?",
+        "answer": "TCP is connection-oriented, reliable and ordered; UDP is connectionless, faster and does not guarantee delivery or order.",
+        "explanation": "TCP is connection-oriented, reliable and ordered; UDP is connectionless, faster and does not guarantee delivery or order."
+      },
+      "es": {
+        "title": "TCP vs UDP",
+        "prompt": "¿Cuál es la diferencia principal entre TCP y UDP?",
+        "answer": "TCP es orientado a conexión, confiable y ordenado; UDP es sin conexión, más rápido y no garantiza entrega ni orden.",
+        "explanation": "TCP es orientado a conexión, confiable y ordenado; UDP es sin conexión, más rápido y no garantiza entrega ni orden."
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-13",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "tcp",
+      "handshake"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TCP three-way handshake",
+        "prompt": "How does a TCP connection start?",
+        "answer": null,
+        "explanation": "With a three-way handshake: SYN, then SYN-ACK, then ACK, before data can flow."
+      },
+      "es": {
+        "title": "Apretón de manos TCP de tres pasos",
+        "prompt": "¿Cómo inicia una conexión TCP?",
+        "answer": null,
+        "explanation": "Con un apretón de manos de tres pasos: SYN, luego SYN-ACK, luego ACK, antes de que fluya el tráfico."
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-14",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "nc"
+    ],
+    "code": "nc -l -p 8080",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "netcat listen",
+        "prompt": null,
+        "answer": null,
+        "explanation": "netcat listen"
+      },
+      "es": {
+        "title": "netcat escuchar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "netcat escuchar"
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-15",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "tcp",
+      "three-way-handshake"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TCP SYN",
+        "prompt": "What is a TCP SYN packet?",
+        "answer": "The first packet in the TCP handshake, sent by the client to initiate a connection.",
+        "explanation": "The first packet in the TCP handshake, sent by the client to initiate a connection."
+      },
+      "es": {
+        "title": "TCP SYN",
+        "prompt": "¿Qué es un paquete TCP SYN?",
+        "answer": "El primer paquete del apretón de manos TCP, enviado por el cliente para iniciar una conexión.",
+        "explanation": "El primer paquete del apretón de manos TCP, enviado por el cliente para iniciar una conexión."
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-16",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "udp",
+      "stateless"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "UDP stateless",
+        "prompt": "Why is UDP considered stateless?",
+        "answer": null,
+        "explanation": "It sends datagrams without establishing a connection or tracking state."
+      },
+      "es": {
+        "title": "UDP sin estado",
+        "prompt": "¿Por qué se considera que UDP no tiene estado?",
+        "answer": null,
+        "explanation": "Envía datagramas sin establecer una conexión ni rastrear estado."
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-17",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "python",
+      "udp"
+    ],
+    "code": "import socket\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ns.bind((\"0.0.0.0\", 9000))\ndata, addr = s.recvfrom(1024)\nprint(data, addr)",
+    "language": "python",
+    "translations": {
+      "en": {
+        "title": "Python UDP server",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Python UDP server"
+      },
+      "es": {
+        "title": "Servidor UDP en Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Servidor UDP en Python"
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-18",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "tcp",
+      "window"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TCP window size",
+        "prompt": "What does the TCP window size control?",
+        "answer": "How much data can be sent before requiring an acknowledgment (flow control).",
+        "explanation": "How much data can be sent before requiring an acknowledgment (flow control)."
+      },
+      "es": {
+        "title": "Tamaño de ventana TCP",
+        "prompt": "¿Qué controla el tamaño de ventana TCP?",
+        "answer": "Cuántos datos se pueden enviar antes de requerir un acuse de recibo (control de flujo).",
+        "explanation": "Cuántos datos se pueden enviar antes de requerir un acuse de recibo (control de flujo)."
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-19",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "tcp",
+      "port"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Well-known TCP ports",
+        "prompt": "Name two well-known TCP ports and their services.",
+        "answer": null,
+        "explanation": "22 for SSH and 80 for HTTP."
+      },
+      "es": {
+        "title": "Puertos TCP bien conocidos",
+        "prompt": "Nombra dos puertos TCP bien conocidos y sus servicios.",
+        "answer": null,
+        "explanation": "22 para SSH y 80 para HTTP."
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-20",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "nc"
+    ],
+    "code": "nc -zv example.com 443",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "netcat connect",
+        "prompt": null,
+        "answer": null,
+        "explanation": "netcat connect"
+      },
+      "es": {
+        "title": "netcat conectar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "netcat conectar"
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-21",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "udp",
+      "dns"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "UDP DNS",
+        "prompt": "Why does DNS primarily use UDP?",
+        "answer": "UDP is faster for small queries; TCP is used for zone transfers and large responses.",
+        "explanation": "UDP is faster for small queries; TCP is used for zone transfers and large responses."
+      },
+      "es": {
+        "title": "DNS sobre UDP",
+        "prompt": "¿Por qué DNS usa principalmente UDP?",
+        "answer": "UDP es más rápido para consultas pequeñas; TCP se usa para transferencias de zona y respuestas grandes.",
+        "explanation": "UDP es más rápido para consultas pequeñas; TCP se usa para transferencias de zona y respuestas grandes."
+      }
+    }
+  },
+  {
+    "id": "networking-tcp-udp-22",
+    "category": "networking",
+    "subcategory": "tcp-udp",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "tcp",
+      "ack"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TCP ACK",
+        "prompt": "What is a TCP ACK packet?",
+        "answer": null,
+        "explanation": "An acknowledgment packet confirming receipt of data."
+      },
+      "es": {
+        "title": "ACK de TCP",
+        "prompt": "¿Qué es un paquete TCP ACK?",
+        "answer": null,
+        "explanation": "Un paquete de acuse de recibo que confirma la recepción de datos."
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-11",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "http"
+    ],
+    "code": "curl -s -D - -o /dev/null -H \"Accept: application/json\" https://api.example.com/v1/status",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "curl status",
+        "prompt": null,
+        "answer": null,
+        "explanation": "curl status"
+      },
+      "es": {
+        "title": "Estado con curl",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Estado con curl"
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-12",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "dns",
+      "a-record"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "DNS A record",
+        "prompt": "What does a DNS A record map?",
+        "answer": "A domain name to an IPv4 address.",
+        "explanation": "A domain name to an IPv4 address."
+      },
+      "es": {
+        "title": "Registro A de DNS",
+        "prompt": "¿A qué asigna un registro A de DNS?",
+        "answer": "Un nombre de dominio a una dirección IPv4.",
+        "explanation": "Un nombre de dominio a una dirección IPv4."
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-13",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "http",
+      "status-codes"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTTP 4xx and 5xx",
+        "prompt": "What do HTTP 4xx and 5xx status codes mean?",
+        "answer": null,
+        "explanation": "4xx is a client error; 5xx is a server error."
+      },
+      "es": {
+        "title": "Códigos de estado HTTP 4xx y 5xx",
+        "prompt": "¿Qué significan los códigos de estado HTTP 4xx y 5xx?",
+        "answer": null,
+        "explanation": "4xx es un error del cliente; 5xx es un error del servidor."
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-14",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "dig"
+    ],
+    "code": "dig example.com A +short",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "dig DNS query",
+        "prompt": null,
+        "answer": null,
+        "explanation": "dig DNS query"
+      },
+      "es": {
+        "title": "Consulta DNS con dig",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Consulta DNS con dig"
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-15",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "dns",
+      "cname"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "DNS CNAME record",
+        "prompt": "What does a DNS CNAME record do?",
+        "answer": "Aliases one domain name to another (canonical name).",
+        "explanation": "Aliases one domain name to another (canonical name)."
+      },
+      "es": {
+        "title": "Registro CNAME de DNS",
+        "prompt": "¿Qué hace un registro CNAME de DNS?",
+        "answer": "Alias un nombre de dominio a otro (nombre canónico).",
+        "explanation": "Alias un nombre de dominio a otro (nombre canónico)."
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-16",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "http",
+      "methods"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTTP GET vs POST",
+        "prompt": "What is the difference between HTTP GET and POST?",
+        "answer": null,
+        "explanation": "GET retrieves a resource and is idempotent; POST submits data to be processed and may have side effects."
+      },
+      "es": {
+        "title": "HTTP GET vs POST",
+        "prompt": "¿Cuál es la diferencia entre HTTP GET y POST?",
+        "answer": null,
+        "explanation": "GET recupera un recurso e es idempotente; POST envía datos para ser procesados y puede tener efectos secundarios."
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-17",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "curl"
+    ],
+    "code": "curl -s https://api.example.com/users | python -m json.tool",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "curl GET JSON",
+        "prompt": null,
+        "answer": null,
+        "explanation": "curl GET JSON"
+      },
+      "es": {
+        "title": "curl GET JSON",
+        "prompt": null,
+        "answer": null,
+        "explanation": "curl GET JSON"
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-18",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "dns",
+      "ttl"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "DNS TTL",
+        "prompt": "What does DNS TTL mean?",
+        "answer": "Time to live: how long a DNS record may be cached before it must be refreshed.",
+        "explanation": "Time to live: how long a DNS record may be cached before it must be refreshed."
+      },
+      "es": {
+        "title": "TTL de DNS",
+        "prompt": "¿Qué significa TTL de DNS?",
+        "answer": "Tiempo de vida: cuánto tiempo puede cachearse un registro DNS antes de que deba actualizarse.",
+        "explanation": "Tiempo de vida: cuánto tiempo puede cachearse un registro DNS antes de que deba actualizarse."
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-19",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "http",
+      "headers"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTTP headers",
+        "prompt": "What are HTTP headers?",
+        "answer": null,
+        "explanation": "Key-value pairs sent in requests/responses to convey metadata (content type, caching, auth)."
+      },
+      "es": {
+        "title": "Encabezados HTTP",
+        "prompt": "¿Qué son los encabezados HTTP?",
+        "answer": null,
+        "explanation": "Pares clave-valor enviados en solicitudes/respuestas para transmitir metadatos (tipo de contenido, caché, autenticación)."
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-20",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "nslookup"
+    ],
+    "code": "nslookup example.com",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "nslookup",
+        "prompt": null,
+        "answer": null,
+        "explanation": "nslookup"
+      },
+      "es": {
+        "title": "nslookup",
+        "prompt": null,
+        "answer": null,
+        "explanation": "nslookup"
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-21",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "http",
+      "status-200"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTTP 200",
+        "prompt": "What does HTTP status 200 mean?",
+        "answer": "OK: the request succeeded.",
+        "explanation": "OK: the request succeeded."
+      },
+      "es": {
+        "title": "HTTP 200",
+        "prompt": "¿Qué significa el estado HTTP 200?",
+        "answer": "OK: la solicitud tuvo éxito.",
+        "explanation": "OK: la solicitud tuvo éxito."
+      }
+    }
+  },
+  {
+    "id": "networking-dns-http-22",
+    "category": "networking",
+    "subcategory": "dns-http",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "dns",
+      "resolver"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "DNS resolver",
+        "prompt": "What is a DNS resolver?",
+        "answer": null,
+        "explanation": "A server that resolves domain names to IP addresses on behalf of clients."
+      },
+      "es": {
+        "title": "Resolvedor DNS",
+        "prompt": "¿Qué es un resolvedor DNS?",
+        "answer": null,
+        "explanation": "Un servidor que resuelve nombres de dominio a direcciones IP en nombre de los clientes."
+      }
+    }
+  },
+  {
+    "id": "networking-tls-11",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "code",
+    "difficulty": "intermediate",
+    "tags": [
+      "bash",
+      "tls"
+    ],
+    "code": "echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -subject -dates",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "openssl s_client",
+        "prompt": null,
+        "answer": null,
+        "explanation": "openssl s_client"
+      },
+      "es": {
+        "title": "openssl s_client",
+        "prompt": null,
+        "answer": null,
+        "explanation": "openssl s_client"
+      }
+    }
+  },
+  {
+    "id": "networking-tls-12",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "tls",
+      "ssl"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SSL vs TLS",
+        "prompt": "What is the difference between SSL and TLS?",
+        "answer": "TLS is the modern successor to SSL; SSL is deprecated and insecure; HTTPS uses TLS.",
+        "explanation": "TLS is the modern successor to SSL; SSL is deprecated and insecure; HTTPS uses TLS."
+      },
+      "es": {
+        "title": "SSL vs TLS",
+        "prompt": "¿Cuál es la diferencia entre SSL y TLS?",
+        "answer": "TLS es el sucesor moderno de SSL; SSL está obsoleto e inseguro; HTTPS usa TLS.",
+        "explanation": "TLS es el sucesor moderno de SSL; SSL está obsoleto e inseguro; HTTPS usa TLS."
+      }
+    }
+  },
+  {
+    "id": "networking-tls-13",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "tls",
+      "port"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "HTTPS default port",
+        "prompt": "Which port is default for HTTPS?",
+        "answer": null,
+        "explanation": "TCP port 443 is the default for HTTPS; HTTP uses port 80."
+      },
+      "es": {
+        "title": "Puerto predeterminado de HTTPS",
+        "prompt": "¿Qué puerto es el predeterminado para HTTPS?",
+        "answer": null,
+        "explanation": "El puerto TCP 443 es el predeterminado para HTTPS; HTTP usa el puerto 80."
+      }
+    }
+  },
+  {
+    "id": "networking-tls-14",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "openssl"
+    ],
+    "code": "openssl genrsa -out server.key 2048",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "openssl generate key",
+        "prompt": null,
+        "answer": null,
+        "explanation": "openssl generate key"
+      },
+      "es": {
+        "title": "openssl generar clave",
+        "prompt": null,
+        "answer": null,
+        "explanation": "openssl generar clave"
+      }
+    }
+  },
+  {
+    "id": "networking-tls-15",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "tls",
+      "certificate"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TLS certificate",
+        "prompt": "What does a TLS certificate bind?",
+        "answer": "A public key to an identity (domain/organization), signed by a certificate authority.",
+        "explanation": "A public key to an identity (domain/organization), signed by a certificate authority."
+      },
+      "es": {
+        "title": "Certificado TLS",
+        "prompt": "¿A qué vincula un certificado TLS?",
+        "answer": "Una clave pública a una identidad (dominio/organización), firmada por una autoridad de certificación.",
+        "explanation": "Una clave pública a una identidad (dominio/organización), firmada por una autoridad de certificación."
+      }
+    }
+  },
+  {
+    "id": "networking-tls-16",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "tls",
+      "handshake"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TLS handshake",
+        "prompt": "What happens during a TLS handshake?",
+        "answer": null,
+        "explanation": "The client and server agree on cipher suite, authenticate and establish shared keys before sending data."
+      },
+      "es": {
+        "title": "Apretón de manos TLS",
+        "prompt": "¿Qué ocurre durante un apretón de manos TLS?",
+        "answer": null,
+        "explanation": "El cliente y el servidor acuerdan un conjunto de cifrado, se autentican y establecen claves compartidas antes de enviar datos."
+      }
+    }
+  },
+  {
+    "id": "networking-tls-17",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "openssl"
+    ],
+    "code": "openssl x509 -in cert.pem -noout -subject -issuer -dates",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "openssl x509 info",
+        "prompt": null,
+        "answer": null,
+        "explanation": "openssl x509 info"
+      },
+      "es": {
+        "title": "información x509 de openssl",
+        "prompt": null,
+        "answer": null,
+        "explanation": "información x509 de openssl"
+      }
+    }
+  },
+  {
+    "id": "networking-tls-18",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "tls",
+      "versions"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TLS 1.2 vs 1.3",
+        "prompt": "What is a key improvement in TLS 1.3 over 1.2?",
+        "answer": "Faster handshake (1-RTT) and removal of insecure algorithms.",
+        "explanation": "Faster handshake (1-RTT) and removal of insecure algorithms."
+      },
+      "es": {
+        "title": "TLS 1.2 vs 1.3",
+        "prompt": "¿Cuál es una mejora clave de TLS 1.3 sobre 1.2?",
+        "answer": "Apretón de manos más rápido (1-RTT) y eliminación de algoritmos inseguros.",
+        "explanation": "Apretón de manos más rápido (1-RTT) y eliminación de algoritmos inseguros."
+      }
+    }
+  },
+  {
+    "id": "networking-tls-19",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "tls",
+      "ca"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Certificate authority",
+        "prompt": "What is a certificate authority (CA)?",
+        "answer": null,
+        "explanation": "A trusted entity that issues and signs TLS certificates."
+      },
+      "es": {
+        "title": "Autoridad de certificación",
+        "prompt": "¿Qué es una autoridad de certificación (CA)?",
+        "answer": null,
+        "explanation": "Una entidad de confianza que emite y firma certificados TLS."
+      }
+    }
+  },
+  {
+    "id": "networking-tls-20",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "openssl"
+    ],
+    "code": "openssl verify -CAfile ca.crt cert.pem",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "openssl verify",
+        "prompt": null,
+        "answer": null,
+        "explanation": "openssl verify"
+      },
+      "es": {
+        "title": "openssl verificar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "openssl verificar"
+      }
+    }
+  },
+  {
+    "id": "networking-tls-21",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "tls",
+      "sni"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "TLS SNI",
+        "prompt": "What is TLS SNI?",
+        "answer": "Server Name Indication allows multiple HTTPS sites on one IP address.",
+        "explanation": "Server Name Indication allows multiple HTTPS sites on one IP address."
+      },
+      "es": {
+        "title": "SNI de TLS",
+        "prompt": "¿Qué es SNI de TLS?",
+        "answer": "Indicación de Nombre de Servidor permite múltiples sitios HTTPS en una misma dirección IP.",
+        "explanation": "Indicación de Nombre de Servidor permite múltiples sitios HTTPS en una misma dirección IP."
+      }
+    }
+  },
+  {
+    "id": "networking-tls-22",
+    "category": "networking",
+    "subcategory": "tls",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "tls",
+      "certificate-chain"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Certificate chain",
+        "prompt": "What is a TLS certificate chain?",
+        "answer": null,
+        "explanation": "A sequence of certificates from end-entity to trusted root CA."
+      },
+      "es": {
+        "title": "Cadena de certificados",
+        "prompt": "¿Qué es una cadena de certificados TLS?",
+        "answer": null,
+        "explanation": "Una secuencia de certificados desde la entidad final hasta una CA raíz de confianza."
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-11",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "python",
+      "dns"
+    ],
+    "code": "import socket\nprint(socket.gethostbyname(\"example.com\"))\nprint(socket.getfqdn())",
+    "language": "python",
+    "translations": {
+      "en": {
+        "title": "Python socket DNS",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Python socket DNS"
+      },
+      "es": {
+        "title": "DNS con socket de Python",
+        "prompt": null,
+        "answer": null,
+        "explanation": "DNS con socket de Python"
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-12",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "mac",
+      "ip"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "MAC vs IP address",
+        "prompt": "What is the difference between a MAC address and an IP address?",
+        "answer": "MAC identifies a network interface at layer 2; IP identifies a node at layer 3.",
+        "explanation": "MAC identifies a network interface at layer 2; IP identifies a node at layer 3."
+      },
+      "es": {
+        "title": "Dirección MAC vs IP",
+        "prompt": "¿Cuál es la diferencia entre una dirección MAC y una IP?",
+        "answer": "MAC identifica una interfaz de red en la capa 2; IP identifica un nodo en la capa 3.",
+        "explanation": "MAC identifica una interfaz de red en la capa 2; IP identifica un nodo en la capa 3."
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-13",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "fact",
+    "difficulty": "intermediate",
+    "tags": [
+      "arp",
+      "layer-2"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "ARP",
+        "prompt": "What does ARP do?",
+        "answer": null,
+        "explanation": "ARP maps an IPv4 address to a MAC address on the local link."
+      },
+      "es": {
+        "title": "ARP",
+        "prompt": "¿Qué hace ARP?",
+        "answer": null,
+        "explanation": "ARP asigna una dirección IPv4 a una dirección MAC en el enlace local."
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-14",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "ping"
+    ],
+    "code": "ping -c 4 example.com",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "ping host",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ping host"
+      },
+      "es": {
+        "title": "hacer ping a un host",
+        "prompt": null,
+        "answer": null,
+        "explanation": "hacer ping a un host"
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-15",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "network",
+      "gateway"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Default gateway",
+        "prompt": "What is a default gateway?",
+        "answer": "The router that forwards traffic from a local network to other networks.",
+        "explanation": "The router that forwards traffic from a local network to other networks."
+      },
+      "es": {
+        "title": "Puerta de enlace predeterminada",
+        "prompt": "¿Qué es una puerta de enlace predeterminada?",
+        "answer": "El enrutador que reenvía el tráfico de una red local a otras redes.",
+        "explanation": "El enrutador que reenvía el tráfico de una red local a otras redes."
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-16",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "network",
+      "subnet-mask"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Subnet mask",
+        "prompt": "What does a subnet mask do?",
+        "answer": null,
+        "explanation": "It separates the network portion from the host portion of an IP address."
+      },
+      "es": {
+        "title": "Máscara de subred",
+        "prompt": "¿Qué hace una máscara de subred?",
+        "answer": null,
+        "explanation": "Separa la porción de red de la porción de host de una dirección IP."
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-17",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "traceroute"
+    ],
+    "code": "traceroute example.com",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "traceroute",
+        "prompt": null,
+        "answer": null,
+        "explanation": "traceroute"
+      },
+      "es": {
+        "title": "traceroute",
+        "prompt": null,
+        "answer": null,
+        "explanation": "traceroute"
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-18",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "network",
+      "latency"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Network latency",
+        "prompt": "What is network latency?",
+        "answer": "The time it takes for a packet to travel from source to destination.",
+        "explanation": "The time it takes for a packet to travel from source to destination."
+      },
+      "es": {
+        "title": "Latencia de red",
+        "prompt": "¿Qué es la latencia de red?",
+        "answer": "El tiempo que tarda un paquete en viajar del origen al destino.",
+        "explanation": "El tiempo que tarda un paquete en viajar del origen al destino."
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-19",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "network",
+      "bandwidth"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Bandwidth vs latency",
+        "prompt": "What is the difference between bandwidth and latency?",
+        "answer": null,
+        "explanation": "Bandwidth is how much data per second; latency is how long one packet takes."
+      },
+      "es": {
+        "title": "Ancho de banda vs latencia",
+        "prompt": "¿Cuál es la diferencia entre ancho de banda y latencia?",
+        "answer": null,
+        "explanation": "El ancho de banda es cuántos datos por segundo; la latencia es cuánto tarda un paquete."
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-20",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "curl-http"
+    ],
+    "code": "curl -I https://example.com",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "curl HTTP headers",
+        "prompt": null,
+        "answer": null,
+        "explanation": "curl HTTP headers"
+      },
+      "es": {
+        "title": "cabeceras HTTP con curl",
+        "prompt": null,
+        "answer": null,
+        "explanation": "cabeceras HTTP con curl"
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-21",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "network",
+      "ipv4-ipv6"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "IPv4 vs IPv6",
+        "prompt": "What is the difference between IPv4 and IPv6?",
+        "answer": "IPv4 uses 32-bit addresses; IPv6 uses 128-bit addresses.",
+        "explanation": "IPv4 uses 32-bit addresses; IPv6 uses 128-bit addresses."
+      },
+      "es": {
+        "title": "IPv4 vs IPv6",
+        "prompt": "¿Cuál es la diferencia entre IPv4 e IPv6?",
+        "answer": "IPv4 usa direcciones de 32 bits; IPv6 usa direcciones de 128 bits.",
+        "explanation": "IPv4 usa direcciones de 32 bits; IPv6 usa direcciones de 128 bits."
+      }
+    }
+  },
+  {
+    "id": "networking-concepts-22",
+    "category": "networking",
+    "subcategory": "concepts",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "network",
+      "dhcp"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "DHCP",
+        "prompt": "What does DHCP do?",
+        "answer": null,
+        "explanation": "Automatically assigns IP addresses and network configuration to clients."
+      },
+      "es": {
+        "title": "DHCP",
+        "prompt": "¿Qué hace DHCP?",
+        "answer": null,
+        "explanation": "Asigna automáticamente direcciones IP y configuración de red a los clientes."
+      }
+    }
   }
 ]

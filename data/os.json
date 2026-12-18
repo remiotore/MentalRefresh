@@ -1342,5 +1342,1949 @@
         "explanation": "It could also be a user or group quota. If inodes are the problem, mkfs can reserve more with -i, but only at format time."
       }
     }
+  },
+  {
+    "id": "os-linux-09",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "disk"
+    ],
+    "code": "du -ah /var/log | sort -rh | head -n 10",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "du sort largest",
+        "prompt": null,
+        "answer": null,
+        "explanation": "du sort largest"
+      },
+      "es": {
+        "title": "du ordenar por tamaño",
+        "prompt": null,
+        "answer": null,
+        "explanation": "du ordenar por tamaño"
+      }
+    }
+  },
+  {
+    "id": "os-linux-10",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "permissions"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "chmod 755",
+        "prompt": "What does chmod 755 do on a file?",
+        "answer": "It gives the owner read/write/execute and group/others read/execute (rwxr-xr-x).",
+        "explanation": "It gives the owner read/write/execute and group/others read/execute (rwxr-xr-x)."
+      },
+      "es": {
+        "title": "chmod 755",
+        "prompt": "¿Qué hace chmod 755 en un archivo?",
+        "answer": "Da al propietario lectura/escritura/ejecución y a grupo/otros lectura/ejecución (rwxr-xr-x).",
+        "explanation": "Da al propietario lectura/escritura/ejecución y a grupo/otros lectura/ejecución (rwxr-xr-x)."
+      }
+    }
+  },
+  {
+    "id": "os-linux-11",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "os-release"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "/etc/os-release",
+        "prompt": "Where is OS identification stored on Linux?",
+        "answer": null,
+        "explanation": "/etc/os-release contains NAME, VERSION and ID fields."
+      },
+      "es": {
+        "title": "/etc/os-release",
+        "prompt": "¿Dónde se almacena la identificación del sistema en Linux?",
+        "answer": null,
+        "explanation": "/etc/os-release contiene los campos NAME, VERSION e ID."
+      }
+    }
+  },
+  {
+    "id": "os-linux-12",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "ps"
+    ],
+    "code": "ps aux | grep -i nginx",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "ps aux",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ps aux"
+      },
+      "es": {
+        "title": "ps aux",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ps aux"
+      }
+    }
+  },
+  {
+    "id": "os-linux-13",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "ssh"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Default SSH port",
+        "prompt": "What is the default SSH port?",
+        "answer": "TCP port 22.",
+        "explanation": "TCP port 22."
+      },
+      "es": {
+        "title": "Puerto SSH predeterminado",
+        "prompt": "¿Cuál es el puerto predeterminado de SSH?",
+        "answer": "El puerto TCP 22.",
+        "explanation": "El puerto TCP 22."
+      }
+    }
+  },
+  {
+    "id": "os-linux-14",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "sudo"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "sudo",
+        "prompt": "What does sudo do?",
+        "answer": null,
+        "explanation": "Allows a permitted user to execute a command as the superuser or another user."
+      },
+      "es": {
+        "title": "sudo",
+        "prompt": "¿Qué hace sudo?",
+        "answer": null,
+        "explanation": "Permite a un usuario autorizado ejecutar un comando como superusuario o como otro usuario."
+      }
+    }
+  },
+  {
+    "id": "os-linux-15",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "find"
+    ],
+    "code": "find /etc -name \"*.conf\" -type f",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "find files",
+        "prompt": null,
+        "answer": null,
+        "explanation": "find files"
+      },
+      "es": {
+        "title": "buscar archivos",
+        "prompt": null,
+        "answer": null,
+        "explanation": "buscar archivos"
+      }
+    }
+  },
+  {
+    "id": "os-linux-16",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "package-manager"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "apt vs yum",
+        "prompt": "What is the difference between apt and yum?",
+        "answer": "apt is the package manager for Debian/Ubuntu; yum (and dnf) for RHEL/CentOS/Fedora.",
+        "explanation": "apt is the package manager for Debian/Ubuntu; yum (and dnf) for RHEL/CentOS/Fedora."
+      },
+      "es": {
+        "title": "apt vs yum",
+        "prompt": "¿Cuál es la diferencia entre apt y yum?",
+        "answer": "apt es el gestor de paquetes para Debian/Ubuntu; yum (y dnf) para RHEL/CentOS/Fedora.",
+        "explanation": "apt es el gestor de paquetes para Debian/Ubuntu; yum (y dnf) para RHEL/CentOS/Fedora."
+      }
+    }
+  },
+  {
+    "id": "os-linux-17",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "root"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "root user",
+        "prompt": "Who is the root user on Linux?",
+        "answer": null,
+        "explanation": "The superuser with full system access, UID 0."
+      },
+      "es": {
+        "title": "usuario root",
+        "prompt": "¿Quién es el usuario root en Linux?",
+        "answer": null,
+        "explanation": "El superusuario con acceso total al sistema, UID 0."
+      }
+    }
+  },
+  {
+    "id": "os-linux-18",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "lsblk"
+    ],
+    "code": "lsblk -f",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "lsblk",
+        "prompt": null,
+        "answer": null,
+        "explanation": "lsblk"
+      },
+      "es": {
+        "title": "lsblk",
+        "prompt": null,
+        "answer": null,
+        "explanation": "lsblk"
+      }
+    }
+  },
+  {
+    "id": "os-linux-19",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "chown"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "chown",
+        "prompt": "What does chown do?",
+        "answer": "Changes the owner and/or group of a file or directory.",
+        "explanation": "Changes the owner and/or group of a file or directory."
+      },
+      "es": {
+        "title": "chown",
+        "prompt": "¿Qué hace chown?",
+        "answer": "Cambia el propietario y/o grupo de un archivo o directorio.",
+        "explanation": "Cambia el propietario y/o grupo de un archivo o directorio."
+      }
+    }
+  },
+  {
+    "id": "os-linux-20",
+    "category": "os",
+    "subcategory": "linux",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "home"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "/home",
+        "prompt": "What is /home used for on Linux?",
+        "answer": null,
+        "explanation": "It contains personal directories for each user."
+      },
+      "es": {
+        "title": "/home",
+        "prompt": "¿Para qué se usa /home en Linux?",
+        "answer": null,
+        "explanation": "Contiene los directorios personales de cada usuario."
+      }
+    }
+  },
+  {
+    "id": "os-windows-09",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "powershell",
+      "services"
+    ],
+    "code": "Get-Service | Where-Object { $_.Status -eq 'Running' } | Select-Object Name, DisplayName",
+    "language": "powershell",
+    "translations": {
+      "en": {
+        "title": "Get-Service running",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Get-Service running"
+      },
+      "es": {
+        "title": "Servicios en ejecución con PowerShell",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Servicios en ejecución con PowerShell"
+      }
+    }
+  },
+  {
+    "id": "os-windows-10",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "windows",
+      "network"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Windows IP config",
+        "prompt": "Which Windows command shows IP configuration?",
+        "answer": "ipconfig (ipconfig /all for full details).",
+        "explanation": "ipconfig (ipconfig /all for full details)."
+      },
+      "es": {
+        "title": "Configuración de IP de Windows",
+        "prompt": "¿Qué comando de Windows muestra la configuración de IP?",
+        "answer": "ipconfig (ipconfig /all para ver los detalles completos).",
+        "explanation": "ipconfig (ipconfig /all para ver los detalles completos)."
+      }
+    }
+  },
+  {
+    "id": "os-windows-11",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "windows",
+      "environment"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "%APPDATA%",
+        "prompt": "What does %APPDATA% point to on Windows?",
+        "answer": null,
+        "explanation": "The current user's application data folder, typically C:\\Users\\<user>\\AppData\\Roaming."
+      },
+      "es": {
+        "title": "%APPDATA%",
+        "prompt": "¿A qué apunta %APPDATA% en Windows?",
+        "answer": null,
+        "explanation": "La carpeta de datos de aplicación del usuario actual, típicamente C:\\Users\\<usuario>\\AppData\\Roaming."
+      }
+    }
+  },
+  {
+    "id": "os-windows-12",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "powershell",
+      "process"
+    ],
+    "code": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 5",
+    "language": "powershell",
+    "translations": {
+      "en": {
+        "title": "Get-Process",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Get-Process"
+      },
+      "es": {
+        "title": "Obtener procesos con PowerShell",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Obtener procesos con PowerShell"
+      }
+    }
+  },
+  {
+    "id": "os-windows-13",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "windows",
+      "event-viewer"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Windows Event Viewer",
+        "prompt": "What is Windows Event Viewer used for?",
+        "answer": "To view system, application and security logs for troubleshooting.",
+        "explanation": "To view system, application and security logs for troubleshooting."
+      },
+      "es": {
+        "title": "Visor de eventos de Windows",
+        "prompt": "¿Para qué se usa el Visor de eventos de Windows?",
+        "answer": "Para ver registros del sistema, de aplicaciones y de seguridad con fines de solución de problemas.",
+        "explanation": "Para ver registros del sistema, de aplicaciones y de seguridad con fines de solución de problemas."
+      }
+    }
+  },
+  {
+    "id": "os-windows-14",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "windows",
+      "registry"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Windows Registry",
+        "prompt": "What is the Windows Registry?",
+        "answer": null,
+        "explanation": "A hierarchical database storing low-level settings for the OS and applications."
+      },
+      "es": {
+        "title": "Registro de Windows",
+        "prompt": "¿Qué es el Registro de Windows?",
+        "answer": null,
+        "explanation": "Una base de datos jerárquica que almacena configuraciones de bajo nivel del sistema operativo y aplicaciones."
+      }
+    }
+  },
+  {
+    "id": "os-windows-15",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "powershell",
+      "file"
+    ],
+    "code": "New-Item -Path ./notes.txt -ItemType File -Value \"hello\"",
+    "language": "powershell",
+    "translations": {
+      "en": {
+        "title": "New-Item file",
+        "prompt": null,
+        "answer": null,
+        "explanation": "New-Item file"
+      },
+      "es": {
+        "title": "Crear archivo con PowerShell",
+        "prompt": null,
+        "answer": null,
+        "explanation": "Crear archivo con PowerShell"
+      }
+    }
+  },
+  {
+    "id": "os-windows-16",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "windows",
+      "safe-mode"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Windows Safe Mode",
+        "prompt": "What is Windows Safe Mode?",
+        "answer": "A diagnostic mode that starts Windows with a minimal set of drivers and services.",
+        "explanation": "A diagnostic mode that starts Windows with a minimal set of drivers and services."
+      },
+      "es": {
+        "title": "Modo seguro de Windows",
+        "prompt": "¿Qué es el Modo seguro de Windows?",
+        "answer": "Un modo de diagnóstico que inicia Windows con un conjunto mínimo de controladores y servicios.",
+        "explanation": "Un modo de diagnóstico que inicia Windows con un conjunto mínimo de controladores y servicios."
+      }
+    }
+  },
+  {
+    "id": "os-windows-17",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "windows",
+      "task-manager"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Windows Task Manager",
+        "prompt": "What does Windows Task Manager show?",
+        "answer": null,
+        "explanation": "Running processes, CPU/memory usage and startup applications."
+      },
+      "es": {
+        "title": "Administrador de tareas de Windows",
+        "prompt": "¿Qué muestra el Administrador de tareas de Windows?",
+        "answer": null,
+        "explanation": "Procesos en ejecución, uso de CPU/memoria y aplicaciones de inicio."
+      }
+    }
+  },
+  {
+    "id": "os-windows-18",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "powershell",
+      "hostname"
+    ],
+    "code": "hostname",
+    "language": "powershell",
+    "translations": {
+      "en": {
+        "title": "hostname PowerShell",
+        "prompt": null,
+        "answer": null,
+        "explanation": "hostname PowerShell"
+      },
+      "es": {
+        "title": "nombre de host PowerShell",
+        "prompt": null,
+        "answer": null,
+        "explanation": "nombre de host PowerShell"
+      }
+    }
+  },
+  {
+    "id": "os-windows-19",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "windows",
+      "defender"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Windows Defender",
+        "prompt": "What is Windows Defender?",
+        "answer": "Microsoft's built-in antivirus and anti-malware for Windows.",
+        "explanation": "Microsoft's built-in antivirus and anti-malware for Windows."
+      },
+      "es": {
+        "title": "Windows Defender",
+        "prompt": "¿Qué es Windows Defender?",
+        "answer": "El antivirus y anti-malware integrado de Microsoft para Windows.",
+        "explanation": "El antivirus y anti-malware integrado de Microsoft para Windows."
+      }
+    }
+  },
+  {
+    "id": "os-windows-20",
+    "category": "os",
+    "subcategory": "windows",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "windows",
+      "control-panel"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Windows Control Panel",
+        "prompt": "What is Windows Control Panel?",
+        "answer": null,
+        "explanation": "A central location for system settings and configuration."
+      },
+      "es": {
+        "title": "Panel de control de Windows",
+        "prompt": "¿Qué es el Panel de control de Windows?",
+        "answer": null,
+        "explanation": "Una ubicación central para la configuración y ajustes del sistema."
+      }
+    }
+  },
+  {
+    "id": "os-macos-09",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "homebrew"
+    ],
+    "code": "brew install node@20\nbrew link --overwrite node@20",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "brew install node",
+        "prompt": null,
+        "answer": null,
+        "explanation": "brew install node"
+      },
+      "es": {
+        "title": "brew instalar node",
+        "prompt": null,
+        "answer": null,
+        "explanation": "brew instalar node"
+      }
+    }
+  },
+  {
+    "id": "os-macos-10",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "macos",
+      "finder"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Show hidden files Finder",
+        "prompt": "How do you show hidden files in macOS Finder?",
+        "answer": "Press Cmd + Shift + . (period) in a Finder window.",
+        "explanation": "Press Cmd + Shift + . (period) in a Finder window."
+      },
+      "es": {
+        "title": "Mostrar archivos ocultos en Finder",
+        "prompt": "¿Cómo se muestran los archivos ocultos en el Finder de macOS?",
+        "answer": "Presiona Cmd + Shift + . (punto) en una ventana del Finder.",
+        "explanation": "Presiona Cmd + Shift + . (punto) en una ventana del Finder."
+      }
+    }
+  },
+  {
+    "id": "os-macos-11",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "macos",
+      "darwin"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "macOS built on Darwin",
+        "prompt": "What is macOS built on?",
+        "answer": null,
+        "explanation": "macOS is built on Darwin (a UNIX-like foundation derived from BSD)."
+      },
+      "es": {
+        "title": "macOS construido sobre Darwin",
+        "prompt": "¿Sobre qué está construido macOS?",
+        "answer": null,
+        "explanation": "macOS está construido sobre Darwin (una base similar a UNIX derivada de BSD)."
+      }
+    }
+  },
+  {
+    "id": "os-macos-12",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "macos"
+    ],
+    "code": "softwareupdate -l\nsoftwareupdate -i -a",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "macOS softwareupdate",
+        "prompt": null,
+        "answer": null,
+        "explanation": "macOS softwareupdate"
+      },
+      "es": {
+        "title": "actualizar software macOS",
+        "prompt": null,
+        "answer": null,
+        "explanation": "actualizar software macOS"
+      }
+    }
+  },
+  {
+    "id": "os-macos-13",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "macos",
+      "spotlight"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "macOS Spotlight",
+        "prompt": "How do you open Spotlight on macOS?",
+        "answer": "Press Cmd + Space.",
+        "explanation": "Press Cmd + Space."
+      },
+      "es": {
+        "title": "Spotlight de macOS",
+        "prompt": "¿Cómo se abre Spotlight en macOS?",
+        "answer": "Presiona Cmd + Espacio.",
+        "explanation": "Presiona Cmd + Espacio."
+      }
+    }
+  },
+  {
+    "id": "os-macos-14",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "macos",
+      "dmg"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "macOS .dmg file",
+        "prompt": "What is a .dmg file on macOS?",
+        "answer": null,
+        "explanation": "A disk image commonly used to distribute macOS applications."
+      },
+      "es": {
+        "title": "archivo .dmg de macOS",
+        "prompt": "¿Qué es un archivo .dmg en macOS?",
+        "answer": null,
+        "explanation": "Una imagen de disco comúnmente usada para distribuir aplicaciones de macOS."
+      }
+    }
+  },
+  {
+    "id": "os-macos-15",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "macos"
+    ],
+    "code": "open -a TextEdit",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "open app from terminal",
+        "prompt": null,
+        "answer": null,
+        "explanation": "open app from terminal"
+      },
+      "es": {
+        "title": "abrir app desde la terminal",
+        "prompt": null,
+        "answer": null,
+        "explanation": "abrir app desde la terminal"
+      }
+    }
+  },
+  {
+    "id": "os-macos-16",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "macos",
+      "disk-utility"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "macOS Disk Utility",
+        "prompt": "What is macOS Disk Utility used for?",
+        "answer": "To manage, erase, repair and partition disks and volumes.",
+        "explanation": "To manage, erase, repair and partition disks and volumes."
+      },
+      "es": {
+        "title": "Utilidad de Discos de macOS",
+        "prompt": "¿Para qué se usa la Utilidad de Discos de macOS?",
+        "answer": "Para gestionar, borrar, reparar y particionar discos y volúmenes.",
+        "explanation": "Para gestionar, borrar, reparar y particionar discos y volúmenes."
+      }
+    }
+  },
+  {
+    "id": "os-macos-17",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "macos",
+      "apple-silicon"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Apple Silicon",
+        "prompt": "What is Apple Silicon?",
+        "answer": null,
+        "explanation": "Apple's family of ARM-based processors (M1, M2, etc.) used in Macs."
+      },
+      "es": {
+        "title": "Silicio de Apple",
+        "prompt": "¿Qué es el Silicio de Apple?",
+        "answer": null,
+        "explanation": "La familia de procesadores basados en ARM de Apple (M1, M2, etc.) usados en Mac."
+      }
+    }
+  },
+  {
+    "id": "os-macos-18",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "macos"
+    ],
+    "code": "system_profiler SPHardwareDataType",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "macOS system profiler",
+        "prompt": null,
+        "answer": null,
+        "explanation": "macOS system profiler"
+      },
+      "es": {
+        "title": "información del sistema macOS",
+        "prompt": null,
+        "answer": null,
+        "explanation": "información del sistema macOS"
+      }
+    }
+  },
+  {
+    "id": "os-macos-19",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "macos",
+      "terminal"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "macOS Terminal",
+        "prompt": "What is Terminal on macOS?",
+        "answer": "The command-line application for macOS.",
+        "explanation": "The command-line application for macOS."
+      },
+      "es": {
+        "title": "Terminal de macOS",
+        "prompt": "¿Qué es Terminal en macOS?",
+        "answer": "La aplicación de línea de comandos para macOS.",
+        "explanation": "La aplicación de línea de comandos para macOS."
+      }
+    }
+  },
+  {
+    "id": "os-macos-20",
+    "category": "os",
+    "subcategory": "macos",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "macos",
+      "finder"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "macOS Finder",
+        "prompt": "What is Finder on macOS?",
+        "answer": null,
+        "explanation": "The default file manager and graphical shell for macOS."
+      },
+      "es": {
+        "title": "Finder de macOS",
+        "prompt": "¿Qué es Finder en macOS?",
+        "answer": null,
+        "explanation": "El gestor de archivos y shell gráfico predeterminado para macOS."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-09",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "permissions"
+    ],
+    "code": "chmod u+x deploy.sh\n./deploy.sh",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "chmod u+x",
+        "prompt": null,
+        "answer": null,
+        "explanation": "chmod u+x"
+      },
+      "es": {
+        "title": "chmod u+x",
+        "prompt": null,
+        "answer": null,
+        "explanation": "chmod u+x"
+      }
+    }
+  },
+  {
+    "id": "os-permissions-10",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "permissions"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "chmod 600",
+        "prompt": "What does chmod 600 mean?",
+        "answer": "Only the owner can read and write; group and others have no permissions (rw-------).",
+        "explanation": "Only the owner can read and write; group and others have no permissions (rw-------)."
+      },
+      "es": {
+        "title": "chmod 600",
+        "prompt": "¿Qué significa chmod 600?",
+        "answer": "Solo el propietario puede leer y escribir; grupo y otros no tienen permisos (rw-------).",
+        "explanation": "Solo el propietario puede leer y escribir; grupo y otros no tienen permisos (rw-------)."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-11",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "umask"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "umask",
+        "prompt": "What does umask control?",
+        "answer": null,
+        "explanation": "umask sets the default permission mask for newly created files and directories."
+      },
+      "es": {
+        "title": "umask",
+        "prompt": "¿Qué controla umask?",
+        "answer": null,
+        "explanation": "umask establece la máscara de permisos predeterminada para archivos y directorios recién creados."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-12",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "chown"
+    ],
+    "code": "sudo chown alice:alice project/",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "chown owner",
+        "prompt": null,
+        "answer": null,
+        "explanation": "chown owner"
+      },
+      "es": {
+        "title": "chown propietario",
+        "prompt": null,
+        "answer": null,
+        "explanation": "chown propietario"
+      }
+    }
+  },
+  {
+    "id": "os-permissions-13",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "permissions"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "chmod symbolic",
+        "prompt": "How do you add execute permission for the owner symbolically?",
+        "answer": "chmod u+x file adds execute permission for the owner.",
+        "explanation": "chmod u+x file adds execute permission for the owner."
+      },
+      "es": {
+        "title": "chmod simbólico",
+        "prompt": "¿Cómo se agrega permiso de ejecución para el propietario de forma simbólica?",
+        "answer": "chmod u+x archivo agrega permiso de ejecución para el propietario.",
+        "explanation": "chmod u+x archivo agrega permiso de ejecución para el propietario."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-14",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "sticky-bit"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Sticky bit",
+        "prompt": "What does the sticky bit do on a directory?",
+        "answer": null,
+        "explanation": "It prevents users from deleting or renaming others' files in that directory (e.g., /tmp)."
+      },
+      "es": {
+        "title": "Bit persistente",
+        "prompt": "¿Qué hace el bit persistente en un directorio?",
+        "answer": null,
+        "explanation": "Impide que los usuarios borren o renombren archivos ajenos en ese directorio (p. ej., /tmp)."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-15",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "chmod"
+    ],
+    "code": "chmod 777 shared.txt",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "chmod 777",
+        "prompt": null,
+        "answer": null,
+        "explanation": "chmod 777"
+      },
+      "es": {
+        "title": "chmod 777",
+        "prompt": null,
+        "answer": null,
+        "explanation": "chmod 777"
+      }
+    }
+  },
+  {
+    "id": "os-permissions-16",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "acl"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Linux ACL",
+        "prompt": "What are Linux ACLs?",
+        "answer": "Access Control Lists provide finer-grained permissions beyond owner/group/other.",
+        "explanation": "Access Control Lists provide finer-grained permissions beyond owner/group/other."
+      },
+      "es": {
+        "title": "ACL de Linux",
+        "prompt": "¿Qué son las ACL de Linux?",
+        "answer": "Las Listas de Control de Acceso proporcionan permisos más detallados más allá de propietario/grupo/otros.",
+        "explanation": "Las Listas de Control de Acceso proporcionan permisos más detallados más allá de propietario/grupo/otros."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-17",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "setuid"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "setuid bit",
+        "prompt": "What does the setuid bit do on an executable?",
+        "answer": null,
+        "explanation": "It lets the executable run with the file owner's privileges instead of the caller's."
+      },
+      "es": {
+        "title": "Bit setuid",
+        "prompt": "¿Qué hace el bit setuid en un ejecutable?",
+        "answer": null,
+        "explanation": "Permite que el ejecutable se ejecute con los privilegios del propietario del archivo en lugar de los del llamador."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-18",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "ls-l"
+    ],
+    "code": "ls -l /etc/passwd",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "ls -l permissions",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ls -l permissions"
+      },
+      "es": {
+        "title": "ls -l permisos",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ls -l permisos"
+      }
+    }
+  },
+  {
+    "id": "os-permissions-19",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "chmod-r"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "chmod -R",
+        "prompt": "What does chmod -R do?",
+        "answer": "Applies permission changes recursively to a directory and its contents.",
+        "explanation": "Applies permission changes recursively to a directory and its contents."
+      },
+      "es": {
+        "title": "chmod -R",
+        "prompt": "¿Qué hace chmod -R?",
+        "answer": "Aplica cambios de permisos de forma recursiva a un directorio y su contenido.",
+        "explanation": "Aplica cambios de permisos de forma recursiva a un directorio y su contenido."
+      }
+    }
+  },
+  {
+    "id": "os-permissions-20",
+    "category": "os",
+    "subcategory": "permissions",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "chmod-sgid"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "setgid bit",
+        "prompt": "What does the setgid bit do on a directory?",
+        "answer": null,
+        "explanation": "New files in the directory inherit the directory's group."
+      },
+      "es": {
+        "title": "Bit setgid",
+        "prompt": "¿Qué hace el bit setgid en un directorio?",
+        "answer": null,
+        "explanation": "Los archivos nuevos en el directorio heredan el grupo del directorio."
+      }
+    }
+  },
+  {
+    "id": "os-processes-09",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "processes"
+    ],
+    "code": "ps aux | grep -i node | grep -v grep",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "ps aux grep",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ps aux grep"
+      },
+      "es": {
+        "title": "ps aux grep",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ps aux grep"
+      }
+    }
+  },
+  {
+    "id": "os-processes-10",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "signals"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "kill vs kill -9",
+        "prompt": "What is the difference between kill and kill -9?",
+        "answer": "kill sends SIGTERM (graceful exit); kill -9 sends SIGKILL (forced, immediate).",
+        "explanation": "kill sends SIGTERM (graceful exit); kill -9 sends SIGKILL (forced, immediate)."
+      },
+      "es": {
+        "title": "kill vs kill -9",
+        "prompt": "¿Cuál es la diferencia entre kill y kill -9?",
+        "answer": "kill envía SIGTERM (salida elegante); kill -9 envía SIGKILL (forzado, inmediato).",
+        "explanation": "kill envía SIGTERM (salida elegante); kill -9 envía SIGKILL (forzado, inmediato)."
+      }
+    }
+  },
+  {
+    "id": "os-processes-11",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "pid"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "PID 1",
+        "prompt": "Which process has PID 1 on Linux?",
+        "answer": null,
+        "explanation": "The init system (systemd on most modern distros), parent of all processes."
+      },
+      "es": {
+        "title": "PID 1",
+        "prompt": "¿Qué proceso tiene el PID 1 en Linux?",
+        "answer": null,
+        "explanation": "El sistema de inicio (systemd en la mayoría de distribuciones modernas), padre de todos los procesos."
+      }
+    }
+  },
+  {
+    "id": "os-processes-12",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "top"
+    ],
+    "code": "top -d 2",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "top",
+        "prompt": null,
+        "answer": null,
+        "explanation": "top"
+      },
+      "es": {
+        "title": "top",
+        "prompt": null,
+        "answer": null,
+        "explanation": "top"
+      }
+    }
+  },
+  {
+    "id": "os-processes-13",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "background"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Run process in background",
+        "prompt": "How do you run a process in the background in bash?",
+        "answer": "Append & to the command: `./script &` runs it in the background.",
+        "explanation": "Append & to the command: `./script &` runs it in the background."
+      },
+      "es": {
+        "title": "Ejecutar proceso en segundo plano",
+        "prompt": "¿Cómo se ejecuta un proceso en segundo plano en bash?",
+        "answer": "Añade & al comando: `./script &` lo ejecuta en segundo plano.",
+        "explanation": "Añade & al comando: `./script &` lo ejecuta en segundo plano."
+      }
+    }
+  },
+  {
+    "id": "os-processes-14",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "jobs"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "bash jobs",
+        "prompt": "What does the `jobs` command show?",
+        "answer": null,
+        "explanation": "The list of background jobs started in the current shell session."
+      },
+      "es": {
+        "title": "trabajos de bash",
+        "prompt": "¿Qué muestra el comando `jobs`?",
+        "answer": null,
+        "explanation": "La lista de trabajos en segundo plano iniciados en la sesión actual de la shell."
+      }
+    }
+  },
+  {
+    "id": "os-processes-15",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "killall"
+    ],
+    "code": "killall -9 node",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "killall",
+        "prompt": null,
+        "answer": null,
+        "explanation": "killall"
+      },
+      "es": {
+        "title": "killall",
+        "prompt": null,
+        "answer": null,
+        "explanation": "killall"
+      }
+    }
+  },
+  {
+    "id": "os-processes-16",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "daemon"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Linux daemon",
+        "prompt": "What is a Linux daemon?",
+        "answer": "A background process that runs independently of a terminal, often starting at boot.",
+        "explanation": "A background process that runs independently of a terminal, often starting at boot."
+      },
+      "es": {
+        "title": "demonio de Linux",
+        "prompt": "¿Qué es un demonio de Linux?",
+        "answer": "Un proceso en segundo plano que se ejecuta independientemente de una terminal, a menudo iniciado al arrancar.",
+        "explanation": "Un proceso en segundo plano que se ejecuta independientemente de una terminal, a menudo iniciado al arrancar."
+      }
+    }
+  },
+  {
+    "id": "os-processes-17",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "nice"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "nice value",
+        "prompt": "What does the nice value control on Linux?",
+        "answer": null,
+        "explanation": "The CPU scheduling priority of a process (lower = higher priority)."
+      },
+      "es": {
+        "title": "valor nice",
+        "prompt": "¿Qué controla el valor nice en Linux?",
+        "answer": null,
+        "explanation": "La prioridad de programación de CPU de un proceso (menor = mayor prioridad)."
+      }
+    }
+  },
+  {
+    "id": "os-processes-18",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "bg-fg"
+    ],
+    "code": "bg\nfg",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "bg and fg",
+        "prompt": null,
+        "answer": null,
+        "explanation": "bg and fg"
+      },
+      "es": {
+        "title": "bg y fg",
+        "prompt": null,
+        "answer": null,
+        "explanation": "bg y fg"
+      }
+    }
+  },
+  {
+    "id": "os-processes-19",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "signal-SIGTERM"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "SIGTERM",
+        "prompt": "What does SIGTERM do?",
+        "answer": "Requests a process to terminate gracefully.",
+        "explanation": "Requests a process to terminate gracefully."
+      },
+      "es": {
+        "title": "SIGTERM",
+        "prompt": "¿Qué hace SIGTERM?",
+        "answer": "Solicita a un proceso que termine de forma elegante.",
+        "explanation": "Solicita a un proceso que termine de forma elegante."
+      }
+    }
+  },
+  {
+    "id": "os-processes-20",
+    "category": "os",
+    "subcategory": "processes",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "pstree"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "pstree",
+        "prompt": "What does pstree show?",
+        "answer": null,
+        "explanation": "A tree view of running processes."
+      },
+      "es": {
+        "title": "pstree",
+        "prompt": "¿Qué muestra pstree?",
+        "answer": null,
+        "explanation": "Una vista en árbol de los procesos en ejecución."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-09",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "disk"
+    ],
+    "code": "df -h\ndu -sh ~/Documents",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "df -h",
+        "prompt": null,
+        "answer": null,
+        "explanation": "df -h"
+      },
+      "es": {
+        "title": "df -h",
+        "prompt": null,
+        "answer": null,
+        "explanation": "df -h"
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-10",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "filesystem"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "/tmp vs /var",
+        "prompt": "What is the difference between /tmp and /var?",
+        "answer": "/tmp holds temporary files (often cleared on reboot); /var holds variable data like logs that persist.",
+        "explanation": "/tmp holds temporary files (often cleared on reboot); /var holds variable data like logs that persist."
+      },
+      "es": {
+        "title": "/tmp vs /var",
+        "prompt": "¿Cuál es la diferencia entre /tmp y /var?",
+        "answer": "/tmp guarda archivos temporales (a menudo borrados al reiniciar); /var guarda datos variables como registros que persisten.",
+        "explanation": "/tmp guarda archivos temporales (a menudo borrados al reiniciar); /var guarda datos variables como registros que persisten."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-11",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "etc"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "/etc",
+        "prompt": "What is /etc used for?",
+        "answer": null,
+        "explanation": "/etc contains system-wide configuration files and startup scripts."
+      },
+      "es": {
+        "title": "/etc",
+        "prompt": "¿Para qué se usa /etc?",
+        "answer": null,
+        "explanation": "/etc contiene archivos de configuración del sistema y scripts de inicio."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-12",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "mount"
+    ],
+    "code": "mount | grep -E \"^/dev\"",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "mount",
+        "prompt": null,
+        "answer": null,
+        "explanation": "mount"
+      },
+      "es": {
+        "title": "montar",
+        "prompt": null,
+        "answer": null,
+        "explanation": "montar"
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-13",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "fstab"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "/etc/fstab",
+        "prompt": "What is /etc/fstab used for?",
+        "answer": "It defines how disk partitions and remote filesystems are mounted at boot.",
+        "explanation": "It defines how disk partitions and remote filesystems are mounted at boot."
+      },
+      "es": {
+        "title": "/etc/fstab",
+        "prompt": "¿Para qué se usa /etc/fstab?",
+        "answer": "Define cómo se montan las particiones de disco y los sistemas de archivos remotos al arrancar.",
+        "explanation": "Define cómo se montan las particiones de disco y los sistemas de archivos remotos al arrancar."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-14",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "inode"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "inode",
+        "prompt": "What is an inode on Linux?",
+        "answer": null,
+        "explanation": "A data structure storing filesystem metadata for a file (size, permissions, timestamps), not its name."
+      },
+      "es": {
+        "title": "inodo",
+        "prompt": "¿Qué es un inodo en Linux?",
+        "answer": null,
+        "explanation": "Una estructura de datos que almacena metadatos del sistema de archivos para un archivo (tamaño, permisos, marcas de tiempo), no su nombre."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-15",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "ln"
+    ],
+    "code": "ln -s /etc/nginx/nginx.conf ~/nginx.conf",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "ln -s",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ln -s"
+      },
+      "es": {
+        "title": "ln -s",
+        "prompt": null,
+        "answer": null,
+        "explanation": "ln -s"
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-16",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "symlink"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Symbolic link",
+        "prompt": "What is a symbolic link?",
+        "answer": "A special file that points to another file or directory by path.",
+        "explanation": "A special file that points to another file or directory by path."
+      },
+      "es": {
+        "title": "Vínculo simbólico",
+        "prompt": "¿Qué es un vínculo simbólico?",
+        "answer": "Un archivo especial que apunta a otro archivo o directorio por ruta.",
+        "explanation": "Un archivo especial que apunta a otro archivo o directorio por ruta."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-17",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "proc"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "/proc",
+        "prompt": "What is /proc on Linux?",
+        "answer": null,
+        "explanation": "A virtual filesystem exposing kernel and process information as files."
+      },
+      "es": {
+        "title": "/proc",
+        "prompt": "¿Qué es /proc en Linux?",
+        "answer": null,
+        "explanation": "Un sistema de archivos virtual que expone información del kernel y procesos como archivos."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-18",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "code",
+    "difficulty": "basic",
+    "tags": [
+      "bash",
+      "du"
+    ],
+    "code": "du -sh /var/log",
+    "language": "bash",
+    "translations": {
+      "en": {
+        "title": "du directory size",
+        "prompt": null,
+        "answer": null,
+        "explanation": "du directory size"
+      },
+      "es": {
+        "title": "tamaño de directorio con du",
+        "prompt": null,
+        "answer": null,
+        "explanation": "tamaño de directorio con du"
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-19",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "question",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "hardlink"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "Hard link vs symbolic link",
+        "prompt": "What is the difference between a hard link and a symbolic link?",
+        "answer": "A hard link points to the same inode; a symlink points to a path.",
+        "explanation": "A hard link points to the same inode; a symlink points to a path."
+      },
+      "es": {
+        "title": "Enlace duro vs simbólico",
+        "prompt": "¿Cuál es la diferencia entre un enlace duro y uno simbólico?",
+        "answer": "Un enlace duro apunta al mismo inodo; un vínculo simbólico apunta a una ruta.",
+        "explanation": "Un enlace duro apunta al mismo inodo; un vínculo simbólico apunta a una ruta."
+      }
+    }
+  },
+  {
+    "id": "os-filesystem-20",
+    "category": "os",
+    "subcategory": "filesystem",
+    "type": "fact",
+    "difficulty": "basic",
+    "tags": [
+      "linux",
+      "tmpfs"
+    ],
+    "code": null,
+    "language": null,
+    "translations": {
+      "en": {
+        "title": "tmpfs",
+        "prompt": "What is tmpfs on Linux?",
+        "answer": null,
+        "explanation": "A temporary filesystem stored in memory."
+      },
+      "es": {
+        "title": "tmpfs",
+        "prompt": "¿Qué es tmpfs en Linux?",
+        "answer": null,
+        "explanation": "Un sistema de archivos temporal almacenado en memoria."
+      }
+    }
   }
 ]
